@@ -37,18 +37,6 @@ Personal developer portfolio showcasing shipped **Flutter** production apps acro
 - **Frontend:** React 18, TypeScript, Vite 6, Lucide Icons, Custom CSS Design System
 - **CI/CD & Hosting:** GitHub Actions + GitHub Pages
 
-## Local Development
-
-```bash
-npm install
-npm run dev
-```
-
-```bash
-# Production build
-npm run build
-```
-
 ---
 
 ## Contact

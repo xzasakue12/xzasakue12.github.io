@@ -37,9 +37,7 @@ export interface ProjectItem {
   period: LocalizedText;
   role: LocalizedText;
   platforms: string[];
-  /** Replace with your real phone screenshot in public/images/projects/ */
   coverImage: string;
-  /** Add extra phone screenshots here to enable the modal screenshot gallery */
   gallery: { src: string; caption: LocalizedText }[];
   shortDescription: LocalizedText;
   overview: LocalizedText;
@@ -48,10 +46,6 @@ export interface ProjectItem {
   uiHighlights: UiHighlight[];
   architectureLayers: ArchitectureLayer[];
   folderTree: string;
-  /**
-   * TODO: Replace with exact Google Play package URL if different, e.g.
-   * https://play.google.com/store/apps/details?id=your.package.name
-   */
   googlePlayUrl?: string;
   appStoreUrl?: string;
   liveDemoUrl?: string;
@@ -95,7 +89,6 @@ export interface EducationItem {
 
 export const PROFILE = {
   name: 'Natthasit Chaisaeng',
-  /** Optional: replace with your Thai full name if you prefer Thai display in TH mode */
   nameTh: 'Natthasit Chaisaeng',
   role: {
     en: 'Mobile App Developer (Flutter)',
@@ -111,22 +104,15 @@ export const PROFILE = {
   } satisfies LocalizedText,
   timezone: 'Asia/Bangkok',
   utcOffset: 'UTC+07:00',
-  /** Put your actual PDF file into public/cv/Natthasit_Chaisaeng_Resume.pdf */
   resumePdfPath: './cv/Natthasit_Chaisaeng_Resume.pdf',
-  /**
-   * Optional: Paste a free Web3Forms access key (https://web3forms.com)
-   * so the Contact Form sends directly to your email on GitHub Pages.
-   * When left empty, the form automatically opens a pre-filled email draft via mailto.
-   */
+  /** Optional Web3Forms key; defaults to pre-filled mailto when empty */
   web3formsAccessKey: '',
   socials: {
     github: 'https://github.com/xzasakue12',
-    /** Add your LinkedIn profile URL here to automatically display the LinkedIn icon */
     linkedin: '',
     googlePlay: 'https://play.google.com/store/apps/details?id=tourist.police.app',
     email: 'mailto:xzasakue12@gmail.com',
   },
-  /** Update if you deploy under a sub-repo path (e.g. https://xzasakue12.github.io/portfolio) */
   siteUrl: 'https://xzasakue12.github.io',
 };
 
@@ -1188,6 +1174,5 @@ export const PROJECTS: ProjectItem[] = [
 │   └── firestore_repo/    # Real-time GPS coordinates & pet docs
 └── service/
     └── alert_monitor/     # Safe-zone exit detection & notifications`,
-    // Add githubUrl here if you publish the PawPaths repository publicly
   },
 ];
