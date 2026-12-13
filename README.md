@@ -1,38 +1,58 @@
-# Natthasit Chaisaeng — Flutter Developer Portfolio
+# Natthasit Chaisaeng — Flutter Mobile Application Developer Portfolio
 
-Dark-mode vCard / Bento-card portfolio website built with **Vite + React + TypeScript**, featuring a **TH / EN bilingual switcher**, interactive project case study modals with **Google Play** links, and automatic deployment to **GitHub Pages**.
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-xzasakue12.github.io-FFDB70?style=for-the-badge&logo=githubpages&logoColor=121212)](https://xzasakue12.github.io/)
+[![Flutter Live Demo](https://img.shields.io/badge/Flutter_Web_Demo-PayFlow_E--Wallet-10B981?style=for-the-badge&logo=flutter&logoColor=white)](https://xzasakue12.github.io/mobile-demo-flow/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=121212)](https://react.dev/)
 
-## 1. Run Locally
+Personal developer portfolio showcasing shipped **Flutter** production apps across fintech, tourism/SOS, and fitness, alongside interactive technical case studies, system architecture flows, and a bilingual (**EN / ไทย**) interface.
+
+🌐 **Live Site:** https://xzasakue12.github.io/
+
+---
+
+## Featured Projects Highlighted
+
+| Project | Domain | Highlights | Link |
+| --- | --- | --- | --- |
+| **Thailand Tourist Police** | Tourism / SOS | Agora RTC voice/video SOS, iOS PushKit VoIP & CallKit, dual roles, ThaiD login (380+ commits) | [Google Play](https://play.google.com/store/apps/details?id=tourist.police.app) |
+| **Salaya Market** | Fintech E-Wallet | Top contributor v0.1.0 → v1.3.0: top-up, QR payment, transfers, downloadable slips, merchant bills & supply ordering | [Google Play](https://play.google.com/store/apps/details?id=com.salayamarket.e.wallet) |
+| **Jetts TH** | Fitness | Member points, PT screens, 10-week progress photo upload, iOS camera & QR fixes, Android SDK 36 | [Google Play](https://play.google.com/store/apps/details?id=co.th.jetts.jettsfitnessthailand) |
+| **PayFlow E-Wallet Demo** | Open-Source Flutter | Interactive mock E-Wallet with `HydratedBloc`, `GoRouter`, `GetIt`, `qr_flutter`, and 14 Unit/Bloc/Widget tests | [Live Demo](https://xzasakue12.github.io/mobile-demo-flow/) · [GitHub](https://github.com/xzasakue12/mobile-demo-flow) |
+| **PawPaths** | B.Sc. Research | GPS pet-tracking Android app with Google Maps geofencing (50–1,000 m safe zones, 14.5–21.6 m accuracy) | Case Study on Site |
+
+---
+
+## Key Features
+
+- **Dark vCard Bento UI:** Sticky profile sidebar with live Bangkok time (`UTC+07:00`), photo lightbox, and responsive glassmorphic mobile navigation.
+- **Bilingual Switcher (`EN | ไทย`):** Instant full-site language switching persisted via `localStorage`.
+- **Interactive Project Case Studies:** Multi-screenshot viewer, UI screen walkthrough cards, layered architecture diagrams, and feature-first module trees.
+- **Automated Deployment:** Built and deployed to GitHub Pages via GitHub Actions on every push to `main`.
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18, TypeScript, Vite 6, Lucide Icons, Custom CSS Design System
+- **CI/CD & Hosting:** GitHub Actions + GitHub Pages
+
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## 2. Customize Your Assets & Links
+```bash
+# Production build
+npm run build
+```
 
-1. **Profile Photo & Phone Screenshots (`public/images/`)**
-   - Drop your real photo into `public/images/avatar.jpg` (or `.webp` / `.png`) and update `PROFILE.avatar` in `src/data/portfolio.ts`.
-   - Drop your real app screenshots from your phone into `public/images/projects/` (e.g. `tourist-police.png`, `salaya-market.png`, `jetts-th.png`, `pawpaths.png`) and update `coverImage` and `gallery` inside `src/data/portfolio.ts`.
-   - You can add multiple screenshots per project in `gallery` — the Case Study modal automatically renders a thumbnail switcher!
-2. **Exact Google Play, GitHub & LinkedIn Links**
-   - Edit `PROFILE.socials` and each project's `googlePlayUrl` in `src/data/portfolio.ts`.
-3. **Resume PDF Download**
-   - Copy your resume PDF to `public/cv/Natthasit_Chaisaeng_Resume.pdf`.
-4. **Contact Form (Optional Direct Email on GitHub Pages)**
-   - Works immediately via `mailto:` fallback, or paste a free [Web3Forms](https://web3forms.com/) access key into `PROFILE.web3formsAccessKey` in `src/data/portfolio.ts` for direct form submissions.
+---
 
-## 3. Deploy Free on GitHub Pages
+## Contact
 
-1. Create a new public repository on GitHub named **`xzasakue12.github.io`** (for the clean root URL `https://xzasakue12.github.io`, or any repo name such as `portfolio`).
-2. Push this project to the `main` branch:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial Flutter developer portfolio"
-   git branch -M main
-   git remote add origin https://github.com/xzasakue12/xzasakue12.github.io.git
-   git push -u origin main
-   ```
-3. On GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-4. Every push to `main` automatically builds and publishes your live portfolio!
+- **Email:** xzasakue12@gmail.com
+- **Portfolio:** https://xzasakue12.github.io/
+- **GitHub:** https://github.com/xzasakue12
