@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="55%" stop-color="#1A1D24"/>
+      <stop offset="100%" stop-color="#141416"/>
+    </linearGradient>
+    <radialGradient id="sosGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFDB70"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="540" cy="240" r="190" fill="url(#sosGlow)"/>
+  <!-- Subtle Grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/><line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/><line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="200" y1="0" x2="200" y2="500"/><line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+  </g>
+  <!-- Left Feature Callout -->
+  <rect x="52" y="54" width="166" height="30" rx="15" fill="#23304A" stroke="#60A5FA" stroke-opacity="0.45"/>
+  <text x="135" y="74" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="12" fill="#93C5FD">GOVTECH • SOS APP</text>
+  <text x="52" y="138" font-family="Manrope, sans-serif" font-weight="800" font-size="34" fill="#FAFAFA">Thailand</text>
+  <text x="52" y="178" font-family="Manrope, sans-serif" font-weight="800" font-size="34" fill="#FFDB70">Tourist Police</text>
+  <text x="52" y="218" font-family="Manrope, sans-serif" font-weight="500" font-size="15" fill="#B8BDC7">Agora RTC Voice/Video • CallKit &amp; PushKit</text>
+  <text x="52" y="242" font-family="Manrope, sans-serif" font-weight="500" font-size="15" fill="#B8BDC7">Dual Roles (Tourist &amp; Officer) • ThaiD</text>
+  <!-- Feature Pills -->
+  <rect x="52" y="284" width="128" height="34" rx="10" fill="#232326" stroke="#383838"/>
+  <text x="116" y="306" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="600" font-size="12" fill="#FAFAFA">380+ Commits</text>
+  <rect x="190" y="284" width="144" height="34" rx="10" fill="#232326" stroke="#383838"/>
+  <text x="262" y="306" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="600" font-size="12" fill="#FFDB70">iOS Lock-Screen VoIP</text>
+  <text x="52" y="446" font-family="Manrope, sans-serif" font-weight="500" font-size="12" fill="#7C808B">Placeholder preview — replace with real screenshot in public/images/projects/</text>
+  <!-- Right Phone Mockup -->
+  <rect x="470" y="42" width="248" height="416" rx="34" fill="#121316" stroke="#3B3D44" stroke-width="3"/>
+  <rect x="484" y="56" width="220" height="388" rx="24" fill="#1A1D24"/>
+  <rect x="556" y="66" width="76" height="14" rx="7" fill="#0E0F12"/>
+  <!-- SOS Screen Inside Phone -->
+  <text x="594" y="114" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="13" fill="#FAFAFA">EMERGENCY SOS 1155</text>
+  <text x="594" y="132" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="500" font-size="11" fill="#9CA3AF">Voice &amp; Video Call Ready</text>
+  <circle cx="594" cy="214" r="56" fill="#EF4444" fill-opacity="0.16" stroke="#EF4444" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="594" cy="214" r="40" fill="#DC2626"/>
+  <text x="594" y="220" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">SOS</text>
+  <!-- Mini Cards Inside Phone -->
+  <rect x="502" y="294" width="184" height="52" rx="12" fill="#232734" stroke="#333A4D"/>
+  <circle cx="524" cy="320" r="10" fill="url(#accent)"/>
+  <rect x="544" y="310" width="94" height="8" rx="4" fill="#E5E7EB"/>
+  <rect x="544" y="325" width="122" height="6" rx="3" fill="#6B7280"/>
+  <rect x="502" y="358" width="184" height="52" rx="12" fill="#232734" stroke="#333A4D"/>
+  <circle cx="524" cy="384" r="10" fill="#3B82F6"/>
+  <rect x="544" y="374" width="108" height="8" rx="4" fill="#E5E7EB"/>
+  <rect x="544" y="389" width="84" height="6" rx="3" fill="#6B7280"/>
+</svg>

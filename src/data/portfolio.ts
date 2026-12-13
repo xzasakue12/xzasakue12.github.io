@@ -1,0 +1,1193 @@
+export type Lang = 'en' | 'th';
+
+export interface LocalizedText {
+  en: string;
+  th: string;
+}
+
+export interface LocalizedList {
+  en: string[];
+  th: string[];
+}
+
+export type ProjectCategory = 'all' | 'govtech' | 'fintech' | 'fitness' | 'research';
+
+export interface UiHighlight {
+  title: LocalizedText;
+  badge: string;
+  /** Index inside project.gallery to jump to when clicked */
+  galleryIndex: number;
+  summary: LocalizedText;
+  implementation: LocalizedText;
+}
+
+export interface ArchitectureLayer {
+  layer: LocalizedText;
+  items: string[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  subtitle: LocalizedText;
+  category: Exclude<ProjectCategory, 'all'>;
+  categoryLabel: LocalizedText;
+  status: LocalizedText;
+  statusVariant: 'live' | 'shipped' | 'research';
+  period: LocalizedText;
+  role: LocalizedText;
+  platforms: string[];
+  /** Replace with your real phone screenshot in public/images/projects/ */
+  coverImage: string;
+  /** Add extra phone screenshots here to enable the modal screenshot gallery */
+  gallery: { src: string; caption: LocalizedText }[];
+  shortDescription: LocalizedText;
+  overview: LocalizedText;
+  highlights: LocalizedList;
+  techStack: string[];
+  uiHighlights: UiHighlight[];
+  architectureLayers: ArchitectureLayer[];
+  folderTree: string;
+  /**
+   * TODO: Replace with exact Google Play package URL if different, e.g.
+   * https://play.google.com/store/apps/details?id=your.package.name
+   */
+  googlePlayUrl?: string;
+  appStoreUrl?: string;
+  liveDemoUrl?: string;
+  githubUrl?: string;
+}
+
+export interface ServiceItem {
+  id: string;
+  icon: 'smartphone' | 'radio' | 'rocket' | 'database';
+  title: LocalizedText;
+  description: LocalizedText;
+}
+
+export interface SkillChip {
+  name: string;
+  color: string;
+  icon: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: LocalizedText;
+  company: string;
+  location: LocalizedText;
+  /** YYYY-MM format for automatic duration calculation */
+  startYM: string;
+  /** YYYY-MM format, or null if Present */
+  endYM: string | null;
+  periodLabel: LocalizedText;
+  bullets: LocalizedList;
+}
+
+export interface EducationItem {
+  id: string;
+  degree: LocalizedText;
+  institution: LocalizedText;
+  period: string;
+  gpa: string;
+  highlights: LocalizedList;
+}
+
+export const PROFILE = {
+  name: 'Natthasit Chaisaeng',
+  /** Optional: replace with your Thai full name if you prefer Thai display in TH mode */
+  nameTh: 'Natthasit Chaisaeng',
+  role: {
+    en: 'Mobile App Developer (Flutter)',
+    th: 'นักพัฒนาแอปมือถือ (Flutter)',
+  } satisfies LocalizedText,
+  avatar: './images/avatar.jpg',
+  email: 'xzasakue12@gmail.com',
+  phone: '0963507508',
+  phoneFormatted: '096-350-7508',
+  location: {
+    en: 'Bangkok, Thailand',
+    th: 'กรุงเทพมหานคร, ประเทศไทย',
+  } satisfies LocalizedText,
+  timezone: 'Asia/Bangkok',
+  utcOffset: 'UTC+07:00',
+  /** Put your actual PDF file into public/cv/Natthasit_Chaisaeng_Resume.pdf */
+  resumePdfPath: './cv/Natthasit_Chaisaeng_Resume.pdf',
+  /**
+   * Optional: Paste a free Web3Forms access key (https://web3forms.com)
+   * so the Contact Form sends directly to your email on GitHub Pages.
+   * When left empty, the form automatically opens a pre-filled email draft via mailto.
+   */
+  web3formsAccessKey: '',
+  socials: {
+    github: 'https://github.com/xzasakue12',
+    /** Add your LinkedIn profile URL here to automatically display the LinkedIn icon */
+    linkedin: '',
+    googlePlay: 'https://play.google.com/store/apps/details?id=tourist.police.app',
+    email: 'mailto:xzasakue12@gmail.com',
+  },
+  /** Update if you deploy under a sub-repo path (e.g. https://xzasakue12.github.io/portfolio) */
+  siteUrl: 'https://xzasakue12.github.io',
+};
+
+export const UI_COPY = {
+  nav: {
+    about: { en: 'About', th: 'เกี่ยวกับผม' },
+    resume: { en: 'Resume', th: 'เรซูเม่' },
+    portfolio: { en: 'Portfolio', th: 'ผลงาน' },
+    contact: { en: 'Contact', th: 'ติดต่อ' },
+  },
+  sidebar: {
+    showContacts: { en: 'Show Contacts', th: 'ดูช่องทางติดต่อ' },
+    hideContacts: { en: 'Hide Contacts', th: 'ซ่อนช่องทางติดต่อ' },
+    email: { en: 'Email', th: 'อีเมล' },
+    phone: { en: 'Phone', th: 'โทรศัพท์' },
+    location: { en: 'Location', th: 'ที่อยู่' },
+    localTime: { en: 'Local Time', th: 'เวลาท้องถิ่น' },
+    viewPhoto: { en: 'View photo', th: 'ดูรูปโปรไฟล์' },
+    copied: { en: 'Copied!', th: 'คัดลอกแล้ว!' },
+  },
+  about: {
+    title: { en: 'About me', th: 'เกี่ยวกับผม' },
+    whatImDoing: { en: "What I'm doing", th: 'สิ่งที่ผมทำได้' },
+    skillsTitle: { en: 'Tech Stack & Skills', th: 'เทคโนโลยีและทักษะหลัก' },
+    askAiTitle: { en: 'Still curious? Ask AI about my work', th: 'อยากรู้จักผลงานเพิ่มเติม? ลองถาม AI ได้เลย' },
+    askAiHint: {
+      en: 'Open a pre-filled prompt summarizing my Flutter experience and shipped apps',
+      th: 'เปิดพรอมต์สรุปประสบการณ์และแอป Flutter ที่ผมพัฒนาไว้แล้วทันที',
+    },
+  },
+  resume: {
+    title: { en: 'Resume', th: 'เรซูเม่และประสบการณ์' },
+    experience: { en: 'Work Experience', th: 'ประสบการณ์ทำงาน' },
+    education: { en: 'Education', th: 'การศึกษา' },
+    skillMatrix: { en: 'Technical Proficiency', th: 'สรุปทักษะแยกตามหมวด' },
+    languages: { en: 'Languages', th: 'ภาษา' },
+    downloadCv: { en: 'Download CV (PDF)', th: 'ดาวน์โหลดเรซูเม่ (PDF)' },
+    printResume: { en: 'Print / Save PDF', th: 'พิมพ์ / บันทึก PDF' },
+  },
+  portfolio: {
+    title: { en: 'Portfolio', th: 'ผลงานและโปรเจค' },
+    subtitle: {
+      en: 'Production Flutter applications shipped on Google Play & App Store, plus my university GPS research project. Click any card for full technical details.',
+      th: 'แอป Flutter ที่ขึ้น Store ใช้งานจริงทั้ง Android & iOS รวมถึงโปรเจควิจัย GPS คลิกที่การ์ดเพื่อดูรายละเอียดเชิงเทคนิคและภาพหน้าจอแอปครับ',
+    },
+    filters: {
+      all: { en: 'All', th: 'ทั้งหมด' },
+      govtech: { en: 'Tourism / SOS', th: 'ท่องเที่ยว / SOS' },
+      fintech: { en: 'Fintech', th: 'การเงิน / E-Wallet' },
+      fitness: { en: 'Fitness', th: 'ฟิตเนส' },
+      research: { en: 'Research', th: 'งานวิจัย' },
+    } satisfies Record<ProjectCategory, LocalizedText>,
+    viewDetails: { en: 'Case Study', th: 'ดูรายละเอียด' },
+    googlePlay: { en: 'Google Play', th: 'Google Play' },
+    appStore: { en: 'App Store', th: 'App Store' },
+    liveDemo: { en: 'Live Demo', th: 'ลองเล่น Demo' },
+    github: { en: 'GitHub', th: 'GitHub' },
+    modalOverview: { en: 'Project Overview', th: 'ภาพรวมโปรเจค' },
+    modalHighlights: { en: 'Key Contributions & Engineering', th: 'ฟีเจอร์และงานที่รับผิดชอบ' },
+    modalTech: { en: 'Tech Stack', th: 'เทคโนโลยีที่ใช้' },
+    modalRole: { en: 'Role', th: 'บทบาท' },
+    modalPeriod: { en: 'Timeline', th: 'ระยะเวลา' },
+    modalPlatforms: { en: 'Platforms', th: 'แพลตฟอร์ม' },
+    modalTabUi: { en: 'Overview & UI Screens', th: 'ภาพรวมและตัวอย่าง UI' },
+    modalTabArch: { en: 'Project Structure & Architecture', th: 'โครงสร้างโปรเจค & สถาปัตยกรรม' },
+    modalUiSectionTitle: { en: 'Key UI Screens & Flows', th: 'ตัวอย่างหน้าจอ UI และการทำงานเด่น' },
+    modalUiClickHint: { en: 'Click any screen card to preview it above', th: 'คลิกที่การ์ดเพื่อสลับดูภาพหน้าจอนั้นด้านบน' },
+    modalArchTitle: { en: 'System Architecture Flow', th: 'แผนผังสถาปัตยกรรมและการไหลของข้อมูล' },
+    modalTreeTitle: { en: 'Project Module Structure', th: 'ตัวอย่างโครงสร้างโฟลเดอร์โปรเจค' },
+    modalTreeNote: {
+      en: 'Feature-first modular layout reflecting the production stack (sanitized for confidentiality).',
+      th: 'โครงสร้างแบบ Feature-first ที่สะท้อนสถาปัตยกรรมจริงของโปรเจค (ปรับชื่อไฟล์เพื่อรักษาความลับขององค์กร)',
+    },
+    screenshotHint: {
+      en: 'Screenshots for Thailand Tourist Police, Salaya Market, and Jetts TH are from live Google Play Store listings. Click any card to browse all screens.',
+      th: 'ภาพหน้าจอของ Thailand Tourist Police, Salaya Market และ Jetts TH ดึงมาจากหน้า Google Play จริง คลิกที่การ์ดเพื่อเลื่อนดูครบทุกหน้าจอได้เลยครับ',
+    },
+  },
+  contact: {
+    title: { en: 'Contact', th: 'ติดต่อผม' },
+    mapTitle: { en: 'Bangkok, Thailand', th: 'กรุงเทพมหานคร, ประเทศไทย' },
+    mapSubtitle: { en: 'Available for Flutter & Mobile Development opportunities', th: 'เปิดรับโอกาสงานพัฒนาแอป Flutter & Mobile Application' },
+    loadMap: { en: 'Load interactive map', th: 'โหลดแผนที่แบบโต้ตอบ' },
+    openGoogleMaps: { en: 'Open in Google Maps', th: 'เปิดใน Google Maps' },
+    formTitle: { en: 'Contact Form', th: 'ส่งข้อความติดต่อ' },
+    namePlaceholder: { en: 'Full name', th: 'ชื่อ-นามสกุล' },
+    emailPlaceholder: { en: 'Email address', th: 'อีเมลของคุณ' },
+    subjectPlaceholder: { en: 'Subject', th: 'หัวข้อที่ต้องการติดต่อ' },
+    messagePlaceholder: { en: 'Your message...', th: 'พิมพ์ข้อความของคุณที่นี่...' },
+    send: { en: 'Send Message', th: 'ส่งข้อความ' },
+    sending: { en: 'Sending...', th: 'กำลังส่ง...' },
+    sentSuccess: {
+      en: 'Message sent! Thank you for reaching out — I will reply soon.',
+      th: 'ส่งข้อความเรียบร้อยแล้วครับ ขอบคุณที่ติดต่อเข้ามา ผมจะรีบตอบกลับครับ',
+    },
+    mailtoFallback: {
+      en: 'Opening your email app with a pre-filled message to xzasakue12@gmail.com.',
+      th: 'กำลังเปิดแอปอีเมลพร้อมข้อความที่กรอกไว้ไปยัง xzasakue12@gmail.com ครับ',
+    },
+    copyEmail: { en: 'Copy Email', th: 'คัดลอกอีเมล' },
+  },
+};
+
+export const ABOUT_PARAGRAPHS: LocalizedList = {
+  en: [
+    'Mobile Application Developer specializing in Flutter & Dart, with 3 production apps shipped across fintech, tourism/government safety, and fitness. I focus on turning prototypes and API specifications into reliable, responsive mobile apps — covering state management (Bloc / Cubit / Provider), native device integrations, real-time communication, and end-to-end Play Store & App Store releases.',
+    'As a Computer Science & Artificial Intelligence graduate (GPA 3.49), I combine solid mobile engineering with data skills (Python, SQL) and production debugging via Firebase Crashlytics to build features users genuinely rely on.',
+  ],
+  th: [
+    'นักพัฒนาแอปพลิเคชันมือถือที่เชี่ยวชาญด้าน Flutter & Dart มีผลงานพัฒนาและปล่อยแอป Production ใช้งานจริงแล้ว 3 แอป ครอบคลุมกลุ่ม Fintech (E-Wallet), ท่องเที่ยว/ความปลอดภัยภาครัฐ (SOS) และ Fitness ถนัดการเปลี่ยน Prototype และ API Spec ให้เป็นแอปที่เสถียร ใช้งานลื่นไหล ทั้งด้าน Responsive UI, State Management (Bloc / Cubit / Provider), ฟีเจอร์ Native ไปจนถึงการปล่อยแอปขึ้น Play Store และ App Store ครบวงจร',
+    'สำเร็จการศึกษาวท.บ. วิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ (เกรดเฉลี่ย 3.49) สามารถนำทักษะด้านข้อมูล (Python, SQL) และการวิเคราะห์แก้บั๊กใน Production ผ่าน Firebase Crashlytics มาต่อยอดฟีเจอร์ที่ตอบโจทย์ผู้ใช้งานจริงได้เป็นอย่างดี',
+  ],
+};
+
+export const QUICK_STATS = [
+  {
+    value: '3',
+    label: { en: 'Production Apps Shipped', th: 'แอป Production ขึ้น Store' },
+  },
+  {
+    value: '380+',
+    label: { en: 'Commits (Top Contributor)', th: 'Commits (Top Contributor)' },
+  },
+  {
+    value: 'Android & iOS',
+    label: { en: 'End-to-End Store Releases', th: 'ปล่อยแอปครบทั้ง 2 แพลตฟอร์ม' },
+  },
+  {
+    value: '3.49',
+    label: { en: 'GPA · B.Sc. CS & AI', th: 'เกรดเฉลี่ย · วท.บ. CS & AI' },
+  },
+];
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: 'mobile-apps',
+    icon: 'smartphone',
+    title: {
+      en: 'Flutter Mobile Apps (Android & iOS)',
+      th: 'พัฒนาแอปมือถือ Flutter (Android & iOS)',
+    },
+    description: {
+      en: 'Building clean, responsive cross-platform apps with Bloc / Cubit, Hydrated Bloc, Provider, GoRouter, GetIt, localization, and REST APIs via Dio.',
+      th: 'พัฒนาแอปครอสแพลตฟอร์มที่รองรับทุกขนาดหน้าจอด้วย Bloc / Cubit, Hydrated Bloc, Provider, GoRouter, GetIt, รองรับหลายภาษา และเชื่อมต่อ REST API ผ่าน Dio',
+    },
+  },
+  {
+    id: 'realtime-native',
+    icon: 'radio',
+    title: {
+      en: 'Real-Time Calls & Native Integrations',
+      th: 'ระบบโทร Real-Time และฟีเจอร์ Native',
+    },
+    description: {
+      en: 'Implementing Agora RTC voice/video calls, iOS PushKit VoIP & CallKit (even when locked/closed), WebSockets, Google Maps, QR scan/generate, and camera flows.',
+      th: 'พัฒนาระบบโทรเสียง/วิดีโอด้วย Agora RTC, รับสายบน iOS Lock-Screen ผ่าน PushKit VoIP & CallKit, WebSocket, Google Maps, สแกน/สร้าง QR และกล้องถ่ายรูป',
+    },
+  },
+  {
+    id: 'release-stability',
+    icon: 'rocket',
+    title: {
+      en: 'Store Releases & Production Stability',
+      th: 'ปล่อยแอปขึ้น Store และดูแลความเสถียร',
+    },
+    description: {
+      en: 'End-to-end delivery across UAT/Production environments, Play Store & App Store builds, unit/Bloc tests (mocktail), Firebase Crashlytics fixes, and Android SDK 36 upgrades.',
+      th: 'ดูแลครบตั้งแต่แบ่ง Environment (UAT/Prod), Versioning, Build ขึ้น Play Store & App Store, เขียน Unit/Bloc Test (mocktail), แก้ Crash ผ่าน Crashlytics และอัปเกรด SDK 36',
+    },
+  },
+  {
+    id: 'auth-data',
+    icon: 'database',
+    title: {
+      en: 'Auth, Firebase & Data-Driven Features',
+      th: 'ระบบยืนยันตัวตน Firebase และงานข้อมูล',
+    },
+    description: {
+      en: 'Integrating ThaiD / OAuth, Google & Apple Sign-In, PIN lock, secure storage, full Firebase suite (FCM, Remote Config, Firestore), plus Python & SQL analysis.',
+      th: 'เชื่อมต่อระบบยืนยันตัวตน ThaiD / OAuth, Google & Apple Sign-In, PIN Lock, Firebase ครบชุด (FCM, Remote Config, Firestore) พร้อมใช้ Python & SQL สนับสนุนข้อมูล',
+    },
+  },
+];
+
+export const SKILL_MARQUEE_ROWS: SkillChip[][] = [
+  [
+    { name: 'Flutter', color: '#42A5F5', icon: 'flutter' },
+    { name: 'Dart', color: '#13B9FD', icon: 'dart' },
+    { name: 'Bloc / Cubit', color: '#818CF8', icon: 'bloc' },
+    { name: 'Hydrated Bloc', color: '#A78BFA', icon: 'bloc' },
+    { name: 'Provider', color: '#F472B6', icon: 'bloc' },
+    { name: 'GoRouter', color: '#38BDF8', icon: 'route' },
+    { name: 'Dio REST API', color: '#34D399', icon: 'api' },
+    { name: 'GetIt DI', color: '#FBBF24', icon: 'bloc' },
+    { name: 'Drift (SQLite)', color: '#60A5FA', icon: 'database' },
+    { name: 'FVM', color: '#42A5F5', icon: 'flutter' },
+    { name: 'Android (SDK 36)', color: '#3DDC84', icon: 'android' },
+    { name: 'iOS', color: '#E5E7EB', icon: 'apple' },
+  ],
+  [
+    { name: 'Firebase', color: '#FFCA28', icon: 'firebase' },
+    { name: 'Crashlytics', color: '#FB923C', icon: 'firebase' },
+    { name: 'Cloud Messaging (FCM)', color: '#FBBF24', icon: 'firebase' },
+    { name: 'Cloud Firestore', color: '#F59E0B', icon: 'database' },
+    { name: 'Agora RTC', color: '#60A5FA', icon: 'rtc' },
+    { name: 'CallKit & PushKit VoIP', color: '#F87171', icon: 'rtc' },
+    { name: 'WebSocket', color: '#2DD4BF', icon: 'rtc' },
+    { name: 'Google Maps', color: '#34A853', icon: 'maps' },
+    { name: 'QR Scan / Generate', color: '#FCD34D', icon: 'qr' },
+    { name: 'ThaiD / OAuth', color: '#93C5FD', icon: 'shield' },
+    { name: 'Google & Apple Sign-In', color: '#E5E7EB', icon: 'shield' },
+    { name: 'Play Store & App Store', color: '#34A853', icon: 'store' },
+  ],
+  [
+    { name: 'Python', color: '#FFD43B', icon: 'python' },
+    { name: 'FastAPI', color: '#009688', icon: 'fastapi' },
+    { name: 'SQL / SQLAlchemy', color: '#38BDF8', icon: 'database' },
+    { name: 'TypeScript', color: '#3178C6', icon: 'typescript' },
+    { name: 'Node.js', color: '#539E43', icon: 'nodejs' },
+    { name: 'NestJS', color: '#E0234E', icon: 'nestjs' },
+    { name: 'Prisma', color: '#38BDF8', icon: 'prisma' },
+    { name: 'Next.js & React', color: '#61DAFB', icon: 'react' },
+    { name: 'Go (Basic)', color: '#00ADD8', icon: 'go' },
+    { name: 'Docker', color: '#2496ED', icon: 'docker' },
+    { name: 'Git & GitHub Actions', color: '#F3F4F6', icon: 'github' },
+    { name: 'GitLab', color: '#FC6D26', icon: 'gitlab' },
+    { name: 'Postman', color: '#FF6C37', icon: 'postman' },
+    { name: 'VS Code', color: '#23A9F2', icon: 'vscode' },
+    { name: 'Mocktail & Bloc Tests', color: '#A3E635', icon: 'test' },
+  ],
+];
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    id: 'natachat-ft',
+    role: {
+      en: 'Application Developer (Full-time)',
+      th: 'Application Developer (ประจำ)',
+    },
+    company: 'Natachat Company Limited',
+    location: { en: 'Bangkok, Thailand', th: 'กรุงเทพมหานคร, ประเทศไทย' },
+    startYM: '2026-03',
+    endYM: null,
+    periodLabel: {
+      en: 'Mar 2026 — Present',
+      th: 'มี.ค. 2026 — ปัจจุบัน',
+    },
+    bullets: {
+      en: [
+        'Develop and maintain 3 production Flutter apps on Android and iOS across fintech, government, and fitness.',
+        'Top contributor on Thailand Tourist Police (380+ commits) and Salaya Market e-wallet; turn prototypes and API specs into shipped features.',
+        'Ship store releases end to end, such as Salaya Market v1.0 to v1.3.0 in 2026: versioning, UAT/production environments, Play Store and App Store builds.',
+        'Fix production crashes and platform issues using Firebase Crashlytics, including iOS lock-screen call answering, camera crashes, and Android SDK 36 upgrade.',
+      ],
+      th: [
+        'พัฒนาและดูแลแอป Flutter ในระดับ Production จำนวน 3 แอป ทั้ง Android และ iOS ครอบคลุมด้าน Fintech, ภาครัฐ และ Fitness',
+        'เป็น Top Contributor ในโปรเจค Thailand Tourist Police (380+ commits) และแอป E-Wallet Salaya Market แปลง Prototype และ API Spec เป็นฟีเจอร์ที่ขึ้นใช้งานจริง',
+        'รับผิดชอบการปล่อยเวอร์ชันขึ้น Store แบบ End-to-End เช่น Salaya Market v1.0 ถึง v1.3.0 ในปี 2026 ตั้งแต่การจัดการ Version, Environment (UAT/Production) จนถึงการ Build ขึ้น Play Store และ App Store',
+        'วิเคราะห์และแก้ปัญหา Crash ใน Production ด้วย Firebase Crashlytics เช่น การรับสายบนหน้าจอล็อกของ iOS, บั๊กกล้องค้าง และการอัปเกรด Android SDK 36',
+      ],
+    },
+  },
+  {
+    id: 'natachat-freelance',
+    role: {
+      en: 'Freelance Mobile Developer',
+      th: 'Freelance Mobile Developer',
+    },
+    company: 'Natachat Company Limited',
+    location: { en: 'Bangkok, Thailand', th: 'กรุงเทพมหานคร, ประเทศไทย' },
+    startYM: '2025-12',
+    endYM: '2026-03',
+    periodLabel: {
+      en: 'Dec 2025 — Mar 2026',
+      th: 'ธ.ค. 2025 — มี.ค. 2026',
+    },
+    bullets: {
+      en: [
+        'Built Jetts TH features on contract (member points system, personal-training screens, 10-week program tracking) and kicked off the Salaya Market app.',
+        'Offered a full-time Application Developer role based on delivery quality and speed.',
+      ],
+      th: [
+        'พัฒนาฟีเจอร์ให้แอป Jetts TH ในรูปแบบสัญญาจ้าง (ระบบสะสมแต้มสมาชิก, หน้าจอ Personal Training, ระบบติดตามโปรแกรม 10 สัปดาห์) และเริ่มต้นวางโครงสร้างแอป Salaya Market',
+        'ได้รับข้อเสนอให้บรรจุเป็นพนักงานประจำจากคุณภาพการส่งมอบงาน',
+      ],
+    },
+  },
+];
+
+export const EDUCATION: EducationItem[] = [
+  {
+    id: 'cru-cs-ai',
+    degree: {
+      en: 'B.Sc. in Computer Science and Artificial Intelligence',
+      th: 'วท.บ. วิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์',
+    },
+    institution: {
+      en: 'Chandrakasem Rajabhat University',
+      th: 'มหาวิทยาลัยราชภัฏจันทรเกษม',
+    },
+    period: '2022 — 2025',
+    gpa: '3.49 / 4.00',
+    highlights: {
+      en: [
+        'Research project: PawPaths — GPS pet-tracking Android app with real-time Google Maps location and geofencing safe zones (50–1,000 m radius) that alert owners when a cat leaves.',
+        'Built with Firebase Authentication and Cloud Firestore; field-tested with 5 cat owners achieving 14.5–21.6 m location accuracy.',
+      ],
+      th: [
+        'โปรเจควิจัยจบการศึกษา: PawPaths แอป Android ติดตามตำแหน่งสัตว์เลี้ยงด้วย GPS แบบ Real-time บน Google Maps พร้อมระบบ Geofencing กำหนดพื้นที่ปลอดภัย (รัศมี 50–1,000 ม.) แจ้งเตือนทันทีเมื่อแมวออกนอกเขต',
+        'พัฒนาด้วย Firebase Authentication และ Cloud Firestore ทดสอบใช้งานจริงกับเจ้าของแมว 5 ราย ได้ความแม่นยำตำแหน่ง 14.5–21.6 เมตร',
+      ],
+    },
+  },
+];
+
+export const SKILL_GROUPS: { title: LocalizedText; items: string[] }[] = [
+  {
+    title: { en: 'Flutter & Dart', th: 'Flutter & Dart' },
+    items: ['Bloc / Cubit', 'Hydrated Bloc', 'Provider', 'GoRouter', 'Dio (REST API)', 'GetIt', 'Drift (SQLite)', 'FVM', 'Easy Localization', 'Responsive UI'],
+  },
+  {
+    title: { en: 'Native Device Features', th: 'ฟีเจอร์ Native บนมือถือ' },
+    items: ['Google Maps & Geolocator', 'QR Scan / Generate', 'Camera & Image Cropper', 'Secure Storage', 'Push Notifications (FCM + Local)'],
+  },
+  {
+    title: { en: 'Real-Time & Calls', th: 'Real-Time และระบบโทร' },
+    items: ['Agora RTC Voice/Video', 'CallKit + iOS PushKit VoIP', 'WebSocket Real-Time Updates'],
+  },
+  {
+    title: { en: 'Firebase Ecosystem', th: 'Firebase' },
+    items: ['Crashlytics', 'Analytics', 'Remote Config', 'Performance', 'App Check', 'Cloud Messaging', 'Realtime Database', 'Cloud Firestore'],
+  },
+  {
+    title: { en: 'Authentication & Security', th: 'ระบบยืนยันตัวตน' },
+    items: ['OAuth / ThaiD', 'Google Sign-In', 'Apple Sign-In', 'PIN Lock'],
+  },
+  {
+    title: { en: 'Quality, CI/CD & Store Releases', th: 'คุณภาพโค้ด CI/CD และปล่อยแอป' },
+    items: ['Unit & Bloc Tests (mocktail / bloc_test)', 'Integration Tests', 'GitHub Actions', 'Android (SDK 36) & iOS Builds', 'Play Store & App Store'],
+  },
+  {
+    title: { en: 'Backend, Web & Data', th: 'Backend, Web และข้อมูล' },
+    items: ['Python (FastAPI, Pandas, NumPy)', 'SQL / SQLAlchemy', 'TypeScript / Node.js', 'NestJS & Prisma', 'Next.js & React', 'Go (Basic)'],
+  },
+  {
+    title: { en: 'Developer Tooling', th: 'เครื่องมือพัฒนา' },
+    items: ['Git (GitHub / GitLab)', 'Docker', 'Postman', 'VS Code', 'Android Studio'],
+  },
+];
+
+export const LANGUAGES_SPOKEN = [
+  {
+    name: { en: 'Thai', th: 'ภาษาไทย' },
+    level: { en: 'Native', th: 'ภาษาแม่ (Native)' },
+  },
+  {
+    name: { en: 'English', th: 'ภาษาอังกฤษ' },
+    level: { en: 'Basic – Reading & Technical Docs', th: 'พื้นฐาน – อ่านเอกสารทางเทคนิคได้ดี' },
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'thailand-tourist-police',
+    title: 'Thailand Tourist Police',
+    subtitle: {
+      en: 'Tourist Safety & Emergency SOS App',
+      th: 'แอปความปลอดภัยนักท่องเที่ยวและแจ้งเหตุ SOS',
+    },
+    category: 'govtech',
+    categoryLabel: { en: 'Tourism / SOS', th: 'ท่องเที่ยว / SOS' },
+    status: { en: 'Active Production', th: 'ใช้งานจริงบน Store' },
+    statusVariant: 'live',
+    period: { en: 'Jun 2026 — Present', th: 'มิ.ย. 2026 — ปัจจุบัน' },
+    role: { en: 'Top Contributor (380+ commits)', th: 'Top Contributor (380+ commits)' },
+    platforms: ['Android', 'iOS'],
+    coverImage: './images/projects/tourist-police/cover.jpg',
+    gallery: [
+      {
+        src: './images/projects/tourist-police/cover.jpg',
+        caption: {
+          en: 'Thailand Tourist Police — App Overview (Google Play)',
+          th: 'ภาพรวมแอป Thailand Tourist Police (จาก Google Play)',
+        },
+      },
+      {
+        src: './images/projects/tourist-police/screen-1.jpg',
+        caption: {
+          en: 'Home Screen, Safety Alerts & Emergency SOS Button',
+          th: 'หน้าหลัก การแจ้งเตือนความปลอดภัย และปุ่ม SOS ฉุกเฉิน',
+        },
+      },
+      {
+        src: './images/projects/tourist-police/screen-2.jpg',
+        caption: {
+          en: 'Guardian Chat & Incident Category Selection',
+          th: 'หน้าแชท Guardian และเลือกประเภทการแจ้งเหตุ',
+        },
+      },
+      {
+        src: './images/projects/tourist-police/screen-3.jpg',
+        caption: {
+          en: 'Tourist News, Announcements & Travel Updates',
+          th: 'หน้าข่าวสารและประกาศสำหรับนักท่องเที่ยว',
+        },
+      },
+      {
+        src: './images/projects/tourist-police/screen-4.jpg',
+        caption: {
+          en: 'Additional In-App Screen (Google Play)',
+          th: 'หน้าจอเพิ่มเติมจากแอปจริง (Google Play)',
+        },
+      },
+    ],
+    shortDescription: {
+      en: 'Emergency SOS voice/video calling with Agora RTC & iOS PushKit/CallKit, dual tourist/officer roles, ThaiD login, and distance-sorted nearby agencies.',
+      th: 'แอปแจ้งเหตุฉุกเฉิน SOS โทรเสียง/วิดีโอด้วย Agora RTC พร้อม iOS PushKit/CallKit, รองรับทั้งฝั่งนักท่องเที่ยวและเจ้าหน้าที่ในแอปเดียว, ล็อกอิน ThaiD และค้นหาสถานที่ใกล้เคียง',
+    },
+    overview: {
+      en: 'A unified real-time tourist safety and emergency response application built in Flutter, enabling tourists to request rapid help via SOS voice/video calls or chat while allowing tourist police officers to manage live incidents and availability status inside the same app.',
+      th: 'แอปพลิเคชันดูแลความปลอดภัยและแจ้งเหตุฉุกเฉินสำหรับนักท่องเที่ยวที่พัฒนาด้วย Flutter รองรับทั้งฝั่งนักท่องเที่ยวในการโทรแจ้งเหตุ SOS (เสียง/วิดีโอ) หรือแชท และฝั่งเจ้าหน้าที่ตำรวจท่องเที่ยวในการรับเรื่องและจัดการสถานะออนไลน์แบบ Real-time ภายในแอปเดียว',
+    },
+    highlights: {
+      en: [
+        'Built the end-to-end SOS voice/video call flow with Agora RTC, including custom ringback tone handling.',
+        'Integrated iOS PushKit VoIP and CallKit so incoming SOS calls ring and can be answered even when the app is terminated or the phone is locked.',
+        'Developed two distinct roles in one app: tourists report incidents & chat; officers manage incidents, records, and live online status.',
+        'Implemented ThaiD authentication, onboarding flow, interactive coach-mark tutorial, multi-language support, and nearby places/agencies sorted by distance.',
+        'Top contributor with 380+ commits and Firebase Crashlytics stabilization for lock-screen calling.',
+      ],
+      th: [
+        'พัฒนาระบบโทร SOS แบบเสียงและวิดีโอด้วย Agora RTC พร้อมจัดการเสียงรอสาย (Ringback tone) ครบวงจร',
+        'เชื่อมต่อ iOS PushKit VoIP และ CallKit ให้รับสายแจ้งเหตุบน iOS ได้ทันที แม้ปิดแอปอยู่หรือล็อกหน้าจอ',
+        'พัฒนา 2 บทบาทในแอปเดียว: ฝั่งนักท่องเที่ยวแจ้งเหตุและแชทได้ทันที ส่วนฝั่งเจ้าหน้าที่บริหารจัดการเคส บันทึกข้อมูล และอัปเดตสถานะออนไลน์แบบ Real-time',
+        'เพิ่มระบบยืนยันตัวตน ThaiD, หน้า Onboarding, คู่มือแนะนำการใช้งานแบบ Coach-mark, รองรับหลายภาษา และแสดงสถานที่/หน่วยงานใกล้เคียงเรียงตามระยะทาง',
+        'เป็น Top Contributor มากกว่า 380+ commits พร้อมแก้ปัญหา Crash บน Production ผ่าน Firebase Crashlytics',
+      ],
+    },
+    techStack: ['Flutter', 'Bloc', 'Agora RTC', 'CallKit / PushKit', 'Google Maps', 'ThaiD'],
+    uiHighlights: [
+      {
+        title: {
+          en: 'Home Hub, Alerts & Floating SOS Trigger',
+          th: 'หน้าหลัก แจ้งเตือนฉุกเฉิน และปุ่ม SOS กลางแถบล่าง',
+        },
+        badge: 'Screen 01',
+        galleryIndex: 1,
+        summary: {
+          en: 'Central safety banner, localized announcements, and a prominent red SOS CTA accessible from every main tab for immediate tourist assistance.',
+          th: 'รวมแบนเนอร์แจ้งเตือนเหตุสำคัญ ข่าวสารหลายภาษา และปุ่ม SOS สีแดงเด่นตรงกลางที่นักท่องเที่ยวกดขอความช่วยเหลือได้ทันทีจากทุกหน้า',
+        },
+        implementation: {
+          en: 'Responsive Flutter Scaffold + GoRouter shell navigation + localized Bloc state + Agora RTC SOS voice/video trigger.',
+          th: 'Responsive UI ด้วย Flutter + GoRouter Shell + Bloc State หลายภาษา เชื่อมตรงกับระบบโทรเสียง/วิดีโอ Agora RTC',
+        },
+      },
+      {
+        title: {
+          en: 'Guardian Real-Time Chat & Incident Picker',
+          th: 'หน้าแชท Guardian และ Bottom Sheet เลือกประเภทเหตุ',
+        },
+        badge: 'Screen 02',
+        galleryIndex: 2,
+        summary: {
+          en: 'Guided incident-type bottom sheet paired with real-time chat, photo/location attachment, and live officer-side incident status updates.',
+          th: 'Bottom Sheet ช่วยเลือกประเภทเหตุฉุกเฉินคู่กับหน้าแชท Real-time ส่งรูป/พิกัดได้ และซิงก์ข้อมูลกับฝั่งเจ้าหน้าที่ตำรวจท่องเที่ยวทันที',
+        },
+        implementation: {
+          en: 'Dual-role UI switching (Tourist / Officer) via Bloc + WebSocket streams + iOS PushKit VoIP / CallKit lock-screen call handling.',
+          th: 'สลับมุมมอง 2 บทบาท (นักท่องเที่ยว/เจ้าหน้าที่) ด้วย Bloc + WebSocket พร้อมรองรับรับสายบน iOS Lock-Screen ผ่าน PushKit VoIP & CallKit',
+        },
+      },
+      {
+        title: {
+          en: 'Announcements, Nearby Agencies & Onboarding',
+          th: 'หน้าประกาศข่าวสาร หน่วยงานใกล้เคียง และ Coach-Mark',
+        },
+        badge: 'Screen 03',
+        galleryIndex: 3,
+        summary: {
+          en: 'Rich detail view for tourist advisories alongside distance-sorted nearby agencies on Google Maps, ThaiD login, and interactive coach-mark onboarding.',
+          th: 'หน้ารายละเอียดประกาศสำหรับนักท่องเที่ยว คู่กับระบบค้นหาสถานที่/หน่วยงานใกล้เคียงเรียงตามระยะทางบน Google Maps, ล็อกอิน ThaiD และคู่มือ Coach-Mark',
+        },
+        implementation: {
+          en: 'Google Maps geolocation sorting + OAuth/ThaiD authentication + Firebase Crashlytics monitoring.',
+          th: 'คำนวณระยะทางด้วย Google Maps Geolocation + ระบบยืนยันตัวตน ThaiD/OAuth + ตรวจจับบั๊กด้วย Firebase Crashlytics',
+        },
+      },
+    ],
+    architectureLayers: [
+      {
+        layer: { en: '1. Presentation (UI)', th: '1. หน้าจอ UI (Presentation)' },
+        items: ['Tourist & Officer Views', 'SOS Call UI', 'Coach-Mark & Multi-Language'],
+      },
+      {
+        layer: { en: '2. State & Routing', th: '2. จัดการ State & เส้นทาง' },
+        items: ['Bloc / Cubit', 'GoRouter (Role Guards)', 'GetIt DI'],
+      },
+      {
+        layer: { en: '3. Real-Time & Native', th: '3. ระบบโทร Real-Time & Native' },
+        items: ['Agora RTC Audio/Video', 'CallKit + iOS PushKit VoIP', 'Google Maps & WebSocket'],
+      },
+      {
+        layer: { en: '4. API & Auth Services', th: '4. เชื่อมต่อ API & Cloud' },
+        items: ['Dio REST API', 'ThaiD / OAuth', 'Firebase FCM & Crashlytics'],
+      },
+    ],
+    folderTree: `lib/
+├── core/
+│   ├── di/                # GetIt dependency injection
+│   ├── network/           # Dio client, auth interceptors
+│   ├── router/            # GoRouter role-based routes
+│   └── l10n/              # Multi-language localization
+├── services/
+│   ├── agora_call/        # Agora RTC + custom ringback tone
+│   ├── voip_callkit/      # iOS PushKit VoIP & CallKit bridge
+│   └── location/          # Google Maps & distance sorting
+└── features/
+    ├── auth_thaid/        # ThaiD login & onboarding coach-mark
+    ├── sos_call/          # Emergency voice/video call Bloc & UI
+    ├── incident_chat/     # Tourist report & real-time chat
+    ├── officer_console/   # Officer status, incident queue & records
+    └── nearby_places/     # Distance-sorted agencies & places`,
+    googlePlayUrl: 'https://play.google.com/store/apps/details?id=tourist.police.app',
+  },
+  {
+    id: 'salaya-market',
+    title: 'Salaya Market',
+    subtitle: {
+      en: 'Market E-Wallet & Merchant Ordering App',
+      th: 'แอปกระเป๋าเงินอิเล็กทรอนิกส์ (E-Wallet) และสั่งสินค้าตลาดศาลายา',
+    },
+    category: 'fintech',
+    categoryLabel: { en: 'Fintech', th: 'การเงิน / E-Wallet' },
+    status: { en: 'Active Production', th: 'ใช้งานจริงบน Store' },
+    statusVariant: 'live',
+    period: { en: 'Jan 2026 — Present', th: 'ม.ค. 2026 — ปัจจุบัน' },
+    role: { en: 'Top Contributor (v0.1.0 → v1.3.0)', th: 'Top Contributor (v0.1.0 → v1.3.0)' },
+    platforms: ['Android', 'iOS'],
+    coverImage: './images/projects/salaya-market/cover.jpg',
+    gallery: [
+      {
+        src: './images/projects/salaya-market/cover.jpg',
+        caption: {
+          en: 'Salaya Market — E-Wallet Overview (Google Play)',
+          th: 'ภาพรวมแอป Salaya Market E-Wallet (จาก Google Play)',
+        },
+      },
+      {
+        src: './images/projects/salaya-market/screen-1.jpg',
+        caption: {
+          en: 'Welcome, Member Sign-Up & Voucher Entry',
+          th: 'หน้าต้อนรับ สมัครสมาชิก และใช้งาน Voucher',
+        },
+      },
+      {
+        src: './images/projects/salaya-market/screen-2.jpg',
+        caption: {
+          en: 'E-Wallet Home — Coins Balance, Top-Up, Pay & Transfer',
+          th: 'หน้าหลักกระเป๋าเงิน — ยอดคอยน์ เติมเงิน สแกนจ่าย และโอน',
+        },
+      },
+      {
+        src: './images/projects/salaya-market/screen-3.jpg',
+        caption: {
+          en: 'Transfer & QR Code Payment Flow',
+          th: 'หน้าโอนคอยน์และเลือกจ่ายผ่าน QR Code',
+        },
+      },
+      {
+        src: './images/projects/salaya-market/screen-4.jpg',
+        caption: {
+          en: 'Additional E-Wallet Screen (Google Play)',
+          th: 'หน้าจอเพิ่มเติมจากแอปจริง (Google Play)',
+        },
+      },
+    ],
+    shortDescription: {
+      en: 'Built from v0.1.0 through v1.3.0 store releases: wallet top-up, QR payment, transfers, downloadable slips, merchant bills, and API-connected supply ordering.',
+      th: 'พัฒนาตั้งแต่เวอร์ชันแรก (v0.1.0) จนถึง v1.3.0: เติมเงิน, สแกนจ่าย QR, โอนเงินพร้อมดาวน์โหลดสลิป, ชำระบิลร้านค้า และระบบสั่งซื้อสินค้าที่เช็กสต็อกจริงผ่าน API',
+    },
+    overview: {
+      en: 'A production fintech e-wallet and merchant operations app built from the ground up for Salaya Market. I led core feature delivery from v0.1.0 and managed end-to-end store releases from v1.0 to v1.3.0 across Play Store and App Store.',
+      th: 'แอป E-Wallet และการจัดการร้านค้าสำหรับตลาดศาลายา พัฒนาต่อเนื่องตั้งแต่วางโครงสร้างแรก (v0.1.0) พร้อมรับผิดชอบการปล่อยอัปเดตจริงบน Play Store และ App Store ตั้งแต่ v1.0 ถึง v1.3.0',
+    },
+    highlights: {
+      en: [
+        'Top contributor from the initial version (v0.1.0) to v1.3.0: wallet top-up, QR payment, transfers, and transaction history with downloadable slips.',
+        'Built bill payment for merchants and a supply-ordering workflow with real-time stock and sold-out handling connected to the production REST API.',
+        'Managed end-to-end releases: versioning, UAT/production environments, and Android & iOS store builds.',
+        'Used Bloc and Hydrated Bloc for predictable state management and local state persistence.',
+      ],
+      th: [
+        'เป็น Top Contributor ตั้งแต่เวอร์ชันแรก (v0.1.0) ถึง v1.3.0 พัฒนาฟีเจอร์เติมเงิน, จ่ายผ่าน QR, โอนเงิน และประวัติธุรกรรมพร้อมบันทึกรูปสลิปได้',
+        'สร้างระบบจ่ายบิลสำหรับร้านค้า และระบบสั่งซื้อวัตถุดิบที่รองรับการตรวจสอบจำนวนคงเหลือและสถานะสินค้าหมดเชื่อมต่อ API จริง',
+        'ดูแลการปล่อยขึ้น Store ครบวงจร ทั้งเลขเวอร์ชัน, สภาพแวดล้อม UAT/Production และ Build ทั้ง Android & iOS',
+        'ใช้ Bloc และ Hydrated Bloc จัดการ State ให้เสถียรและจดจำข้อมูลได้ลื่นไหล',
+      ],
+    },
+    techStack: ['Flutter', 'Bloc', 'Hydrated Bloc', 'Firebase', 'QR', 'REST API'],
+    uiHighlights: [
+      {
+        title: {
+          en: 'E-Wallet Home, Balance & Quick Actions',
+          th: 'หน้าหลัก E-Wallet แสดงยอดคงเหลือและปุ่มธุรกรรมด่วน',
+        },
+        badge: 'Screen 01',
+        galleryIndex: 2,
+        summary: {
+          en: 'Clear balance header, one-tap Top-Up / Transfer / Pay shortcuts, loyalty promotions banner, and live recent transaction feed.',
+          th: 'แสดงยอดคอยน์คงเหลือชัดเจน พร้อมปุ่มลัด โอน / เติมคอยน์ / จ่าย แบนเนอร์สิทธิประโยชน์ และประวัติรายการล่าสุดแบบอ่านง่าย',
+        },
+        implementation: {
+          en: 'Hydrated Bloc persists wallet state across app restarts + Dio REST API syncing + responsive card layout.',
+          th: 'ใช้ Hydrated Bloc จดจำสถานะกระเป๋าเงินและเร่งความเร็วตอนเปิดแอป + เชื่อม API ผ่าน Dio',
+        },
+      },
+      {
+        title: {
+          en: 'Transfer & QR Code Payment Flow',
+          th: 'หน้าโอนเงินและจ่ายผ่าน QR Code พร้อมสลิป',
+        },
+        badge: 'Screen 02',
+        galleryIndex: 3,
+        summary: {
+          en: 'Segmented switcher between phone-number transfer and QR scan/generate payment, complete with input validation and downloadable transaction slips.',
+          th: 'สลับวิธีจ่ายระหว่างเบอร์โทรศัพท์กับ QR Code ได้ในหน้าเดียว มีตรวจสอบยอดก่อนยืนยัน และสร้างรูปสลิปให้ดาวน์โหลดเก็บไว้ได้',
+        },
+        implementation: {
+          en: 'Native QR scan/generate + Bloc transaction state machine + image slip capture/save to device gallery.',
+          th: 'เชื่อมต่อสแกน/สร้าง QR แบบ Native + ควบคุม Flow การโอนด้วย Bloc + แปลง Widget เป็นรูปสลิปบันทึกลงเครื่อง',
+        },
+      },
+      {
+        title: {
+          en: 'Onboarding, Voucher & Merchant Ordering',
+          th: 'หน้าเข้าสู่ระบบ Voucher และระบบสั่งวัตถุดิบร้านค้า',
+        },
+        badge: 'Screen 03',
+        galleryIndex: 1,
+        summary: {
+          en: 'Flexible member / voucher entry alongside merchant bill payments and supply ordering with real-time stock & sold-out guards.',
+          th: 'รองรับทั้งสมาชิกและการใช้ Voucher พร้อมระบบจ่ายบิลร้านค้าและสั่งซื้อวัตถุดิบที่เช็กสต็อกจริงและปิดปุ่มอัตโนมัติเมื่อสินค้าหมด',
+        },
+        implementation: {
+          en: 'UAT / Production build flavors (v0.1.0 → v1.3.0) + stock-aware cart Bloc + Play Store & App Store release pipeline.',
+          th: 'แยก Environment UAT/Prod ชัดเจน (v0.1.0 → v1.3.0) + ตะกร้าเช็กสต็อกด้วย Bloc + ปล่อยขึ้น Play Store & App Store',
+        },
+      },
+    ],
+    architectureLayers: [
+      {
+        layer: { en: '1. Presentation (UI)', th: '1. หน้าจอ UI (Presentation)' },
+        items: ['Wallet Dashboard', 'QR Pay & Transfer', 'Downloadable Slip & Supply Cart'],
+      },
+      {
+        layer: { en: '2. Persistent State', th: '2. State & ข้อมูลในเครื่อง' },
+        items: ['Bloc / Cubit', 'Hydrated Bloc Cache', 'Secure Storage & PIN Lock'],
+      },
+      {
+        layer: { en: '3. Domain & Repositories', th: '3. Repository & ธุรกิจ' },
+        items: ['Wallet Transactions', 'Merchant Bill Pay', 'Inventory / Sold-Out Validation'],
+      },
+      {
+        layer: { en: '4. API & Release Ops', th: '4. API & การปล่อยเวอร์ชัน' },
+        items: ['Dio REST API (UAT/Prod)', 'Firebase Analytics & FCM', 'Play Store & App Store v1.0–v1.3'],
+      },
+    ],
+    folderTree: `lib/
+├── core/
+│   ├── env/               # UAT & Production flavor configs
+│   ├── network/           # Dio REST client & error mapper
+│   └── storage/           # Hydrated Bloc & secure PIN storage
+└── features/
+    ├── auth_voucher/      # Member sign-in, guest & voucher flow
+    ├── wallet_home/       # Balance, top-up & member rewards
+    ├── qr_transfer/       # QR scanner/generator & transfer Bloc
+    ├── transaction_slip/  # History list & downloadable slip builder
+    ├── merchant_bills/    # Merchant bill payment workflow
+    └── supply_ordering/   # Catalog, real-time stock & sold-out flow`,
+    googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.salayamarket.e.wallet',
+  },
+  {
+    id: 'jetts-th',
+    title: 'Jetts TH',
+    subtitle: {
+      en: 'Jetts Fitness Thailand Member App',
+      th: 'แอปสมาชิก Jetts Fitness Thailand',
+    },
+    category: 'fitness',
+    categoryLabel: { en: 'Fitness', th: 'ฟิตเนส' },
+    status: { en: 'Shipped', th: 'ปล่อยใช้งานแล้ว' },
+    statusVariant: 'shipped',
+    period: { en: 'Dec 2025 — Aug 2026', th: 'ธ.ค. 2025 — ส.ค. 2026' },
+    role: { en: 'Mobile Developer (Contract → Full-time)', th: 'Mobile Developer (สัญญาจ้าง → ประจำ)' },
+    platforms: ['Android', 'iOS'],
+    coverImage: './images/projects/jetts-th/cover.jpg',
+    gallery: [
+      {
+        src: './images/projects/jetts-th/cover.jpg',
+        caption: {
+          en: 'Jetts TH — Member App Overview (Google Play)',
+          th: 'ภาพรวมแอป Jetts Fitness Thailand (จาก Google Play)',
+        },
+      },
+      {
+        src: './images/projects/jetts-th/screen-1.jpg',
+        caption: {
+          en: 'Daily Fitness Tracking & Member Dashboard',
+          th: 'หน้าหลักติดตามการออกกำลังกายรายวันและสมาชิก',
+        },
+      },
+      {
+        src: './images/projects/jetts-th/screen-2.jpg',
+        caption: {
+          en: 'Class Booking & Waitlist Management',
+          th: 'หน้าจองคลาสออกกำลังกายและระบบคิวรอ',
+        },
+      },
+      {
+        src: './images/projects/jetts-th/screen-3.jpg',
+        caption: {
+          en: 'Jetts News, Activities & Member Promotions',
+          th: 'หน้าข่าวสาร กิจกรรม และโปรโมชันสมาชิก',
+        },
+      },
+      {
+        src: './images/projects/jetts-th/screen-4.jpg',
+        caption: {
+          en: 'Additional Jetts TH Screen (Google Play)',
+          th: 'หน้าจอเพิ่มเติมจากแอปจริง (Google Play)',
+        },
+      },
+    ],
+    shortDescription: {
+      en: 'Member points system, personal-training (PT) screens, 10-week progress tracking with photo upload, QR check-in & iOS camera fixes, force update, and Android SDK 36 upgrade.',
+      th: 'พัฒนาระบบแต้มสมาชิก, หน้าจอ Personal Training (PT), บันทึกความคืบหน้าโปรแกรม 10 สัปดาห์พร้อมอัปโหลดรูป, แก้บั๊ก QR เช็กอิน/กล้อง iOS, เพิ่ม Force Update และอัปเกรด Android SDK 36',
+    },
+    overview: {
+      en: 'Official companion mobile app for Jetts Fitness Thailand members. Started on contract building new member engagement features and fixing critical platform stability issues, which led directly to a full-time engineering offer.',
+      th: 'แอปพลิเคชันสำหรับสมาชิก Jetts Fitness ประเทศไทย เริ่มพัฒนาในฐานะนักพัฒนาสัญญาจ้างเพื่อสร้างฟีเจอร์ด้านสมาชิกและแก้ปัญหาเสถียรภาพบน iOS/Android จนได้รับข้อเสนอเข้าทำงานประจำ',
+    },
+    highlights: {
+      en: [
+        'Built the member points system, personal-training (PT) screens, and 10-week program progress tracking with photo upload.',
+        'Fixed QR check-in defects and iOS camera crashes reported in production.',
+        'Implemented force-update mechanism and upgraded the Android target to SDK 36.',
+      ],
+      th: [
+        'พัฒนาระบบคะแนนสะสมสมาชิก (Member Points), หน้าจอ Personal Training (PT) และระบบติดตามผลโปรแกรม 10 สัปดาห์พร้อมอัปโหลดรูปภาพ',
+        'แก้ไขปัญหา QR Check-in และอาการแอปเด้งเมื่อใช้งานกล้องบน iOS',
+        'เพิ่มระบบบังคับอัปเดต (Force Update) และอัปเกรดรองรับ Android SDK 36',
+      ],
+    },
+    techStack: ['Flutter', 'Bloc', 'Provider', 'Firebase', 'QR', 'Android SDK 36'],
+    uiHighlights: [
+      {
+        title: {
+          en: 'Member Dashboard & Progress Tracking',
+          th: 'หน้าหลักสมาชิกและติดตามความคืบหน้าโปรแกรม',
+        },
+        badge: 'Screen 01',
+        galleryIndex: 1,
+        summary: {
+          en: 'Member tier card, workout metrics, circular goal progress ring, member points access, and 10-week program progress with photo upload.',
+          th: 'การ์ดสถานะสมาชิก สถิติการออกกำลังกาย วงแหวนความคืบหน้า เชื่อมระบบแต้มสมาชิก หน้า PT และโปรแกรม 10 สัปดาห์พร้อมอัปโหลดรูป',
+        },
+        implementation: {
+          en: 'Flutter Bloc & Provider state + camera/image cropping upload + Firebase Remote Config force-update check.',
+          th: 'จัดการ State ด้วย Bloc & Provider + กล้องและครอปรูปอัปโหลด + ตรวจบังคับอัปเดตผ่าน Firebase Remote Config',
+        },
+      },
+      {
+        title: {
+          en: 'Class Booking, Waitlist & QR Club Check-In',
+          th: 'หน้าจองคลาส คิวรอ และสแกน QR เข้าคลับ',
+        },
+        badge: 'Screen 02',
+        galleryIndex: 2,
+        summary: {
+          en: 'Class detail view with instant booking/waitlist confirmation modals, paired with reliable club QR check-in across iOS & Android.',
+          th: 'หน้ารายละเอียดคลาสพร้อม Modal แจ้งผลจองสำเร็จ/เข้าคิวรอ และระบบสแกน QR เช็กอินเข้าคลับที่แก้บั๊กกล้องบน iOS เรียบร้อย',
+        },
+        implementation: {
+          en: 'Fixed production QR check-in & iOS camera crash issues + upgraded Android target to SDK 36.',
+          th: 'แก้ปัญหา QR Check-in และกล้องค้างบน iOS จาก Crashlytics พร้อมอัปเกรดรองรับ Android SDK 36',
+        },
+      },
+      {
+        title: {
+          en: 'News, Promotions & Personal Training (PT)',
+          th: 'หน้าข่าวสาร โปรโมชัน และ Personal Training (PT)',
+        },
+        badge: 'Screen 03',
+        galleryIndex: 3,
+        summary: {
+          en: 'Tabbed member content feed for club news, promotions, and PT package/session tracking built during contract delivery.',
+          th: 'หน้าฟีดข่าวสารและโปรโมชันแบบแบ่งแท็บ พร้อมชุดหน้าจอ Personal Training ที่พัฒนาส่งมอบจนได้รับข้อเสนอเข้าทำงานประจำ',
+        },
+        implementation: {
+          en: 'Reusable card grid widgets + Firebase Analytics & Crashlytics + clean contract-to-production delivery.',
+          th: 'ออกแบบคอมโพเนนต์การ์ดแบบนำกลับมาใช้ซ้ำได้ + เชื่อม Firebase Analytics & Crashlytics',
+        },
+      },
+    ],
+    architectureLayers: [
+      {
+        layer: { en: '1. Presentation (UI)', th: '1. หน้าจอ UI (Presentation)' },
+        items: ['Member Dashboard', 'Points & PT Screens', '10-Week Photo Tracker & QR Check-In'],
+      },
+      {
+        layer: { en: '2. State Management', th: '2. จัดการ State' },
+        items: ['Bloc (New Modules)', 'Provider (Legacy Integration)', 'Form & Upload State'],
+      },
+      {
+        layer: { en: '3. Native & Platform', th: '3. Native & แพลตฟอร์ม' },
+        items: ['QR Scanner', 'iOS Camera & Image Cropping', 'Android SDK 36 Target'],
+      },
+      {
+        layer: { en: '4. Firebase & Release', th: '4. Firebase & ความเสถียร' },
+        items: ['Crashlytics Debugging', 'Remote Config Force Update', 'Play Store & App Store'],
+      },
+    ],
+    folderTree: `lib/
+├── app/
+│   ├── config/            # Environment & Remote Config force update
+│   └── route/             # GoRouter navigation & deep links
+├── blocs/
+│   ├── check_in/          # Club check-in & door access Bloc
+│   ├── point_transactions/# Member points & privileges Bloc
+│   ├── classes/           # Class booking & waitlist Bloc
+│   ├── scan_qr_code/      # QR scanner & camera fix Bloc
+│   └── version/           # Force-update & SDK version gate
+├── data/
+│   ├── models/            # Typed API & JSON models
+│   ├── repo/              # Repositories (points, PT, classes)
+│   └── service/           # Dio HTTP & Firebase services
+├── screens/               # Dashboard, PT, 10-week tracker, QR UI
+└── widgets/               # Reusable skeletons & UI components`,
+    googlePlayUrl: 'https://play.google.com/store/apps/details?id=co.th.jetts.jettsfitnessthailand',
+  },
+  {
+    id: 'payflow-ewallet-demo',
+    title: 'PayFlow — Flutter E-Wallet Demo',
+    subtitle: {
+      en: 'Open-Source Mock E-Wallet Showcase & Live Flutter Web Demo',
+      th: 'โปรเจคโอเพนซอร์ส Flutter E-Wallet (Mock Data) พร้อมเว็บลองเล่นจริง',
+    },
+    category: 'fintech',
+    categoryLabel: { en: 'Fintech · Open Source', th: 'การเงิน · Open Source' },
+    status: { en: 'Live Web Demo', th: 'ลองเล่นบนเว็บได้' },
+    statusVariant: 'live',
+    period: { en: 'Open Source Showcase', th: 'โปรเจคตัวอย่างสาธารณะ' },
+    role: { en: 'Author · Clean Architecture & Tests', th: 'ผู้พัฒนาเดี่ยว · โค้ด & เทสครบชุด' },
+    platforms: ['Web Demo', 'Android', 'iOS'],
+    coverImage: './images/projects/payflow-demo/cover.jpg',
+    gallery: [
+      {
+        src: './images/projects/payflow-demo/cover.jpg',
+        caption: {
+          en: 'PayFlow — Interactive Flutter Web Demo (QR Pay, Wallet Balance & Architecture Panel)',
+          th: 'PayFlow — ตัวอย่างเว็บ Flutter E-Wallet แบบโต้ตอบจริง (QR Pay, ยอดเงิน และแผงอธิบายสถาปัตยกรรม)',
+        },
+      },
+    ],
+    shortDescription: {
+      en: 'Interactive 100% mock-data Flutter E-Wallet built for code inspection & live testing: HydratedBloc persistence, GoRouter, GetIt DI, QR Pay/Receive, Digital Slips, and 14 Unit/Bloc/Widget tests.',
+      th: 'โปรเจค Flutter E-Wallet แบบ Mock Data 100% สำหรับให้ลองกดเล่นและตรวจโค้ดจริง: จดจำสถานะด้วย HydratedBloc, GoRouter, GetIt, QR Pay/รับเงิน, สลิปดิจิทัล และ Unit/Bloc/Widget Test ผ่านครบ 14 เคส',
+    },
+    overview: {
+      en: 'Built as a clean public Flutter reference repository so engineers and hiring teams can inspect real production patterns — Feature-First architecture, HydratedBloc persistence across page reloads, GetIt dependency injection, GoRouter navigation, qr_flutter code generation, and automated bloc_test + mocktail coverage via GitHub Actions.',
+      th: 'สร้างขึ้นเป็น Public Repo ตัวอย่างเพื่อให้ทีมเทคนิคและผู้สัมภาษณ์เข้ามาอ่านโค้ดและลองกดเล่นได้ทันที แสดงการจัดโครงสร้างแบบ Feature-First, HydratedBloc ที่จำยอดเงินแม้รีเฟรชหน้าเว็บ, GetIt DI, GoRouter, สร้าง QR จริงด้วย qr_flutter และรัน Unit/Bloc Test อัตโนมัติผ่าน GitHub Actions',
+    },
+    highlights: {
+      en: [
+        '100% interactive with zero API keys required: test Top-Up, Peer Transfer (with insufficient-balance guard), Mock QR Pay, My QR Generator, Merchant Bills, and Searchable History.',
+        'State persists automatically across browser reloads via HydratedBloc, with one-tap Reset Demo Data.',
+        'Verified with 14 automated tests (Unit, Mock Repository, HydratedBloc JSON round-trip & bloc_test/mocktail, plus Widget test) and zero warnings on flutter analyze --fatal-infos.',
+        'CI/CD pipeline via GitHub Actions automatically runs analysis, tests, and deploys the Flutter Web build to GitHub Pages.',
+      ],
+      th: [
+        'กดลองเล่นได้จริงครบทุก flow โดยไม่ต้องล็อกอิน: เติมเงิน, โอนเงิน (เช็กยอดไม่พอจริง), สแกนจ่าย QR จำลอง, สร้าง My QR จริง, จ่ายบิลร้านค้า และค้นหาประวัติรายการพร้อมเปิดสลิป',
+        'จดจำข้อมูลยอดเงินและสลิปข้ามการรีเฟรชด้วย HydratedBloc พร้อมปุ่มรีเซ็ตข้อมูลเดโมได้ตลอด',
+        'มี Automated Tests ผ่านครบ 14 เคส (Unit, Mock Repository, HydratedBloc + bloc_test/mocktail และ Widget Test) และ flutter analyze ผ่าน 0 ปัญหา',
+        'ตั้งค่า GitHub Actions CI/CD ตรวจโค้ด รันเทส และ Deploy เว็บ Flutter Web ขึ้น GitHub Pages อัตโนมัติ',
+      ],
+    },
+    techStack: ['Flutter', 'Hydrated Bloc', 'GoRouter', 'GetIt', 'qr_flutter', 'bloc_test & mocktail'],
+    uiHighlights: [
+      {
+        title: {
+          en: 'QR Pay (Mock Scanner) & My QR Generator',
+          th: 'หน้าจ่ายผ่าน QR จำลอง และสร้าง My QR รับเงินจริง',
+        },
+        badge: 'Screen 01',
+        galleryIndex: 0,
+        summary: {
+          en: 'Dual-tab QR experience letting reviewers test full merchant QR checkout without a physical camera, plus generate live QR payloads with custom amounts.',
+          th: 'แบ่ง 2 แท็บให้กดทดสอบจ่าย QR ร้านค้าจำลองได้ทันทีบนคอม และสร้างคิวอาร์โค้ดจริงด้วย qr_flutter พร้อมระบุจำนวนเงินได้',
+        },
+        implementation: {
+          en: 'qr_flutter QrImageView + WalletBloc WalletQrPaymentRequested event + GoRouter redirect to /slip/:id.',
+          th: 'ใช้ qr_flutter QrImageView + ยิง Event เข้า WalletBloc และนำทางไปหน้าสลิป /slip/:id ผ่าน GoRouter',
+        },
+      },
+      {
+        title: {
+          en: 'Wallet Balance Card, Transfers, Bills & Digital Slip',
+          th: 'การ์ดยอดเงิน โอนเงิน จ่ายบิล และสลิปดิจิทัล',
+        },
+        badge: 'Screen 02',
+        galleryIndex: 0,
+        summary: {
+          en: 'Hide/show balance, automatic reward points accrual, pre-payment bill confirmation bottom sheet, and copyable digital receipts.',
+          th: 'ซ่อน/แสดงยอดเงิน คำนวณแต้มสะสมอัตโนมัติ มี Bottom Sheet ยืนยันก่อนจ่ายบิล และคัดลอกข้อมูลสลิปดิจิทัลได้',
+        },
+        implementation: {
+          en: 'HydratedBloc toJson/fromJson persistence + Equatable immutable models + Desktop framed MobileShowcaseShell.',
+          th: 'บันทึกสถานะด้วย HydratedBloc toJson/fromJson + โมเดล Immutable Equatable + กรอบมือถือบน Desktop Web',
+        },
+      },
+    ],
+    architectureLayers: [
+      {
+        layer: { en: '1. Presentation & Shell', th: '1. หน้าจอ UI และ Desktop Shell' },
+        items: ['7 E-Wallet Pages', 'MobileShowcaseShell (Responsive Web)', 'qr_flutter & Digital Slips'],
+      },
+      {
+        layer: { en: '2. State & Routing', th: '2. จัดการ State & เส้นทาง' },
+        items: ['WalletBloc (HydratedBloc)', 'Sealed Events & Equatable State', 'GoRouter (/slip/:id)'],
+      },
+      {
+        layer: { en: '3. DI & Mock Repository', th: '3. DI และ Mock Repository' },
+        items: ['GetIt Service Locator', 'WalletRepository Interface', 'MockWalletRepository (Validation & Latency)'],
+      },
+      {
+        layer: { en: '4. Testing & CI/CD', th: '4. การทดสอบและ CI/CD' },
+        items: ['14 Unit / Bloc / Widget Tests', 'bloc_test + mocktail', 'GitHub Actions → GitHub Pages'],
+      },
+    ],
+    folderTree: `lib/
+├── core/
+│   ├── di/injection.dart         # GetIt locator with test overrides
+│   ├── router/app_router.dart    # GoRouter + MobileShowcaseShell
+│   ├── theme/app_theme.dart      # Dark fintech design system
+│   └── utils/currency_formatter.dart
+├── data/
+│   ├── models/                   # WalletAccount, Transaction, MerchantBill
+│   └── repositories/             # WalletRepository + MockWalletRepository
+└── features/wallet/
+    ├── bloc/                     # HydratedBloc, sealed events & state
+    └── presentation/
+        ├── pages/                # Home, TopUp, Transfer, QR, Bills, History, Slip
+        └── widgets/              # BalanceCard, TransactionTile, ShowcaseShell`,
+    liveDemoUrl: 'https://xzasakue12.github.io/mobile-demo-flow/',
+    githubUrl: 'https://github.com/xzasakue12/mobile-demo-flow',
+  },
+  {
+    id: 'pawpaths',
+    title: 'PawPaths',
+    subtitle: {
+      en: 'GPS Pet-Tracking & Geofencing Research App',
+      th: 'โปรเจควิจัยแอปติดตามสัตว์เลี้ยงด้วย GPS และ Geofencing',
+    },
+    category: 'research',
+    categoryLabel: { en: 'Research', th: 'งานวิจัย' },
+    status: { en: 'B.Sc. Research', th: 'งานวิจัย ป.ตรี' },
+    statusVariant: 'research',
+    period: { en: '2022 — 2025', th: '2022 — 2025' },
+    role: { en: 'Solo Researcher & Developer', th: 'ผู้วิจัยและพัฒนาเดี่ยว' },
+    platforms: ['Android'],
+    coverImage: './images/projects/pawpaths.svg',
+    gallery: [
+      {
+        src: './images/projects/pawpaths.svg',
+        caption: {
+          en: 'PawPaths — Real-Time Google Maps Tracking & Geofencing Safe Zones (50–1,000 m)',
+          th: 'ตัวอย่างแอป PawPaths — ติดตามพิกัดบน Google Maps และพื้นที่ปลอดภัย Geofencing (50–1,000 ม.)',
+        },
+      },
+    ],
+    shortDescription: {
+      en: 'GPS pet-tracking Android app with real-time Google Maps location and configurable 50–1,000 m geofencing safe zones; tested with 5 cat owners at 14.5–21.6 m accuracy.',
+      th: 'แอป Android ติดตามพิกัดแมวแบบ Real-time บน Google Maps พร้อมตั้งรัศมีพื้นที่ปลอดภัย 50–1,000 ม. แจ้งเตือนเมื่อออกนอกเขต ทดสอบจริงกับเจ้าของแมว 5 ราย แม่นยำ 14.5–21.6 เมตร',
+    },
+    overview: {
+      en: 'Undergraduate Computer Science & AI research project built to help cat owners monitor pets in real time and receive immediate boundary alerts whenever a pet leaves a designated safe zone.',
+      th: 'โครงงานวิจัยระดับปริญญาตรี สาขาวิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ ออกแบบเพื่อช่วยเจ้าของแมวติดตามตำแหน่งสัตว์เลี้ยงแบบ Real-time และรับการแจ้งเตือนทันทีเมื่อสัตว์เลี้ยงเดินออกนอกโซนปลอดภัยที่ตั้งไว้',
+    },
+    highlights: {
+      en: [
+        'Real-time GPS tracking rendered live on Google Maps.',
+        'Configurable geofencing safe zones (50–1,000 m radius) that trigger alerts when a cat exits.',
+        'Backed by Firebase Authentication and Cloud Firestore.',
+        'Field-tested with 5 real cat owners, recording 14.5–21.6 m location accuracy.',
+      ],
+      th: [
+        'แสดงตำแหน่ง GPS ของสัตว์เลี้ยงแบบ Real-time บน Google Maps',
+        'ตั้งค่ารัศมีพื้นที่ปลอดภัย (Geofencing Safe Zones) ได้ตั้งแต่ 50 ถึง 1,000 เมตร พร้อมแจ้งเตือนเมื่อสัตว์เลี้ยงออกนอกพื้นที่',
+        'จัดการบัญชีและข้อมูลพิกัดด้วย Firebase Authentication และ Cloud Firestore',
+        'ทดสอบภาคสนามกับเจ้าของแมว 5 ราย ได้ค่าความแม่นยำตำแหน่งอยู่ที่ 14.5–21.6 เมตร',
+      ],
+    },
+    techStack: ['Android', 'Google Maps', 'Geofencing', 'Firebase Auth', 'Cloud Firestore'],
+    uiHighlights: [
+      {
+        title: {
+          en: 'Live GPS Map & Geofencing Safe Zone Overlay',
+          th: 'หน้าแผนที่ GPS Real-Time และวงรัศมีพื้นที่ปลอดภัย',
+        },
+        badge: 'Screen 01',
+        galleryIndex: 0,
+        summary: {
+          en: 'Real-time pet location marker on Google Maps with an adjustable 50–1,000 m safe-zone circle and instant inside/outside zone status.',
+          th: 'แสดงหมุดตำแหน่งแมวแบบ Real-time บน Google Maps พร้อมวาดวงกลมพื้นที่ปลอดภัยที่ปรับรัศมีได้ 50–1,000 ม. และบอกสถานะใน/นอกเขตทันที',
+        },
+        implementation: {
+          en: 'Android Google Maps SDK + Haversine/Geofence radius check + real-time Cloud Firestore listener (14.5–21.6 m tested accuracy).',
+          th: 'ใช้ Google Maps SDK + ตรวจสอบระยะออกนอกรัศมี Geofence + รับพิกัดแบบ Real-time จาก Cloud Firestore (แม่นยำ 14.5–21.6 ม.)',
+        },
+      },
+      {
+        title: {
+          en: 'Owner Authentication & Boundary Exit Alerts',
+          th: 'ระบบบัญชีเจ้าของและแจ้งเตือนเมื่อแมวออกนอกเขต',
+        },
+        badge: 'Screen 02',
+        galleryIndex: 0,
+        summary: {
+          en: 'Simple pet owner sign-in, pet profile management, and immediate boundary-exit alert notifications tested with 5 real cat owners.',
+          th: 'ระบบเข้าสู่ระบบสำหรับเจ้าของ จัดการข้อมูลสัตว์เลี้ยง และส่งแจ้งเตือนทันทีเมื่อแมวเดินออกนอกโซนปลอดภัย ทดสอบจริงกับเจ้าของแมว 5 ราย',
+        },
+        implementation: {
+          en: 'Firebase Authentication + Cloud Firestore real-time document sync + local boundary alert notifications.',
+          th: 'Firebase Authentication + ซิงก์ข้อมูลผ่าน Cloud Firestore + ระบบแจ้งเตือนเมื่อออกนอกขอบเขต',
+        },
+      },
+    ],
+    architectureLayers: [
+      {
+        layer: { en: '1. Android UI', th: '1. หน้าจอ Android UI' },
+        items: ['Live Map & Radius Slider', 'Safe-Zone Status Card', 'Owner Auth Screens'],
+      },
+      {
+        layer: { en: '2. Location & Geofence', th: '2. ระบบพิกัด & Geofencing' },
+        items: ['Google Maps SDK', '50–1,000 m Radius Logic', 'Exit Alert Trigger'],
+      },
+      {
+        layer: { en: '3. Cloud Backend', th: '3. ฐานข้อมูลและยืนยันตัวตน' },
+        items: ['Firebase Authentication', 'Cloud Firestore Real-Time Sync', 'Field Accuracy Logging'],
+      },
+    ],
+    folderTree: `app/src/main/
+├── ui/
+│   ├── auth/              # Firebase Auth sign-in & owner profile
+│   ├── map_tracking/      # Google Maps live pin & safe-zone circle
+│   └── geofence_setup/    # 50–1,000 m radius configuration UI
+├── data/
+│   └── firestore_repo/    # Real-time GPS coordinates & pet docs
+└── service/
+    └── alert_monitor/     # Safe-zone exit detection & notifications`,
+    // Add githubUrl here if you publish the PawPaths repository publicly
+  },
+];
