@@ -3,6 +3,7 @@ import {
   Monitor,
   Radio,
   Rocket,
+  ShieldCheck,
   Smartphone,
   Sparkles,
 } from 'lucide-react';
@@ -29,6 +30,8 @@ function renderServiceIcon(icon: ServiceItem['icon']) {
       return <Smartphone size={24} />;
     case 'monitor':
       return <Monitor size={24} />;
+    case 'shield':
+      return <ShieldCheck size={24} />;
     case 'radio':
       return <Radio size={24} />;
     case 'rocket':
@@ -41,8 +44,8 @@ function renderServiceIcon(icon: ServiceItem['icon']) {
 export function AboutSection({ lang }: AboutSectionProps) {
   const aiPrompt = encodeURIComponent(
     lang === 'th'
-      ? `สรุปประวัติและจุดเด่นของ ${PROFILE.name} (${PROFILE.role.en}: ${PROFILE.stackLine}) ที่มีผลงานแอป Production 3 แอป (Thailand Tourist Police, Salaya Market, Jetts TH) และเว็บเดโม จากพอร์ตโฟลิโอ ${PROFILE.siteUrl}`
-      : `Tell me about ${PROFILE.name}, a ${PROFILE.role.en} (${PROFILE.stackLine}) with 3 shipped production apps (Thailand Tourist Police, Salaya Market, Jetts TH) and live web demos, based on ${PROFILE.siteUrl}`
+      ? `สรุปประวัติและจุดเด่นของ ${PROFILE.name} (${PROFILE.role.en}: ${PROFILE.stackLine}) ที่มีผลงานแอป Production 3 แอป (Thailand Tourist Police, Salaya Market, Jetts TH) เว็บแพลตฟอร์มหอพักมหาวิทยาลัย (React 19 / TypeScript) และเว็บเดโม จากพอร์ตโฟลิโอ ${PROFILE.siteUrl}`
+      : `Tell me about ${PROFILE.name}, a ${PROFILE.role.en} (${PROFILE.stackLine}) with 3 shipped production apps (Thailand Tourist Police, Salaya Market, Jetts TH), a university dormitory web platform (React 19 / TypeScript) and live web demos, based on ${PROFILE.siteUrl}`
   );
 
   return (

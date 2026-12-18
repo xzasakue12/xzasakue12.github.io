@@ -49,6 +49,10 @@
   }
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    /* Keep the skills marquee moving (owner's choice); it still pauses on hover. */
+    .marquee-row {animation:marqueeLeft 46s linear infinite!important}
+    .marquee-row.reverse {animation:marqueeRight 52s linear infinite!important}
+    .marquee-stack:hover .marquee-row {animation-play-state:paused!important}
   }
 }
 @media print {.intro{display:none}}

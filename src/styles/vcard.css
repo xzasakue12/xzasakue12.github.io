@@ -1199,6 +1199,12 @@ a.contact-value:hover {
   border: 1px solid rgba(192, 132, 252, 0.45);
 }
 
+.status-badge.building {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
 .project-body {
   padding: 18px;
   display: flex;

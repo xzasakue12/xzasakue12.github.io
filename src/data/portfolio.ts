@@ -33,7 +33,7 @@ export interface ProjectItem {
   category: Exclude<ProjectCategory, 'all'>;
   categoryLabel: LocalizedText;
   status: LocalizedText;
-  statusVariant: 'live' | 'shipped' | 'research';
+  statusVariant: 'live' | 'shipped' | 'research' | 'building';
   period: LocalizedText;
   role: LocalizedText;
   platforms: string[];
@@ -54,7 +54,7 @@ export interface ProjectItem {
 
 export interface ServiceItem {
   id: string;
-  icon: 'smartphone' | 'monitor' | 'radio' | 'rocket' | 'database';
+  icon: 'smartphone' | 'monitor' | 'shield' | 'radio' | 'rocket' | 'database';
   title: LocalizedText;
   description: LocalizedText;
 }
@@ -157,8 +157,8 @@ export const UI_COPY = {
   portfolio: {
     title: { en: 'Portfolio', th: 'ผลงานและโปรเจค' },
     subtitle: {
-      en: 'Production Flutter apps shipped on Google Play & App Store, live web demos you can try in the browser, and my university GPS research project. Click any card for full technical details.',
-      th: 'แอป Flutter ที่ขึ้น Store ใช้งานจริงทั้ง Android & iOS เว็บเดโมที่ลองเล่นบนเบราว์เซอร์ได้ทันที และโปรเจควิจัย GPS คลิกที่การ์ดเพื่อดูรายละเอียดเชิงเทคนิคและภาพหน้าจอครับ',
+      en: 'Production Flutter apps shipped on Google Play & App Store, a university dormitory web platform in development, live web demos you can try in the browser, and my university GPS research project. Click any card for full technical details.',
+      th: 'แอป Flutter ที่ขึ้น Store ใช้งานจริงทั้ง Android & iOS เว็บแพลตฟอร์มหอพักมหาวิทยาลัยที่กำลังพัฒนา เว็บเดโมที่ลองเล่นบนเบราว์เซอร์ได้ทันที และโปรเจควิจัย GPS คลิกที่การ์ดเพื่อดูรายละเอียดเชิงเทคนิคและภาพหน้าจอครับ',
     },
     filters: {
       all: { en: 'All', th: 'ทั้งหมด' },
@@ -221,14 +221,14 @@ export const UI_COPY = {
 
 export const ABOUT_PARAGRAPHS: LocalizedList = {
   en: [
-    'Mobile & Web Developer specializing in Flutter & Dart, with 3 production apps shipped across fintech, tourism/government safety, and fitness. I focus on turning prototypes and API specifications into reliable, responsive mobile apps — covering state management (Bloc / Cubit / Provider), native device integrations, real-time communication, and end-to-end Play Store & App Store releases.',
-    'On the web, I build responsive front-ends with React and TypeScript (this bilingual portfolio is one of them) and interactive product pages with three.js, deployed automatically through GitHub Actions.',
-    'As a Computer Science & Artificial Intelligence graduate (GPA 3.49), I combine solid mobile engineering with data skills (Python, SQL) and production debugging via Firebase Crashlytics to build features users genuinely rely on.',
+    'Mobile & Web Developer building web and mobile applications with React / TypeScript and Flutter. I have shipped 3 production mobile apps across fintech, tourism/government safety, and fitness, covering state management (Bloc / Cubit / Provider), native device integrations, real-time calls, and end-to-end Play Store & App Store releases.',
+    'On the web, I am currently developing a university dormitory platform (Backoffice with 80+ routes and a Resident portal) with React 19, TypeScript, Tailwind CSS and TanStack Router/Table, including RBAC across 18 staff roles. I also build public demos such as this bilingual portfolio and a three.js product page, deployed through GitHub Actions.',
+    'As a Computer Science & Artificial Intelligence graduate (GPA 3.49), I bring hands-on experience in REST API integration, RBAC, debugging, automated testing, and SQL to build features users genuinely rely on.',
   ],
   th: [
-    'นักพัฒนาแอปมือถือและเว็บที่เชี่ยวชาญด้าน Flutter & Dart มีผลงานพัฒนาและปล่อยแอป Production ใช้งานจริงแล้ว 3 แอป ครอบคลุมกลุ่ม Fintech (E-Wallet), ท่องเที่ยว/ความปลอดภัยภาครัฐ (SOS) และ Fitness ถนัดการเปลี่ยน Prototype และ API Spec ให้เป็นแอปที่เสถียร ใช้งานลื่นไหล ทั้งด้าน Responsive UI, State Management (Bloc / Cubit / Provider), ฟีเจอร์ Native ไปจนถึงการปล่อยแอปขึ้น Play Store และ App Store ครบวงจร',
-    'ฝั่งเว็บ ผมทำหน้าเว็บที่รองรับทุกขนาดจอด้วย React และ TypeScript (พอร์ตโฟลิโอสองภาษานี้ก็เป็นหนึ่งในนั้น) และหน้าสินค้าแบบโต้ตอบด้วย three.js พร้อม Deploy อัตโนมัติผ่าน GitHub Actions',
-    'สำเร็จการศึกษาวท.บ. วิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ (เกรดเฉลี่ย 3.49) สามารถนำทักษะด้านข้อมูล (Python, SQL) และการวิเคราะห์แก้บั๊กใน Production ผ่าน Firebase Crashlytics มาต่อยอดฟีเจอร์ที่ตอบโจทย์ผู้ใช้งานจริงได้เป็นอย่างดี',
+    'นักพัฒนาแอปมือถือและเว็บ สร้างทั้งเว็บและแอปด้วย React / TypeScript และ Flutter มีแอป Production ที่ปล่อยใช้งานจริงแล้ว 3 แอป ครอบคลุมกลุ่ม Fintech (E-Wallet), ท่องเที่ยว/ความปลอดภัยภาครัฐ (SOS) และ Fitness ทั้งด้าน State Management (Bloc / Cubit / Provider), ฟีเจอร์ Native, ระบบโทร Real-time ไปจนถึงการปล่อยแอปขึ้น Play Store และ App Store ครบวงจร',
+    'ฝั่งเว็บ ตอนนี้กำลังพัฒนาแพลตฟอร์มหอพักมหาวิทยาลัย (Backoffice กว่า 80 หน้า และพอร์ทัลผู้พัก) ด้วย React 19, TypeScript, Tailwind CSS และ TanStack Router/Table พร้อมระบบสิทธิ์ตามบทบาท 18 ตำแหน่ง และยังทำเว็บเดโมสาธารณะ เช่น พอร์ตโฟลิโอสองภาษานี้ และหน้าสินค้า three.js ที่ Deploy ผ่าน GitHub Actions',
+    'สำเร็จการศึกษาวท.บ. วิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ (เกรดเฉลี่ย 3.49) มีประสบการณ์จริงด้านการเชื่อม REST API, RBAC, การดีบัก, การเขียนเทสอัตโนมัติ และ SQL เพื่อสร้างฟีเจอร์ที่ผู้ใช้พึ่งพาได้จริง',
   ],
 };
 
@@ -272,8 +272,20 @@ export const SERVICES: ServiceItem[] = [
       th: 'หน้าเว็บและเว็บ 3 มิติแบบโต้ตอบ',
     },
     description: {
-      en: 'Responsive, bilingual sites in React & TypeScript (Vite), and scroll-driven 3D product pages with three.js / WebGL, built and deployed to GitHub Pages via GitHub Actions.',
-      th: 'ทำเว็บที่รองรับทุกขนาดจอและสองภาษาด้วย React & TypeScript (Vite) และหน้าสินค้า 3 มิติที่ขยับตามการเลื่อนด้วย three.js / WebGL พร้อม Build และ Deploy ขึ้น GitHub Pages ผ่าน GitHub Actions',
+      en: 'Web platforms and responsive sites with React 19, TypeScript, Tailwind CSS, TanStack Router & Table, React Hook Form, Zod and Zustand, plus scroll-driven 3D product pages with three.js / WebGL.',
+      th: 'เว็บแพลตฟอร์มและเว็บที่รองรับทุกขนาดจอด้วย React 19, TypeScript, Tailwind CSS, TanStack Router & Table, React Hook Form, Zod และ Zustand รวมถึงหน้าสินค้า 3 มิติที่ขยับตามการเลื่อนด้วย three.js / WebGL',
+    },
+  },
+  {
+    id: 'rbac-security',
+    icon: 'shield',
+    title: {
+      en: 'RBAC & Web Security',
+      th: 'ระบบสิทธิ์และความปลอดภัยเว็บ',
+    },
+    description: {
+      en: 'Role-based permission matrices (18 staff roles), cookie/route guards, web security headers (CSP, HSTS, X-Frame-Options), and Docker / Nginx serving with TypeScript and Biome quality gates.',
+      th: 'ตารางสิทธิ์ตามบทบาท (18 ตำแหน่ง) Cookie/Route Guard, Security Header (CSP, HSTS, X-Frame-Options) และรันบน Docker / Nginx พร้อมด่านตรวจคุณภาพ TypeScript และ Biome',
     },
   },
   {
@@ -298,6 +310,18 @@ export const SERVICES: ServiceItem[] = [
     description: {
       en: 'End-to-end delivery across UAT/Production environments, Play Store & App Store builds, unit/Bloc tests (mocktail), Firebase Crashlytics fixes, and Android SDK 36 upgrades.',
       th: 'ดูแลครบตั้งแต่แบ่ง Environment (UAT/Prod), Versioning, Build ขึ้น Play Store & App Store, เขียน Unit/Bloc Test (mocktail), แก้ Crash ผ่าน Crashlytics และอัปเกรด SDK 36',
+    },
+  },
+  {
+    id: 'api-data',
+    icon: 'database',
+    title: {
+      en: 'APIs, Backend & Data',
+      th: 'API, Backend และข้อมูล',
+    },
+    description: {
+      en: 'RESTful API integration, Node.js and Go (basic), Python and SQL, and Firebase (Firestore, Realtime Database, Crashlytics, Remote Config).',
+      th: 'เชื่อมต่อ RESTful API, Node.js และ Go (พื้นฐาน), Python และ SQL รวมถึง Firebase (Firestore, Realtime Database, Crashlytics, Remote Config)',
     },
   },
 ];
@@ -332,21 +356,34 @@ export const SKILL_MARQUEE_ROWS: SkillChip[][] = [
     { name: 'Play Store & App Store', color: '#34A853', icon: 'store' },
   ],
   [
+    { name: 'React 19', color: '#61DAFB', icon: 'react' },
+    { name: 'TypeScript', color: '#3178C6', icon: 'typescript' },
+    { name: 'Tailwind CSS', color: '#38BDF8', icon: 'api' },
+    { name: 'TanStack Router & Table', color: '#F59E0B', icon: 'route' },
+    { name: 'React Hook Form', color: '#EC5990', icon: 'react' },
+    { name: 'Zod', color: '#6E9FFF', icon: 'shield' },
+    { name: 'Zustand', color: '#A78BFA', icon: 'bloc' },
+    { name: 'Next.js', color: '#F3F4F6', icon: 'react' },
+    { name: 'HTML5 & CSS3', color: '#F97316', icon: 'api' },
+    { name: 'three.js / WebGL', color: '#E5E7EB', icon: 'api' },
+    { name: 'RBAC & Route Guards', color: '#93C5FD', icon: 'shield' },
+    { name: 'CSP & HSTS Headers', color: '#34D399', icon: 'shield' },
+  ],
+  [
+    { name: 'Node.js', color: '#539E43', icon: 'nodejs' },
+    { name: 'RESTful API', color: '#34D399', icon: 'api' },
     { name: 'Python', color: '#FFD43B', icon: 'python' },
     { name: 'FastAPI', color: '#009688', icon: 'fastapi' },
     { name: 'SQL / SQLAlchemy', color: '#38BDF8', icon: 'database' },
-    { name: 'TypeScript', color: '#3178C6', icon: 'typescript' },
-    { name: 'Node.js', color: '#539E43', icon: 'nodejs' },
     { name: 'NestJS', color: '#E0234E', icon: 'nestjs' },
     { name: 'Prisma', color: '#38BDF8', icon: 'prisma' },
-    { name: 'Next.js & React', color: '#61DAFB', icon: 'react' },
-    { name: 'three.js / WebGL', color: '#E5E7EB', icon: 'api' },
     { name: 'Go (Basic)', color: '#00ADD8', icon: 'go' },
     { name: 'Docker', color: '#2496ED', icon: 'docker' },
+    { name: 'Nginx', color: '#22C55E', icon: 'api' },
+    { name: 'Biome', color: '#60A5FA', icon: 'test' },
     { name: 'Git & GitHub Actions', color: '#F3F4F6', icon: 'github' },
     { name: 'GitLab', color: '#FC6D26', icon: 'gitlab' },
     { name: 'Postman', color: '#FF6C37', icon: 'postman' },
-    { name: 'VS Code', color: '#23A9F2', icon: 'vscode' },
     { name: 'Mocktail & Bloc Tests', color: '#A3E635', icon: 'test' },
   ],
 ];
@@ -368,16 +405,16 @@ export const EXPERIENCE: ExperienceItem[] = [
     },
     bullets: {
       en: [
-        'Develop and maintain 3 production Flutter apps on Android and iOS across fintech, government, and fitness.',
-        'Top contributor on Thailand Tourist Police (380+ commits) and Salaya Market e-wallet; turn prototypes and API specs into shipped features.',
-        'Ship store releases end to end, such as Salaya Market v1.0 to v1.3.0 in 2026: versioning, UAT/production environments, Play Store and App Store builds.',
-        'Fix production crashes and platform issues using Firebase Crashlytics, including iOS lock-screen call answering, camera crashes, and Android SDK 36 upgrade.',
+        'Develop and maintain 3 production Flutter apps (Android/iOS) and a React / TypeScript web platform (Backoffice & Resident) across fintech, government, education, and fitness.',
+        'Translate business requirements, prototypes, and API specs into shipped features; top contributor on Thailand Tourist Police (380+ commits) and Salaya Market e-wallet.',
+        'Build the university dormitory web platform: Backoffice modules (meter readings, batch billing, reports), RBAC across 18 staff roles, and Resident booking and repair flows.',
+        'Ship end-to-end store releases (versioning, UAT/production builds, Play Store & App Store) and resolve production issues via Firebase Crashlytics (iOS lock-screen VoIP calls, camera crashes, Android SDK 36 upgrade).',
       ],
       th: [
-        'พัฒนาและดูแลแอป Flutter ในระดับ Production จำนวน 3 แอป ทั้ง Android และ iOS ครอบคลุมด้าน Fintech, ภาครัฐ และ Fitness',
-        'เป็น Top Contributor ในโปรเจค Thailand Tourist Police (380+ commits) และแอป E-Wallet Salaya Market แปลง Prototype และ API Spec เป็นฟีเจอร์ที่ขึ้นใช้งานจริง',
-        'รับผิดชอบการปล่อยเวอร์ชันขึ้น Store แบบ End-to-End เช่น Salaya Market v1.0 ถึง v1.3.0 ในปี 2026 ตั้งแต่การจัดการ Version, Environment (UAT/Production) จนถึงการ Build ขึ้น Play Store และ App Store',
-        'วิเคราะห์และแก้ปัญหา Crash ใน Production ด้วย Firebase Crashlytics เช่น การรับสายบนหน้าจอล็อกของ iOS, บั๊กกล้องค้าง และการอัปเกรด Android SDK 36',
+        'พัฒนาและดูแลแอป Flutter ระดับ Production 3 แอป (Android/iOS) และเว็บแพลตฟอร์ม React / TypeScript (Backoffice และพอร์ทัลผู้พัก) ครอบคลุมด้าน Fintech, ภาครัฐ, การศึกษา และ Fitness',
+        'แปลงความต้องการทางธุรกิจ Prototype และ API Spec เป็นฟีเจอร์ที่ใช้งานจริง เป็น Top Contributor ในโปรเจค Thailand Tourist Police (380+ commits) และแอป E-Wallet Salaya Market',
+        'พัฒนาเว็บแพลตฟอร์มหอพักมหาวิทยาลัย: โมดูล Backoffice (จดมิเตอร์ ออกบิลแบบชุด รายงาน) ระบบสิทธิ์ตามบทบาท 18 ตำแหน่ง และหน้าจองห้อง แจ้งซ่อมของผู้พัก',
+        'ปล่อยแอปขึ้น Store แบบครบวงจร (Version, Build UAT/Production, Play Store และ App Store) และแก้ปัญหาใน Production ด้วย Firebase Crashlytics เช่น รับสาย VoIP บนหน้าจอล็อก iOS, กล้องค้าง และอัปเกรด Android SDK 36',
       ],
     },
   },
@@ -453,19 +490,23 @@ export const SKILL_GROUPS: { title: LocalizedText; items: string[] }[] = [
   },
   {
     title: { en: 'Authentication & Security', th: 'ระบบยืนยันตัวตน' },
-    items: ['OAuth / ThaiD', 'Google Sign-In', 'Apple Sign-In', 'PIN Lock'],
+    items: ['OAuth / ThaiD', 'Google & Apple Sign-In', 'RBAC & Permission Matrix', 'Cookie / Route Guards', 'Security Headers (CSP, HSTS)', 'Secure Storage', 'PIN Lock'],
   },
   {
     title: { en: 'Quality, CI/CD & Store Releases', th: 'คุณภาพโค้ด CI/CD และปล่อยแอป' },
-    items: ['Unit & Bloc Tests (mocktail / bloc_test)', 'Integration Tests', 'GitHub Actions', 'Android (SDK 36) & iOS Builds', 'Play Store & App Store'],
+    items: ['Unit & Bloc Tests (mocktail / bloc_test)', 'Integration Tests', 'Biome', 'GitHub Actions', 'Android (SDK 36) & iOS Builds', 'Play Store & App Store'],
   },
   {
-    title: { en: 'Backend, Web & Data', th: 'Backend, Web และข้อมูล' },
-    items: ['Python (FastAPI, Pandas, NumPy)', 'SQL / SQLAlchemy', 'TypeScript / Node.js', 'NestJS & Prisma', 'Next.js & React (Vite)', 'three.js / WebGL', 'Go (Basic)'],
+    title: { en: 'Web Frontend', th: 'Web Frontend' },
+    items: ['JavaScript & TypeScript', 'React 19 / React.js', 'HTML5 & CSS3', 'Tailwind CSS', 'Responsive Web Design', 'TanStack Router & Table', 'React Hook Form', 'Zod', 'Zustand', 'Next.js & Vite', 'three.js / WebGL'],
+  },
+  {
+    title: { en: 'Backend & Data', th: 'Backend และข้อมูล' },
+    items: ['RESTful API Integration', 'Node.js (Basic)', 'Go (Basic)', 'Python (FastAPI, Pandas, NumPy)', 'SQL / SQLAlchemy', 'NestJS & Prisma'],
   },
   {
     title: { en: 'Developer Tooling', th: 'เครื่องมือพัฒนา' },
-    items: ['Git (GitHub / GitLab)', 'Docker', 'Postman', 'VS Code', 'Android Studio'],
+    items: ['Git (GitHub / GitLab)', 'Docker', 'Nginx', 'Postman', 'VS Code', 'Android Studio'],
   },
 ];
 
@@ -476,7 +517,7 @@ export const LANGUAGES_SPOKEN = [
   },
   {
     name: { en: 'English', th: 'ภาษาอังกฤษ' },
-    level: { en: 'Basic – Reading & Technical Docs', th: 'พื้นฐาน – อ่านเอกสารทางเทคนิคได้ดี' },
+    level: { en: 'Basic – Reading', th: 'พื้นฐาน – การอ่าน' },
   },
 ];
 
@@ -959,6 +1000,132 @@ export const PROJECTS: ProjectItem[] = [
 ├── screens/               # Dashboard, PT, 10-week tracker, QR UI
 └── widgets/               # Reusable skeletons & UI components`,
     googlePlayUrl: 'https://play.google.com/store/apps/details?id=co.th.jetts.jettsfitnessthailand',
+  },
+  {
+    id: 'dormitory-platform',
+    title: 'University Dormitory Management Platform',
+    subtitle: {
+      en: 'Web Platform · Backoffice (80+ routes) & Resident Portal',
+      th: 'เว็บแพลตฟอร์มบริหารหอพักมหาวิทยาลัย · Backoffice (80+ หน้า) และพอร์ทัลผู้พักอาศัย',
+    },
+    category: 'web',
+    categoryLabel: { en: 'Education · Backoffice & Resident', th: 'การศึกษา · Backoffice และผู้พัก' },
+    status: { en: 'In Development', th: 'กำลังพัฒนา' },
+    statusVariant: 'building',
+    period: { en: 'Nov 2026 — Present', th: 'พ.ย. 2026 — ปัจจุบัน' },
+    role: { en: 'Application Developer (Web)', th: 'Application Developer (เว็บ)' },
+    platforms: ['Web'],
+    coverImage: './images/projects/dormitory-platform/cover.svg',
+    gallery: [
+      {
+        src: './images/projects/dormitory-platform/cover.svg',
+        caption: {
+          en: 'Illustration only. Real screens and data are confidential.',
+          th: 'ภาพประกอบเท่านั้น หน้าจอและข้อมูลจริงเป็นความลับของลูกค้า',
+        },
+      },
+    ],
+    shortDescription: {
+      en: 'University dormitory web platform with a Backoffice (80+ routes) and a Resident portal: meter readings, batch billing, RBAC for 18 staff roles, and resident booking and repair flows. React 19 · TypeScript · Tailwind CSS.',
+      th: 'เว็บแพลตฟอร์มหอพักมหาวิทยาลัย ฝั่ง Backoffice (80+ หน้า) และพอร์ทัลผู้พักอาศัย: จดมิเตอร์ ออกบิลแบบชุด สิทธิ์ตามบทบาท 18 ตำแหน่ง และระบบจองห้อง แจ้งซ่อมของผู้พัก ด้วย React 19 · TypeScript · Tailwind CSS',
+    },
+    overview: {
+      en: 'An ongoing web platform for running a university dormitory. Staff use the Backoffice for meters, billing, tenants, maintenance and reports; residents use their own portal to book rooms, renew contracts and report repairs. Screens and data are confidential, so this page shows an illustration only.',
+      th: 'เว็บแพลตฟอร์มสำหรับบริหารหอพักมหาวิทยาลัยที่กำลังพัฒนาอยู่ เจ้าหน้าที่ใช้ Backoffice จัดการมิเตอร์ บิล ผู้พัก งานซ่อม และรายงาน ส่วนผู้พักใช้พอร์ทัลของตัวเองเพื่อจองห้อง ต่อสัญญา และแจ้งซ่อม หน้าจอและข้อมูลจริงเป็นความลับ หน้านี้จึงแสดงเฉพาะภาพประกอบ',
+    },
+    highlights: {
+      en: [
+        'Built core Backoffice modules: monthly utility meter readings, batch invoice billing (meter-change splits, anomaly warnings), multi-filter tenant/PR tables, and PDF/Excel report exports with print-layout handling.',
+        'Implemented RBAC permission flows across 18 staff roles (user management, dedicated meter-reader role, role-scoped maintenance ticket views).',
+        'Built Resident web flows: room/bed booking, contract renewal, and repair reporting with photo upload.',
+        'Collaborated via GitLab with TypeScript and Biome quality gates in a Docker / Nginx and Node.js serving setup with web security headers (CSP, HSTS, X-Frame-Options).',
+      ],
+      th: [
+        'พัฒนาโมดูลหลักของ Backoffice: จดมิเตอร์ค่าน้ำค่าไฟรายเดือน ออกใบแจ้งหนี้แบบชุด (แยกยอดเมื่อเปลี่ยนมิเตอร์ และเตือนค่าผิดปกติ) ตารางผู้พักและ PR ที่กรองได้หลายเงื่อนไข และส่งออกรายงาน PDF/Excel พร้อมจัดหน้าสำหรับพิมพ์',
+        'วางระบบสิทธิ์ตามบทบาท (RBAC) ครอบคลุมเจ้าหน้าที่ 18 ตำแหน่ง เช่น จัดการผู้ใช้ บทบาทผู้จดมิเตอร์โดยเฉพาะ และมุมมองงานซ่อมตามสิทธิ์',
+        'พัฒนาหน้าเว็บฝั่งผู้พัก: จองห้อง/เตียง ต่อสัญญา และแจ้งซ่อมพร้อมแนบรูป',
+        'ทำงานร่วมทีมผ่าน GitLab มีด่านตรวจคุณภาพด้วย TypeScript และ Biome รันบน Docker / Nginx และ Node.js พร้อม Security Header (CSP, HSTS, X-Frame-Options)',
+      ],
+    },
+    techStack: ['React 19', 'TypeScript', 'Tailwind CSS', 'TanStack Router', 'TanStack Table', 'Zod', 'Node.js', 'Docker', 'Nginx', 'Biome'],
+    uiHighlights: [
+      {
+        title: {
+          en: 'Meters & Batch Billing',
+          th: 'จดมิเตอร์และออกบิลแบบชุด',
+        },
+        badge: 'Backoffice',
+        galleryIndex: 0,
+        summary: {
+          en: 'Monthly meter readings feed batch invoices, with splits when a meter is changed and warnings for unusual readings.',
+          th: 'ค่ามิเตอร์รายเดือนนำไปออกใบแจ้งหนี้แบบชุด แยกยอดเมื่อมีการเปลี่ยนมิเตอร์ และเตือนเมื่อค่าที่จดผิดปกติ',
+        },
+        implementation: {
+          en: 'TanStack Router pages with Zod-validated forms; TanStack Table for multi-filter lists; PDF/Excel exports with print layouts.',
+          th: 'หน้าเว็บด้วย TanStack Router ฟอร์มตรวจค่าด้วย Zod ตารางกรองหลายเงื่อนไขด้วย TanStack Table และส่งออก PDF/Excel พร้อมจัดหน้าพิมพ์',
+        },
+      },
+      {
+        title: {
+          en: 'Roles & Permissions',
+          th: 'บทบาทและสิทธิ์การใช้งาน',
+        },
+        badge: 'RBAC',
+        galleryIndex: 0,
+        summary: {
+          en: '18 staff roles, including a dedicated meter-reader role and maintenance tickets scoped to each role.',
+          th: 'บทบาทเจ้าหน้าที่ 18 ตำแหน่ง รวมถึงบทบาทผู้จดมิเตอร์โดยเฉพาะ และงานซ่อมที่แต่ละบทบาทเห็นเฉพาะส่วนของตน',
+        },
+        implementation: {
+          en: 'Permission matrix with route guards, so each role only sees the pages and actions it is allowed to use.',
+          th: 'ตารางสิทธิ์ (Permission Matrix) ร่วมกับ Route Guard ให้แต่ละบทบาทเห็นเฉพาะหน้าและปุ่มที่มีสิทธิ์',
+        },
+      },
+      {
+        title: {
+          en: 'Resident Portal',
+          th: 'พอร์ทัลผู้พักอาศัย',
+        },
+        badge: 'Resident',
+        galleryIndex: 0,
+        summary: {
+          en: 'Residents book a room or bed, renew their contract, and report repairs with photos.',
+          th: 'ผู้พักจองห้องหรือเตียง ต่อสัญญา และแจ้งซ่อมพร้อมแนบรูปได้เอง',
+        },
+        implementation: {
+          en: 'Responsive React pages with Tailwind CSS, form checks with Zod, and photo upload for repair reports.',
+          th: 'หน้าเว็บ React ที่รองรับทุกขนาดจอด้วย Tailwind CSS ตรวจข้อมูลฟอร์มด้วย Zod และอัปโหลดรูปสำหรับแจ้งซ่อม',
+        },
+      },
+    ],
+    architectureLayers: [
+      {
+        layer: { en: '1. Web Apps', th: '1. เว็บแอป' },
+        items: ['Backoffice (80+ routes)', 'Resident portal', 'React 19 + Tailwind CSS'],
+      },
+      {
+        layer: { en: '2. Routing & Data', th: '2. Routing และข้อมูล' },
+        items: ['TanStack Router (route guards)', 'TanStack Table', 'Zod validation'],
+      },
+      {
+        layer: { en: '3. Access Control', th: '3. ควบคุมสิทธิ์' },
+        items: ['RBAC permission matrix', '18 staff roles', 'Role-scoped views'],
+      },
+      {
+        layer: { en: '4. Quality & Serving', th: '4. คุณภาพและการให้บริการ' },
+        items: ['GitLab · TypeScript · Biome', 'Docker · Nginx · Node.js', 'CSP · HSTS · X-Frame-Options'],
+      },
+    ],
+    folderTree: `dormitory-platform/        # module overview (names generalised)
+├── backoffice/            # 80+ routes
+│   ├── meters/            # Monthly utility readings
+│   ├── billing/           # Batch invoices, meter-change splits
+│   ├── tenants/           # Multi-filter tenant / PR tables
+│   ├── maintenance/       # Role-scoped repair tickets
+│   ├── reports/           # PDF / Excel exports
+│   └── users-roles/       # RBAC for 18 staff roles
+├── resident/              # Booking, contract renewal, repairs
+└── deploy/                # Docker · Nginx security headers`,
   },
   {
     id: 'waveform-web-demo',

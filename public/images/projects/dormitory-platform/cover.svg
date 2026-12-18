@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#132238"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <g fill="none" stroke="#1e3350" stroke-width="1">
+    <path d="M0 125H1200M0 250H1200M0 375H1200M0 500H1200M0 625H1200"/>
+    <path d="M150 0V750M300 0V750M450 0V750M600 0V750M750 0V750M900 0V750M1050 0V750"/>
+  </g>
+
+  <!-- Backoffice window -->
+  <g transform="translate(70 120)">
+    <rect width="700" height="470" rx="18" fill="#0f1a2c" stroke="#28405f"/>
+    <rect width="700" height="44" rx="18" fill="#16253d"/>
+    <rect y="26" width="700" height="18" fill="#16253d"/>
+    <circle cx="26" cy="22" r="6" fill="#f87171"/><circle cx="46" cy="22" r="6" fill="#fbbf24"/><circle cx="66" cy="22" r="6" fill="#34d399"/>
+    <text x="96" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#94a3b8">Backoffice</text>
+    <!-- sidebar -->
+    <rect x="0" y="44" width="150" height="426" fill="#122036"/>
+    <g fill="#24395a">
+      <rect x="20" y="70" width="110" height="14" rx="7"/>
+      <rect x="20" y="104" width="90" height="14" rx="7"/>
+      <rect x="20" y="138" width="100" height="14" rx="7"/>
+      <rect x="20" y="172" width="80" height="14" rx="7"/>
+      <rect x="20" y="206" width="104" height="14" rx="7"/>
+      <rect x="20" y="240" width="86" height="14" rx="7"/>
+    </g>
+    <rect x="20" y="70" width="110" height="14" rx="7" fill="url(#accent)"/>
+    <!-- stat cards -->
+    <g transform="translate(176 70)">
+      <rect width="150" height="78" rx="12" fill="#16253d"/>
+      <rect x="176" width="150" height="78" rx="12" fill="#16253d"/>
+      <rect x="352" width="150" height="78" rx="12" fill="#16253d"/>
+      <rect x="18" y="20" width="60" height="10" rx="5" fill="#334d73"/>
+      <rect x="18" y="44" width="90" height="16" rx="8" fill="#38bdf8"/>
+      <rect x="194" y="20" width="60" height="10" rx="5" fill="#334d73"/>
+      <rect x="194" y="44" width="76" height="16" rx="8" fill="#818cf8"/>
+      <rect x="370" y="20" width="60" height="10" rx="5" fill="#334d73"/>
+      <rect x="370" y="44" width="100" height="16" rx="8" fill="#34d399"/>
+    </g>
+    <!-- table -->
+    <g transform="translate(176 172)">
+      <rect width="502" height="272" rx="12" fill="#13213a"/>
+      <rect x="16" y="16" width="120" height="26" rx="13" fill="#1d3150"/>
+      <rect x="146" y="16" width="96" height="26" rx="13" fill="#1d3150"/>
+      <rect x="252" y="16" width="108" height="26" rx="13" fill="#1d3150"/>
+      <g fill="#1a2b46">
+        <rect x="16" y="60" width="470" height="30" rx="6"/>
+        <rect x="16" y="100" width="470" height="30" rx="6"/>
+        <rect x="16" y="140" width="470" height="30" rx="6"/>
+        <rect x="16" y="180" width="470" height="30" rx="6"/>
+        <rect x="16" y="220" width="470" height="30" rx="6"/>
+      </g>
+      <g fill="#2c4568">
+        <rect x="30" y="70" width="110" height="10" rx="5"/><rect x="190" y="70" width="80" height="10" rx="5"/><rect x="320" y="70" width="60" height="10" rx="5"/>
+        <rect x="30" y="110" width="90" height="10" rx="5"/><rect x="190" y="110" width="100" height="10" rx="5"/><rect x="320" y="110" width="70" height="10" rx="5"/>
+        <rect x="30" y="150" width="120" height="10" rx="5"/><rect x="190" y="150" width="70" height="10" rx="5"/><rect x="320" y="150" width="54" height="10" rx="5"/>
+        <rect x="30" y="190" width="100" height="10" rx="5"/><rect x="190" y="190" width="90" height="10" rx="5"/><rect x="320" y="190" width="66" height="10" rx="5"/>
+        <rect x="30" y="230" width="84" height="10" rx="5"/><rect x="190" y="230" width="76" height="10" rx="5"/><rect x="320" y="230" width="58" height="10" rx="5"/>
+      </g>
+      <g>
+        <rect x="420" y="67" width="52" height="16" rx="8" fill="#134e4a"/>
+        <rect x="420" y="107" width="52" height="16" rx="8" fill="#422006"/>
+        <rect x="420" y="147" width="52" height="16" rx="8" fill="#134e4a"/>
+        <rect x="420" y="187" width="52" height="16" rx="8" fill="#1e1b4b"/>
+        <rect x="420" y="227" width="52" height="16" rx="8" fill="#134e4a"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Resident phone -->
+  <g transform="translate(830 90)">
+    <rect width="290" height="560" rx="38" fill="#0f1a2c" stroke="#28405f" stroke-width="2"/>
+    <rect x="110" y="16" width="70" height="10" rx="5" fill="#1d3150"/>
+    <text x="28" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#94a3b8">Resident</text>
+    <rect x="28" y="88" width="234" height="120" rx="18" fill="url(#accent)" opacity="0.9"/>
+    <rect x="48" y="112" width="110" height="12" rx="6" fill="#e0f2fe" opacity="0.85"/>
+    <rect x="48" y="138" width="160" height="18" rx="9" fill="#ffffff" opacity="0.9"/>
+    <rect x="48" y="172" width="80" height="12" rx="6" fill="#e0f2fe" opacity="0.7"/>
+    <g fill="#16253d">
+      <rect x="28" y="230" width="110" height="100" rx="16"/>
+      <rect x="152" y="230" width="110" height="100" rx="16"/>
+      <rect x="28" y="344" width="110" height="100" rx="16"/>
+      <rect x="152" y="344" width="110" height="100" rx="16"/>
+    </g>
+    <circle cx="83" cy="268" r="16" fill="#38bdf8" opacity="0.8"/>
+    <circle cx="207" cy="268" r="16" fill="#818cf8" opacity="0.8"/>
+    <circle cx="83" cy="382" r="16" fill="#34d399" opacity="0.8"/>
+    <circle cx="207" cy="382" r="16" fill="#fbbf24" opacity="0.8"/>
+    <g fill="#2c4568">
+      <rect x="50" y="300" width="66" height="10" rx="5"/><rect x="174" y="300" width="66" height="10" rx="5"/>
+      <rect x="50" y="414" width="66" height="10" rx="5"/><rect x="174" y="414" width="66" height="10" rx="5"/>
+    </g>
+    <rect x="28" y="466" width="234" height="48" rx="24" fill="#1d3150"/>
+    <rect x="96" y="485" width="98" height="10" rx="5" fill="#38bdf8"/>
+  </g>
+
+  <text x="1130" y="64" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#e2e8f0">Dormitory Management Platform</text>
+  <text x="70" y="650" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#7dd3fc">React 19 · TypeScript · Tailwind CSS · TanStack Router / Table · Zod</text>
+  <text x="70" y="684" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#64748b">Illustration only, not real screens or data</text>
+</svg>
