@@ -1257,15 +1257,18 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     folderTree: `demo-front-end/
-├── index.html           # Page shell, story sections & shop
-├── headphones.js        # Procedural three.js headphone model
-├── parts.js             # Renderer, scroll/drag input, part labels
-├── timeline.js          # Pure scroll → pose function
-├── timeline.test.mjs    # Node tests on 5 screen sizes
-├── shop.js              # Mock catalog, filters, cart (localStorage)
-├── cinema.js            # Optional Web Audio ambience
-├── style.css · parts.css · cinema.css
-└── .github/workflows/deploy.yml  # Test → esbuild → GitHub Pages`,
+├── src/
+│   ├── index.html          # Page shell, story sections & shop
+│   ├── styles/             # style.css · parts.css · cinema.css
+│   ├── scripts/            # shop.js (catalog, cart) · cinema.js
+│   └── three/              # Bundled into scripts/model.js
+│       ├── parts.js        # Renderer, scroll/drag input, labels
+│       ├── headphones.js   # Procedural three.js headphone model
+│       └── timeline.js     # Pure scroll → pose function
+├── public/                 # Product images, three.js licence
+├── tests/                  # Timeline tests on 5 screen sizes
+├── tools/                  # build.mjs (esbuild → dist) · serve.mjs
+└── .github/workflows/      # Test → build → GitHub Pages`,
     liveDemoUrl: 'https://xzasakue12.github.io/demo-front-end/',
     githubUrl: 'https://github.com/xzasakue12/demo-front-end',
   },
