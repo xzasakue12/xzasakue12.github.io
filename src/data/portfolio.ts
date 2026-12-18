@@ -1291,14 +1291,21 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: './images/projects/payflow-demo/cover.jpg',
         caption: {
-          en: 'PayFlow — Interactive Flutter Web Demo (QR Pay, Wallet Balance & Architecture Panel)',
-          th: 'PayFlow — ตัวอย่างเว็บ Flutter E-Wallet แบบโต้ตอบจริง (QR Pay, ยอดเงิน และแผงอธิบายสถาปัตยกรรม)',
+          en: 'PayFlow — Desktop showcase: framed phone, 3D tilt wallet card and Live Bloc Inspector streaming each event',
+          th: 'PayFlow — หน้า Desktop: กรอบมือถือ การ์ดยอดเงินเอียงตามเมาส์ และ Live Bloc Inspector แสดงทุก Event สด',
+        },
+      },
+      {
+        src: './images/projects/payflow-demo/slip.jpg',
+        caption: {
+          en: 'Digital Slip right after a payment: Hero transition, self-drawing check and one-shot confetti',
+          th: 'สลิปดิจิทัลหลังจ่ายเงิน: Hero transition, เครื่องหมายถูกวาดตัวเอง และ Confetti ครั้งเดียว',
         },
       },
     ],
     shortDescription: {
-      en: 'Interactive 100% mock-data Flutter E-Wallet built for code inspection & live testing: HydratedBloc persistence, GoRouter, GetIt DI, QR Pay/Receive, Digital Slips, and 14 Unit/Bloc/Widget tests.',
-      th: 'โปรเจค Flutter E-Wallet แบบ Mock Data 100% สำหรับให้ลองกดเล่นและตรวจโค้ดจริง: จดจำสถานะด้วย HydratedBloc, GoRouter, GetIt, QR Pay/รับเงิน, สลิปดิจิทัล และ Unit/Bloc/Widget Test ผ่านครบ 14 เคส',
+      en: 'Interactive 100% mock-data Flutter E-Wallet built for code inspection & live testing: HydratedBloc persistence, GoRouter, GetIt DI, QR Pay/Receive, Digital Slips, and 16 Unit/Bloc/Widget tests.',
+      th: 'โปรเจค Flutter E-Wallet แบบ Mock Data 100% สำหรับให้ลองกดเล่นและตรวจโค้ดจริง: จดจำสถานะด้วย HydratedBloc, GoRouter, GetIt, QR Pay/รับเงิน, สลิปดิจิทัล และ Unit/Bloc/Widget Test ผ่านครบ 16 เคส',
     },
     overview: {
       en: 'Built as a clean public Flutter reference repository so engineers and hiring teams can inspect real production patterns — Feature-First architecture, HydratedBloc persistence across page reloads, GetIt dependency injection, GoRouter navigation, qr_flutter code generation, and automated bloc_test + mocktail coverage via GitHub Actions.',
@@ -1308,13 +1315,15 @@ export const PROJECTS: ProjectItem[] = [
       en: [
         '100% interactive with zero API keys required: test Top-Up, Peer Transfer (with insufficient-balance guard), Mock QR Pay, My QR Generator, Merchant Bills, and Searchable History.',
         'State persists automatically across browser reloads via HydratedBloc, with one-tap Reset Demo Data.',
-        'Verified with 14 automated tests (Unit, Mock Repository, HydratedBloc JSON round-trip & bloc_test/mocktail, plus Widget test) and zero warnings on flutter analyze --fatal-infos.',
+        'Verified with 16 automated tests (Unit, Mock Repository, HydratedBloc JSON round-trip & bloc_test/mocktail, Bloc Inspector, plus Widget test) and zero issues on flutter analyze.',
+        'Web-grade polish: instant HTML splash, WebAssembly build, bundled Manrope + Noto Sans Thai, staggered entrance and count-up, Hero to slip, and a Live Bloc Inspector fed by a BlocObserver. All motion respects reduced-motion settings.',
         'CI/CD pipeline via GitHub Actions automatically runs analysis, tests, and deploys the Flutter Web build to GitHub Pages.',
       ],
       th: [
         'กดลองเล่นได้จริงครบทุก flow โดยไม่ต้องล็อกอิน: เติมเงิน, โอนเงิน (เช็กยอดไม่พอจริง), สแกนจ่าย QR จำลอง, สร้าง My QR จริง, จ่ายบิลร้านค้า และค้นหาประวัติรายการพร้อมเปิดสลิป',
         'จดจำข้อมูลยอดเงินและสลิปข้ามการรีเฟรชด้วย HydratedBloc พร้อมปุ่มรีเซ็ตข้อมูลเดโมได้ตลอด',
-        'มี Automated Tests ผ่านครบ 14 เคส (Unit, Mock Repository, HydratedBloc + bloc_test/mocktail และ Widget Test) และ flutter analyze ผ่าน 0 ปัญหา',
+        'มี Automated Tests ผ่านครบ 16 เคส (Unit, Mock Repository, HydratedBloc + bloc_test/mocktail, Bloc Inspector และ Widget Test) และ flutter analyze ผ่าน 0 ปัญหา',
+        'ขัดเกลาให้ลื่นแบบเว็บ: Splash HTML ขึ้นทันที, Build เป็น WebAssembly, ฟอนต์ Manrope + Noto Sans Thai, แอนิเมชันเข้าทีละส่วนและยอดเงินนับขึ้น, Hero ไปหน้าสลิป และ Live Bloc Inspector ผ่าน BlocObserver โดยปิดแอนิเมชันเองเมื่อผู้ใช้ตั้ง Reduce Motion',
         'ตั้งค่า GitHub Actions CI/CD ตรวจโค้ด รันเทส และ Deploy เว็บ Flutter Web ขึ้น GitHub Pages อัตโนมัติ',
       ],
     },
@@ -1342,7 +1351,7 @@ export const PROJECTS: ProjectItem[] = [
           th: 'การ์ดยอดเงิน โอนเงิน จ่ายบิล และสลิปดิจิทัล',
         },
         badge: 'Screen 02',
-        galleryIndex: 0,
+        galleryIndex: 1,
         summary: {
           en: 'Hide/show balance, automatic reward points accrual, pre-payment bill confirmation bottom sheet, and copyable digital receipts.',
           th: 'ซ่อน/แสดงยอดเงิน คำนวณแต้มสะสมอัตโนมัติ มี Bottom Sheet ยืนยันก่อนจ่ายบิล และคัดลอกข้อมูลสลิปดิจิทัลได้',
@@ -1368,12 +1377,13 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         layer: { en: '4. Testing & CI/CD', th: '4. การทดสอบและ CI/CD' },
-        items: ['14 Unit / Bloc / Widget Tests', 'bloc_test + mocktail', 'GitHub Actions → GitHub Pages'],
+        items: ['16 Unit / Bloc / Widget Tests', 'bloc_test + mocktail', 'GitHub Actions → GitHub Pages'],
       },
     ],
     folderTree: `lib/
 ├── core/
 │   ├── di/injection.dart         # GetIt locator with test overrides
+│   ├── motion/motion.dart        # Page transitions, stagger, reduced motion
 │   ├── router/app_router.dart    # GoRouter + MobileShowcaseShell
 │   ├── theme/app_theme.dart      # Dark fintech design system
 │   └── utils/currency_formatter.dart
@@ -1383,8 +1393,9 @@ export const PROJECTS: ProjectItem[] = [
 └── features/wallet/
     ├── bloc/                     # HydratedBloc, sealed events & state
     └── presentation/
+        ├── inspector/            # BlocObserver → Live Bloc Inspector
         ├── pages/                # Home, TopUp, Transfer, QR, Bills, History, Slip
-        └── widgets/              # BalanceCard, TransactionTile, ShowcaseShell`,
+        └── widgets/              # BalanceCard, TransactionTile, ShowcaseShell, effects`,
     liveDemoUrl: 'https://xzasakue12.github.io/mobile-demo-flow/',
     githubUrl: 'https://github.com/xzasakue12/mobile-demo-flow',
   },
