@@ -1407,101 +1407,128 @@ export const PROJECTS: ProjectItem[] = [
       th: 'โปรเจควิจัยแอปติดตามสัตว์เลี้ยงด้วย GPS และ Geofencing',
     },
     category: 'research',
-    categoryLabel: { en: 'Research', th: 'งานวิจัย' },
-    status: { en: 'B.Sc. Research', th: 'งานวิจัย ป.ตรี' },
-    statusVariant: 'research',
-    period: { en: '2022 — 2025', th: '2022 — 2025' },
+    categoryLabel: { en: 'Research · Open Source', th: 'งานวิจัย · Open Source' },
+    status: { en: 'Research · Live Web Demo', th: 'งานวิจัย · ลองเล่นบนเว็บได้' },
+    statusVariant: 'live',
+    period: { en: '2022 — 2025 · Rebuilt 2026', th: '2022 — 2025 · ทำใหม่ 2026' },
     role: { en: 'Solo Researcher & Developer', th: 'ผู้วิจัยและพัฒนาเดี่ยว' },
-    platforms: ['Android'],
-    coverImage: './images/projects/pawpaths.svg',
+    platforms: ['Web Demo', 'Android'],
+    coverImage: './images/projects/pawpaths-demo/cover.jpg',
     gallery: [
       {
-        src: './images/projects/pawpaths.svg',
+        src: './images/projects/pawpaths-demo/cover.jpg',
         caption: {
-          en: 'PawPaths — Real-Time Google Maps Tracking & Geofencing Safe Zones (50–1,000 m)',
-          th: 'ตัวอย่างแอป PawPaths — ติดตามพิกัดบน Google Maps และพื้นที่ปลอดภัย Geofencing (50–1,000 ม.)',
+          en: 'Simulated escape: the pet leaves a 200 m safe zone, one exit alert fires and the Live Geofence Monitor logs it',
+          th: 'จำลองแมวหนีออกนอกเขต 200 ม.: แจ้งเตือนขึ้นครั้งเดียว และ Live Geofence Monitor บันทึกเหตุการณ์',
+        },
+      },
+      {
+        src: './images/projects/pawpaths-demo/zone.jpg',
+        caption: {
+          en: 'Safe-zone sheet: 50–1,000 m radius slider with quick presets, the range taken from the original research',
+          th: 'ตั้งพื้นที่ปลอดภัย: สไลเดอร์รัศมี 50–1,000 ม. พร้อมปุ่มลัด ใช้ช่วงเดียวกับงานวิจัยต้นฉบับ',
+        },
+      },
+      {
+        src: './images/projects/pawpaths-demo/pets.jpg',
+        caption: {
+          en: 'Pet profiles: add, edit and choose which pet to track; everything persists after a page reload',
+          th: 'โปรไฟล์สัตว์เลี้ยง: เพิ่ม แก้ไข และเลือกตัวที่จะติดตาม ข้อมูลยังอยู่แม้รีเฟรชหน้าเว็บ',
         },
       },
     ],
     shortDescription: {
-      en: 'GPS pet-tracking Android app with real-time Google Maps location and configurable 50–1,000 m geofencing safe zones; tested with 5 cat owners at 14.5–21.6 m accuracy.',
-      th: 'แอป Android ติดตามพิกัดแมวแบบ Real-time บน Google Maps พร้อมตั้งรัศมีพื้นที่ปลอดภัย 50–1,000 ม. แจ้งเตือนเมื่อออกนอกเขต ทดสอบจริงกับเจ้าของแมว 5 ราย แม่นยำ 14.5–21.6 เมตร',
+      en: 'B.Sc. research app (Android, Google Maps, Firebase) tested with 5 cat owners at 14.5–21.6 m accuracy, now rebuilt in Flutter as a live web demo: simulated GPS walks, 50–1,000 m safe zones and exit alerts, with 60 automated tests.',
+      th: 'งานวิจัย ป.ตรี (Android, Google Maps, Firebase) ทดสอบกับเจ้าของแมว 5 ราย แม่นยำ 14.5–21.6 ม. นำมาทำใหม่ด้วย Flutter เป็นเว็บเดโมให้ลองเล่น: จำลองการเดินด้วย GPS, ตั้งพื้นที่ปลอดภัย 50–1,000 ม. และแจ้งเตือนเมื่อออกนอกเขต พร้อม Automated Tests 60 เคส',
     },
     overview: {
-      en: 'Undergraduate Computer Science & AI research project built to help cat owners monitor pets in real time and receive immediate boundary alerts whenever a pet leaves a designated safe zone.',
-      th: 'โครงงานวิจัยระดับปริญญาตรี สาขาวิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ ออกแบบเพื่อช่วยเจ้าของแมวติดตามตำแหน่งสัตว์เลี้ยงแบบ Real-time และรับการแจ้งเตือนทันทีเมื่อสัตว์เลี้ยงเดินออกนอกโซนปลอดภัยที่ตั้งไว้',
+      en: 'Undergraduate Computer Science & AI research project that helps cat owners follow their pet in real time and get an alert the moment it leaves a safe zone. The original Android app used Google Maps and Firebase. To make the work easy to try and review, the core was rebuilt in Flutter: a simulated GPS source replaces the phone, so the full tracking and geofence flow runs in any browser.',
+      th: 'โครงงานวิจัยระดับปริญญาตรี สาขาวิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ ช่วยให้เจ้าของแมวติดตามตำแหน่งสัตว์เลี้ยงแบบ Real-time และได้รับแจ้งเตือนทันทีเมื่อออกนอกพื้นที่ปลอดภัย ตัวต้นฉบับเป็นแอป Android ที่ใช้ Google Maps และ Firebase ส่วนเวอร์ชันใหม่ทำด้วย Flutter โดยใช้ GPS จำลองแทนมือถือจริง จึงลองการติดตามและ Geofence ได้ครบบนเบราว์เซอร์',
     },
     highlights: {
       en: [
-        'Real-time GPS tracking rendered live on Google Maps.',
-        'Configurable geofencing safe zones (50–1,000 m radius) that trigger alerts when a cat exits.',
-        'Backed by Firebase Authentication and Cloud Firestore.',
-        'Field-tested with 5 real cat owners, recording 14.5–21.6 m location accuracy.',
+        'Original research: Android app with real-time Google Maps tracking, Firebase Authentication and Cloud Firestore, field-tested with 5 cat owners at 14.5–21.6 m accuracy.',
+        'Live Flutter rebuild: start tracking, simulate an escape, and watch one exit alert fire, with no sign-in or API key.',
+        'Geofence logic uses Haversine distance plus a hysteresis band, so GPS jitter at the edge does not spam alerts.',
+        'Desktop showcase with a Live Geofence Monitor: distance gauge, sparkline of the last 90 fixes and the event log from TrackingBloc.',
+        'Zone, pets and walk history persist across reloads with HydratedBloc; 60 unit, bloc and widget tests run in GitHub Actions before each Pages deploy.',
       ],
       th: [
-        'แสดงตำแหน่ง GPS ของสัตว์เลี้ยงแบบ Real-time บน Google Maps',
-        'ตั้งค่ารัศมีพื้นที่ปลอดภัย (Geofencing Safe Zones) ได้ตั้งแต่ 50 ถึง 1,000 เมตร พร้อมแจ้งเตือนเมื่อสัตว์เลี้ยงออกนอกพื้นที่',
-        'จัดการบัญชีและข้อมูลพิกัดด้วย Firebase Authentication และ Cloud Firestore',
-        'ทดสอบภาคสนามกับเจ้าของแมว 5 ราย ได้ค่าความแม่นยำตำแหน่งอยู่ที่ 14.5–21.6 เมตร',
+        'งานวิจัยต้นฉบับ: แอป Android ติดตามตำแหน่งแบบ Real-time บน Google Maps ใช้ Firebase Authentication และ Cloud Firestore ทดสอบภาคสนามกับเจ้าของแมว 5 ราย แม่นยำ 14.5–21.6 ม.',
+        'เวอร์ชัน Flutter ลองเล่นได้ทันที: กดเริ่มติดตาม จำลองแมวหนีออกนอกเขต แล้วดูแจ้งเตือนขึ้นครั้งเดียว ไม่ต้องล็อกอินหรือใช้ API key',
+        'คำนวณระยะด้วย Haversine และมีช่วงกันสั่น (Hysteresis) เพื่อไม่ให้ GPS ที่แกว่งตรงขอบเขตทำให้แจ้งเตือนซ้ำ',
+        'บนจอคอมมี Live Geofence Monitor แสดงมาตรวัดระยะ กราฟ 90 พิกัดล่าสุด และ Event ที่ TrackingBloc ตัดสินใจ',
+        'จำพื้นที่ปลอดภัย สัตว์เลี้ยง และประวัติการเดินข้ามการรีเฟรชด้วย HydratedBloc มี Unit/Bloc/Widget Test 60 เคส รันใน GitHub Actions ก่อน Deploy ขึ้น Pages',
       ],
     },
-    techStack: ['Android', 'Google Maps', 'Geofencing', 'Firebase Auth', 'Cloud Firestore'],
+    techStack: ['Flutter', 'flutter_map + OSM', 'Hydrated Bloc', 'GoRouter', 'GetIt', 'bloc_test', 'Android · Google Maps · Firebase (original)'],
     uiHighlights: [
       {
         title: {
-          en: 'Live GPS Map & Geofencing Safe Zone Overlay',
-          th: 'หน้าแผนที่ GPS Real-Time และวงรัศมีพื้นที่ปลอดภัย',
+          en: 'Live Map, Safe Zone & Exit Alert',
+          th: 'แผนที่ Real-time วงพื้นที่ปลอดภัย และแจ้งเตือนออกนอกเขต',
         },
         badge: 'Screen 01',
         galleryIndex: 0,
         summary: {
-          en: 'Real-time pet location marker on Google Maps with an adjustable 50–1,000 m safe-zone circle and instant inside/outside zone status.',
-          th: 'แสดงหมุดตำแหน่งแมวแบบ Real-time บน Google Maps พร้อมวาดวงกลมพื้นที่ปลอดภัยที่ปรับรัศมีได้ 50–1,000 ม. และบอกสถานะใน/นอกเขตทันที',
+          en: 'The pet marker draws its trail on an OpenStreetMap map, the zone circle turns red on exit, and a banner shows distance and time since the pet left.',
+          th: 'หมุดสัตว์เลี้ยงลากเส้นทางบนแผนที่ OpenStreetMap วงเขตเปลี่ยนเป็นสีแดงเมื่อออกนอกเขต และมีแถบแจ้งเตือนบอกระยะและเวลาที่ออกไป',
         },
         implementation: {
-          en: 'Android Google Maps SDK + Haversine/Geofence radius check + real-time Cloud Firestore listener (14.5–21.6 m tested accuracy).',
-          th: 'ใช้ Google Maps SDK + ตรวจสอบระยะออกนอกรัศมี Geofence + รับพิกัดแบบ Real-time จาก Cloud Firestore (แม่นยำ 14.5–21.6 ม.)',
+          en: 'flutter_map + simulated LocationSource stream → TrackingBloc (Haversine + hysteresis) → one GeofenceExited event per exit.',
+          th: 'flutter_map + LocationSource จำลองส่งพิกัด → TrackingBloc (Haversine + Hysteresis) → ส่ง GeofenceExited ครั้งเดียวต่อการออกนอกเขต',
         },
       },
       {
         title: {
-          en: 'Owner Authentication & Boundary Exit Alerts',
-          th: 'ระบบบัญชีเจ้าของและแจ้งเตือนเมื่อแมวออกนอกเขต',
+          en: 'Safe-Zone Settings & Pet Profiles',
+          th: 'ตั้งค่าพื้นที่ปลอดภัย และโปรไฟล์สัตว์เลี้ยง',
         },
         badge: 'Screen 02',
-        galleryIndex: 0,
+        galleryIndex: 1,
         summary: {
-          en: 'Simple pet owner sign-in, pet profile management, and immediate boundary-exit alert notifications tested with 5 real cat owners.',
-          th: 'ระบบเข้าสู่ระบบสำหรับเจ้าของ จัดการข้อมูลสัตว์เลี้ยง และส่งแจ้งเตือนทันทีเมื่อแมวเดินออกนอกโซนปลอดภัย ทดสอบจริงกับเจ้าของแมว 5 ราย',
+          en: 'Drag the 50–1,000 m radius and the circle resizes live; manage pets and review past walks on the Activity page.',
+          th: 'ลากรัศมี 50–1,000 ม. แล้ววงกลมปรับตามทันที จัดการสัตว์เลี้ยง และดูประวัติการเดินย้อนหลังในหน้า Activity',
         },
         implementation: {
-          en: 'Firebase Authentication + Cloud Firestore real-time document sync + local boundary alert notifications.',
-          th: 'Firebase Authentication + ซิงก์ข้อมูลผ่าน Cloud Firestore + ระบบแจ้งเตือนเมื่อออกนอกขอบเขต',
+          en: 'HydratedBloc / HydratedCubit JSON persistence + GoRouter tabs + responsive ShowcaseShell for desktop and mobile.',
+          th: 'บันทึกสถานะด้วย HydratedBloc / HydratedCubit + แท็บด้วย GoRouter + ShowcaseShell ที่ปรับตามจอคอมและมือถือ',
         },
       },
     ],
     architectureLayers: [
       {
-        layer: { en: '1. Android UI', th: '1. หน้าจอ Android UI' },
-        items: ['Live Map & Radius Slider', 'Safe-Zone Status Card', 'Owner Auth Screens'],
+        layer: { en: '1. Presentation & Shell', th: '1. หน้าจอ UI และ Desktop Shell' },
+        items: ['Track · Pets · Activity Pages', 'flutter_map + OSM Dark Tiles', 'Live Geofence Monitor (Desktop)'],
       },
       {
-        layer: { en: '2. Location & Geofence', th: '2. ระบบพิกัด & Geofencing' },
-        items: ['Google Maps SDK', '50–1,000 m Radius Logic', 'Exit Alert Trigger'],
+        layer: { en: '2. State & Geofence', th: '2. จัดการ State & Geofence' },
+        items: ['TrackingBloc (HydratedBloc)', 'Haversine + Hysteresis Zone Check', 'PetsCubit & Walk History'],
       },
       {
-        layer: { en: '3. Cloud Backend', th: '3. ฐานข้อมูลและยืนยันตัวตน' },
-        items: ['Firebase Authentication', 'Cloud Firestore Real-Time Sync', 'Field Accuracy Logging'],
+        layer: { en: '3. Location & DI', th: '3. พิกัด และ DI' },
+        items: ['LocationSource Interface', 'Simulated GPS Walk & Escape', 'GetIt Service Locator'],
+      },
+      {
+        layer: { en: '4. Testing & CI/CD', th: '4. การทดสอบและ CI/CD' },
+        items: ['60 Unit / Bloc / Widget Tests', 'bloc_test + mocktail', 'GitHub Actions → GitHub Pages (Wasm)'],
       },
     ],
-    folderTree: `app/src/main/
-├── ui/
-│   ├── auth/              # Firebase Auth sign-in & owner profile
-│   ├── map_tracking/      # Google Maps live pin & safe-zone circle
-│   └── geofence_setup/    # 50–1,000 m radius configuration UI
-├── data/
-│   └── firestore_repo/    # Real-time GPS coordinates & pet docs
-└── service/
-    └── alert_monitor/     # Safe-zone exit detection & notifications`,
+    folderTree: `lib/
+├── core/
+│   ├── di/injection.dart          # GetIt, swappable LocationSource
+│   ├── router/app_router.dart     # GoRouter tabs
+│   ├── shell/showcase_shell.dart  # Desktop frame + Live Geofence Monitor
+│   └── theme/app_theme.dart
+└── features/
+    ├── tracking/
+    │   ├── domain/                # Haversine, zone hysteresis, models
+    │   ├── data/                  # LocationSource + simulated GPS
+    │   ├── bloc/                  # TrackingBloc (HydratedBloc)
+    │   └── presentation/          # Map page, zone & settings sheets
+    ├── pets/                      # PetsCubit, list, add/edit form
+    └── activity/                  # Walk history`,
+    liveDemoUrl: 'https://xzasakue12.github.io/pawpaths-demo/',
+    githubUrl: 'https://github.com/xzasakue12/pawpaths-demo',
   },
 ];
