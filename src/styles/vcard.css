@@ -23,7 +23,7 @@
   --radius-sm: 10px;
   --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-sans: 'Manrope', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope Variable', 'Noto Sans Thai Variable', system-ui, -apple-system, sans-serif;
 }
 
 *,

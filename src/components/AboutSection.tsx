@@ -10,6 +10,7 @@ import {
   ABOUT_PARAGRAPHS,
   Lang,
   PROFILE,
+  PROJECTS,
   QUICK_STATS,
   SERVICES,
   SKILL_MARQUEE_ROWS,
@@ -46,6 +47,25 @@ export function AboutSection({ lang }: AboutSectionProps) {
       <header className="section-header">
         <h2 className="section-title">{UI_COPY.about.title[lang]}</h2>
       </header>
+
+      <section className="intro">
+        <div>
+          <small>FLUTTER / DART · iOS + ANDROID</small>
+          <h3>{lang === 'th' ? 'จากต้นแบบสู่แอปที่คนใช้จริง' : 'From prototype to app store.'}</h3>
+          <p>{lang === 'th'
+            ? 'ผมพัฒนาแอปด้วย Flutter ทั้งระบบแจ้งเหตุ SOS กระเป๋าเงินดิจิทัล และแอปฟิตเนส'
+            : 'I build Flutter apps for real-world tasks, from sending an SOS to paying at a market or checking in at the gym.'}</p>
+          <div className="actions">
+            <a href="#portfolio">{lang === 'th' ? 'ดูผลงาน' : 'Explore work'} ↗</a>
+            <a href={PROFILE.resumePdfPath} download>{lang === 'th' ? 'ดาวน์โหลด CV' : 'Download CV'} ↓</a>
+          </div>
+        </div>
+        <a className="showcase" href="#portfolio" aria-label={UI_COPY.nav.portfolio[lang]}>
+          {PROJECTS.slice(0, 3).map((item) => (
+            <img key={item.id} src={item.coverImage.replace('cover.jpg', 'screen-1.jpg')} alt={item.title} />
+          ))}
+        </a>
+      </section>
 
       <div className="about-paragraphs">
         {ABOUT_PARAGRAPHS[lang].map((paragraph, index) => (
