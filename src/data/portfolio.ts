@@ -10,7 +10,7 @@ export interface LocalizedList {
   th: string[];
 }
 
-export type ProjectCategory = 'all' | 'govtech' | 'fintech' | 'fitness' | 'research';
+export type ProjectCategory = 'all' | 'govtech' | 'fintech' | 'fitness' | 'web' | 'research';
 
 export interface UiHighlight {
   title: LocalizedText;
@@ -54,7 +54,7 @@ export interface ProjectItem {
 
 export interface ServiceItem {
   id: string;
-  icon: 'smartphone' | 'radio' | 'rocket' | 'database';
+  icon: 'smartphone' | 'monitor' | 'radio' | 'rocket' | 'database';
   title: LocalizedText;
   description: LocalizedText;
 }
@@ -91,9 +91,11 @@ export const PROFILE = {
   name: 'Natthasit Chaisaeng',
   nameTh: 'Natthasit Chaisaeng',
   role: {
-    en: 'Mobile App Developer (Flutter)',
-    th: 'นักพัฒนาแอปมือถือ (Flutter)',
+    en: 'Mobile & Web Developer',
+    th: 'นักพัฒนาแอปมือถือและเว็บ',
   } satisfies LocalizedText,
+  /** Short stack line shown under the role */
+  stackLine: 'Flutter · React · TypeScript',
   avatar: './images/avatar.jpg',
   email: 'xzasakue12@gmail.com',
   phone: '0963507508',
@@ -139,8 +141,8 @@ export const UI_COPY = {
     skillsTitle: { en: 'Tech Stack & Skills', th: 'เทคโนโลยีและทักษะหลัก' },
     askAiTitle: { en: 'Still curious? Ask AI about my work', th: 'อยากรู้จักผลงานเพิ่มเติม? ลองถาม AI ได้เลย' },
     askAiHint: {
-      en: 'Open a pre-filled prompt summarizing my Flutter experience and shipped apps',
-      th: 'เปิดพรอมต์สรุปประสบการณ์และแอป Flutter ที่ผมพัฒนาไว้แล้วทันที',
+      en: 'Open a pre-filled prompt summarizing my mobile & web work and shipped apps',
+      th: 'เปิดพรอมต์สรุปประสบการณ์ แอปมือถือ และงานเว็บที่ผมพัฒนาไว้แล้วทันที',
     },
   },
   resume: {
@@ -155,14 +157,15 @@ export const UI_COPY = {
   portfolio: {
     title: { en: 'Portfolio', th: 'ผลงานและโปรเจค' },
     subtitle: {
-      en: 'Production Flutter applications shipped on Google Play & App Store, plus my university GPS research project. Click any card for full technical details.',
-      th: 'แอป Flutter ที่ขึ้น Store ใช้งานจริงทั้ง Android & iOS รวมถึงโปรเจควิจัย GPS คลิกที่การ์ดเพื่อดูรายละเอียดเชิงเทคนิคและภาพหน้าจอแอปครับ',
+      en: 'Production Flutter apps shipped on Google Play & App Store, live web demos you can try in the browser, and my university GPS research project. Click any card for full technical details.',
+      th: 'แอป Flutter ที่ขึ้น Store ใช้งานจริงทั้ง Android & iOS เว็บเดโมที่ลองเล่นบนเบราว์เซอร์ได้ทันที และโปรเจควิจัย GPS คลิกที่การ์ดเพื่อดูรายละเอียดเชิงเทคนิคและภาพหน้าจอครับ',
     },
     filters: {
       all: { en: 'All', th: 'ทั้งหมด' },
       govtech: { en: 'Tourism / SOS', th: 'ท่องเที่ยว / SOS' },
       fintech: { en: 'Fintech', th: 'การเงิน / E-Wallet' },
       fitness: { en: 'Fitness', th: 'ฟิตเนส' },
+      web: { en: 'Web', th: 'เว็บ' },
       research: { en: 'Research', th: 'งานวิจัย' },
     } satisfies Record<ProjectCategory, LocalizedText>,
     viewDetails: { en: 'Case Study', th: 'ดูรายละเอียด' },
@@ -194,7 +197,7 @@ export const UI_COPY = {
   contact: {
     title: { en: 'Contact', th: 'ติดต่อผม' },
     mapTitle: { en: 'Bangkok, Thailand', th: 'กรุงเทพมหานคร, ประเทศไทย' },
-    mapSubtitle: { en: 'Available for Flutter & Mobile Development opportunities', th: 'เปิดรับโอกาสงานพัฒนาแอป Flutter & Mobile Application' },
+    mapSubtitle: { en: 'Available for Mobile & Web Development opportunities', th: 'เปิดรับโอกาสงานพัฒนาแอปมือถือและเว็บ' },
     loadMap: { en: 'Load interactive map', th: 'โหลดแผนที่แบบโต้ตอบ' },
     openGoogleMaps: { en: 'Open in Google Maps', th: 'เปิดใน Google Maps' },
     formTitle: { en: 'Contact Form', th: 'ส่งข้อความติดต่อ' },
@@ -218,11 +221,13 @@ export const UI_COPY = {
 
 export const ABOUT_PARAGRAPHS: LocalizedList = {
   en: [
-    'Mobile Application Developer specializing in Flutter & Dart, with 3 production apps shipped across fintech, tourism/government safety, and fitness. I focus on turning prototypes and API specifications into reliable, responsive mobile apps — covering state management (Bloc / Cubit / Provider), native device integrations, real-time communication, and end-to-end Play Store & App Store releases.',
+    'Mobile & Web Developer specializing in Flutter & Dart, with 3 production apps shipped across fintech, tourism/government safety, and fitness. I focus on turning prototypes and API specifications into reliable, responsive mobile apps — covering state management (Bloc / Cubit / Provider), native device integrations, real-time communication, and end-to-end Play Store & App Store releases.',
+    'On the web, I build responsive front-ends with React and TypeScript (this bilingual portfolio is one of them) and interactive product pages with three.js, deployed automatically through GitHub Actions.',
     'As a Computer Science & Artificial Intelligence graduate (GPA 3.49), I combine solid mobile engineering with data skills (Python, SQL) and production debugging via Firebase Crashlytics to build features users genuinely rely on.',
   ],
   th: [
-    'นักพัฒนาแอปพลิเคชันมือถือที่เชี่ยวชาญด้าน Flutter & Dart มีผลงานพัฒนาและปล่อยแอป Production ใช้งานจริงแล้ว 3 แอป ครอบคลุมกลุ่ม Fintech (E-Wallet), ท่องเที่ยว/ความปลอดภัยภาครัฐ (SOS) และ Fitness ถนัดการเปลี่ยน Prototype และ API Spec ให้เป็นแอปที่เสถียร ใช้งานลื่นไหล ทั้งด้าน Responsive UI, State Management (Bloc / Cubit / Provider), ฟีเจอร์ Native ไปจนถึงการปล่อยแอปขึ้น Play Store และ App Store ครบวงจร',
+    'นักพัฒนาแอปมือถือและเว็บที่เชี่ยวชาญด้าน Flutter & Dart มีผลงานพัฒนาและปล่อยแอป Production ใช้งานจริงแล้ว 3 แอป ครอบคลุมกลุ่ม Fintech (E-Wallet), ท่องเที่ยว/ความปลอดภัยภาครัฐ (SOS) และ Fitness ถนัดการเปลี่ยน Prototype และ API Spec ให้เป็นแอปที่เสถียร ใช้งานลื่นไหล ทั้งด้าน Responsive UI, State Management (Bloc / Cubit / Provider), ฟีเจอร์ Native ไปจนถึงการปล่อยแอปขึ้น Play Store และ App Store ครบวงจร',
+    'ฝั่งเว็บ ผมทำหน้าเว็บที่รองรับทุกขนาดจอด้วย React และ TypeScript (พอร์ตโฟลิโอสองภาษานี้ก็เป็นหนึ่งในนั้น) และหน้าสินค้าแบบโต้ตอบด้วย three.js พร้อม Deploy อัตโนมัติผ่าน GitHub Actions',
     'สำเร็จการศึกษาวท.บ. วิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ (เกรดเฉลี่ย 3.49) สามารถนำทักษะด้านข้อมูล (Python, SQL) และการวิเคราะห์แก้บั๊กใน Production ผ่าน Firebase Crashlytics มาต่อยอดฟีเจอร์ที่ตอบโจทย์ผู้ใช้งานจริงได้เป็นอย่างดี',
   ],
 };
@@ -237,8 +242,8 @@ export const QUICK_STATS = [
     label: { en: 'Commits (Top Contributor)', th: 'Commits (Top Contributor)' },
   },
   {
-    value: 'Android & iOS',
-    label: { en: 'End-to-End Store Releases', th: 'ปล่อยแอปครบทั้ง 2 แพลตฟอร์ม' },
+    value: 'Mobile + Web',
+    label: { en: 'iOS, Android & Web', th: 'iOS, Android และเว็บ' },
   },
   {
     value: '3.49',
@@ -255,8 +260,20 @@ export const SERVICES: ServiceItem[] = [
       th: 'พัฒนาแอปมือถือ Flutter (Android & iOS)',
     },
     description: {
-      en: 'Building clean, responsive cross-platform apps with Bloc / Cubit, Hydrated Bloc, Provider, GoRouter, GetIt, localization, and REST APIs via Dio.',
-      th: 'พัฒนาแอปครอสแพลตฟอร์มที่รองรับทุกขนาดหน้าจอด้วย Bloc / Cubit, Hydrated Bloc, Provider, GoRouter, GetIt, รองรับหลายภาษา และเชื่อมต่อ REST API ผ่าน Dio',
+      en: 'Building clean, responsive cross-platform apps with Bloc / Cubit, Hydrated Bloc, GoRouter, GetIt, REST APIs via Dio, Firebase (FCM, Remote Config, Firestore), and ThaiD / OAuth, Google & Apple Sign-In.',
+      th: 'พัฒนาแอปครอสแพลตฟอร์มที่รองรับทุกขนาดหน้าจอด้วย Bloc / Cubit, Hydrated Bloc, GoRouter, GetIt เชื่อม REST API ผ่าน Dio, Firebase (FCM, Remote Config, Firestore) และล็อกอิน ThaiD / OAuth, Google & Apple Sign-In',
+    },
+  },
+  {
+    id: 'web-frontend',
+    icon: 'monitor',
+    title: {
+      en: 'Web Front-End & Interactive 3D',
+      th: 'หน้าเว็บและเว็บ 3 มิติแบบโต้ตอบ',
+    },
+    description: {
+      en: 'Responsive, bilingual sites in React & TypeScript (Vite), and scroll-driven 3D product pages with three.js / WebGL, built and deployed to GitHub Pages via GitHub Actions.',
+      th: 'ทำเว็บที่รองรับทุกขนาดจอและสองภาษาด้วย React & TypeScript (Vite) และหน้าสินค้า 3 มิติที่ขยับตามการเลื่อนด้วย three.js / WebGL พร้อม Build และ Deploy ขึ้น GitHub Pages ผ่าน GitHub Actions',
     },
   },
   {
@@ -281,18 +298,6 @@ export const SERVICES: ServiceItem[] = [
     description: {
       en: 'End-to-end delivery across UAT/Production environments, Play Store & App Store builds, unit/Bloc tests (mocktail), Firebase Crashlytics fixes, and Android SDK 36 upgrades.',
       th: 'ดูแลครบตั้งแต่แบ่ง Environment (UAT/Prod), Versioning, Build ขึ้น Play Store & App Store, เขียน Unit/Bloc Test (mocktail), แก้ Crash ผ่าน Crashlytics และอัปเกรด SDK 36',
-    },
-  },
-  {
-    id: 'auth-data',
-    icon: 'database',
-    title: {
-      en: 'Auth, Firebase & Data-Driven Features',
-      th: 'ระบบยืนยันตัวตน Firebase และงานข้อมูล',
-    },
-    description: {
-      en: 'Integrating ThaiD / OAuth, Google & Apple Sign-In, PIN lock, secure storage, full Firebase suite (FCM, Remote Config, Firestore), plus Python & SQL analysis.',
-      th: 'เชื่อมต่อระบบยืนยันตัวตน ThaiD / OAuth, Google & Apple Sign-In, PIN Lock, Firebase ครบชุด (FCM, Remote Config, Firestore) พร้อมใช้ Python & SQL สนับสนุนข้อมูล',
     },
   },
 ];
@@ -335,6 +340,7 @@ export const SKILL_MARQUEE_ROWS: SkillChip[][] = [
     { name: 'NestJS', color: '#E0234E', icon: 'nestjs' },
     { name: 'Prisma', color: '#38BDF8', icon: 'prisma' },
     { name: 'Next.js & React', color: '#61DAFB', icon: 'react' },
+    { name: 'three.js / WebGL', color: '#E5E7EB', icon: 'api' },
     { name: 'Go (Basic)', color: '#00ADD8', icon: 'go' },
     { name: 'Docker', color: '#2496ED', icon: 'docker' },
     { name: 'Git & GitHub Actions', color: '#F3F4F6', icon: 'github' },
@@ -455,7 +461,7 @@ export const SKILL_GROUPS: { title: LocalizedText; items: string[] }[] = [
   },
   {
     title: { en: 'Backend, Web & Data', th: 'Backend, Web และข้อมูล' },
-    items: ['Python (FastAPI, Pandas, NumPy)', 'SQL / SQLAlchemy', 'TypeScript / Node.js', 'NestJS & Prisma', 'Next.js & React', 'Go (Basic)'],
+    items: ['Python (FastAPI, Pandas, NumPy)', 'SQL / SQLAlchemy', 'TypeScript / Node.js', 'NestJS & Prisma', 'Next.js & React (Vite)', 'three.js / WebGL', 'Go (Basic)'],
   },
   {
     title: { en: 'Developer Tooling', th: 'เครื่องมือพัฒนา' },
@@ -953,6 +959,148 @@ export const PROJECTS: ProjectItem[] = [
 ├── screens/               # Dashboard, PT, 10-week tracker, QR UI
 └── widgets/               # Reusable skeletons & UI components`,
     googlePlayUrl: 'https://play.google.com/store/apps/details?id=co.th.jetts.jettsfitnessthailand',
+  },
+  {
+    id: 'waveform-web-demo',
+    title: 'WAVEFORM — Interactive 3D Store',
+    subtitle: {
+      en: 'Scroll-Driven 3D Headphone Store (Mock Shop) · Live Web Demo',
+      th: 'เว็บร้านหูฟังจำลอง พร้อมโมเดล 3 มิติที่แยกชิ้นตามการเลื่อน',
+    },
+    category: 'web',
+    categoryLabel: { en: 'Open Source · 3D', th: 'Open Source · 3D' },
+    status: { en: 'Live Web Demo', th: 'ลองเล่นบนเว็บได้' },
+    statusVariant: 'live',
+    period: { en: 'Open Source Showcase', th: 'โปรเจคตัวอย่างสาธารณะ' },
+    role: { en: 'Author · Front-End & 3D', th: 'ผู้พัฒนา · Front-End และ 3D' },
+    platforms: ['Web'],
+    coverImage: './images/projects/waveform-demo/cover.jpg',
+    gallery: [
+      {
+        src: './images/projects/waveform-demo/cover.jpg',
+        caption: {
+          en: 'Hero — procedural 3D headphone model rendered with three.js',
+          th: 'หน้าแรก — โมเดลหูฟัง 3 มิติที่สร้างด้วยโค้ด แสดงผลด้วย three.js',
+        },
+      },
+      {
+        src: './images/projects/waveform-demo/screen-1.jpg',
+        caption: {
+          en: 'Scroll to explode the ear cup into labelled layers',
+          th: 'เลื่อนหน้าเพื่อแยกชิ้นส่วนหูฟังออกเป็นชั้น พร้อมป้ายชื่อแต่ละชิ้น',
+        },
+      },
+      {
+        src: './images/projects/waveform-demo/screen-2.jpg',
+        caption: {
+          en: 'Mock shop — filter by type, sort by price, add to cart',
+          th: 'ร้านค้าจำลอง — กรองตามประเภท เรียงราคา และเพิ่มลงตะกร้า',
+        },
+      },
+    ],
+    shortDescription: {
+      en: 'Mock headphone store with a scroll-driven three.js model that comes apart layer by layer, plus filters, price sorting and a saved cart. No real payment; products and prices are samples.',
+      th: 'เว็บร้านหูฟังจำลอง โมเดล 3 มิติ (three.js) แยกชิ้นและประกอบกลับตามการเลื่อนหน้า มีตัวกรอง เรียงราคา และตะกร้าที่จำไว้ในเครื่อง ไม่มีการชำระเงินจริง สินค้าและราคาเป็นข้อมูลตัวอย่าง',
+    },
+    overview: {
+      en: 'A public front-end showcase: a product landing page where a procedural 3D headphone model separates into its parts as you scroll, zooms into the driver and reassembles, followed by a small mock shop. It respects reduced-motion settings and falls back to a still image when WebGL 2 is not available.',
+      th: 'โปรเจคตัวอย่างงาน Front-End สาธารณะ เป็นหน้าแนะนำสินค้าที่โมเดลหูฟัง 3 มิติแยกชิ้นส่วนตามการเลื่อนหน้า ซูมเข้าไดรเวอร์ แล้วประกอบกลับ ต่อด้วยร้านค้าจำลองขนาดเล็ก รองรับผู้ที่ตั้งค่าลดการเคลื่อนไหว และแสดงภาพนิ่งแทนเมื่อเบราว์เซอร์ไม่รองรับ WebGL 2',
+    },
+    highlights: {
+      en: [
+        'Scroll timeline drives the 3D model: explode, zoom into the 40 mm driver, then reassemble; scrolling up rewinds. Play / Pause, drag or arrow keys to rotate, and tap a part name to read about it.',
+        'Accessible motion: starts with Motion off and a step slider when the system asks for reduced motion, and shows a still image when WebGL 2 is unavailable.',
+        'Mock shop in plain JavaScript: filter by type, sort by price, product dialog, cart with quantity limits saved in localStorage, and an order review that clearly says no payment is taken.',
+        'Timeline logic tested with Node’s test runner on 5 screen sizes; GitHub Actions runs the tests, bundles three.js with esbuild, and deploys to GitHub Pages.',
+      ],
+      th: [
+        'ไทม์ไลน์ตามการเลื่อนหน้าควบคุมโมเดล 3 มิติ: แยกชิ้น ซูมเข้าไดรเวอร์ 40 มม. แล้วประกอบกลับ เลื่อนขึ้นเพื่อย้อนกลับ มีปุ่ม Play / Pause ลากหรือกดลูกศรเพื่อหมุน และกดชื่อชิ้นส่วนเพื่ออ่านรายละเอียด',
+        'คำนึงถึงการเข้าถึง: ถ้าระบบตั้งค่าลดการเคลื่อนไหว เว็บเริ่มในโหมด Motion off พร้อมแถบเลื่อนดูทีละช่วง และแสดงภาพนิ่งเมื่อไม่มี WebGL 2',
+        'ร้านค้าจำลองด้วย JavaScript ล้วน: กรองตามประเภท เรียงราคา หน้ารายละเอียดสินค้า ตะกร้าที่จำกัดจำนวนและจำไว้ใน localStorage และหน้าตรวจสอบคำสั่งซื้อที่บอกชัดว่าไม่มีการตัดเงิน',
+        'ทดสอบตรรกะไทม์ไลน์ด้วย Node test runner บน 5 ขนาดจอ และใช้ GitHub Actions รันเทส รวมไฟล์ three.js ด้วย esbuild แล้ว Deploy ขึ้น GitHub Pages',
+      ],
+    },
+    techStack: ['JavaScript', 'three.js', 'WebGL 2', 'esbuild', 'Node test', 'GitHub Actions'],
+    uiHighlights: [
+      {
+        title: {
+          en: 'Hero Model & Scroll Controls',
+          th: 'โมเดลหน้าแรกและปุ่มควบคุมการเลื่อน',
+        },
+        badge: 'Screen 01',
+        galleryIndex: 0,
+        summary: {
+          en: 'Full-screen 3D model behind bold type, with a progress slider, Play, Motion and Sound toggles along the bottom.',
+          th: 'โมเดล 3 มิติเต็มจอหลังตัวอักษรใหญ่ พร้อมแถบความคืบหน้า ปุ่ม Play, Motion และ Sound ด้านล่าง',
+        },
+        implementation: {
+          en: 'three.js WebGLRenderer + orthographic camera; procedural geometry in headphones.js; ambient chord with the Web Audio API (off by default).',
+          th: 'three.js WebGLRenderer + กล้องแบบ Orthographic; สร้างรูปทรงด้วยโค้ดใน headphones.js; เสียงประกอบด้วย Web Audio API (ปิดไว้เป็นค่าเริ่มต้น)',
+        },
+      },
+      {
+        title: {
+          en: 'Exploded View & Part Labels',
+          th: 'มุมมองแยกชิ้นส่วนและป้ายชื่อ',
+        },
+        badge: 'Screen 02',
+        galleryIndex: 1,
+        summary: {
+          en: 'Ear cushion, grille, driver, ring and shell spread apart with labels; tap a label to read what each part does.',
+          th: 'เบาะรองหู ตะแกรง ไดรเวอร์ วงแหวน และฝาครอบแยกออกจากกันพร้อมป้ายชื่อ กดป้ายเพื่ออ่านหน้าที่ของแต่ละชิ้น',
+        },
+        implementation: {
+          en: 'Pure timeline(t, width, height) function maps scroll progress to pose, spread and focus; unit-tested for smooth, gap-free motion.',
+          th: 'ฟังก์ชัน timeline(t, width, height) แปลงระยะเลื่อนเป็นท่าทาง ระยะแยก และจุดโฟกัส มีเทสตรวจว่าการเคลื่อนไหวต่อเนื่องไม่กระตุก',
+        },
+      },
+      {
+        title: {
+          en: 'Mock Shop & Cart',
+          th: 'ร้านค้าจำลองและตะกร้า',
+        },
+        badge: 'Screen 03',
+        galleryIndex: 2,
+        summary: {
+          en: 'Filter chips, price sorting, product dialog, quantity controls, and a review step ending in a clearly labelled mock order.',
+          th: 'ปุ่มกรอง เรียงราคา หน้ารายละเอียดสินค้า ปรับจำนวน และขั้นตอนตรวจสอบที่จบด้วยคำสั่งซื้อจำลองที่ระบุชัดเจน',
+        },
+        implementation: {
+          en: 'Native <dialog>, event delegation with data-action buttons, and validated localStorage restore (1–99 per item).',
+          th: 'ใช้ <dialog> ของเบราว์เซอร์ จัดการคลิกด้วย data-action และตรวจค่าตะกร้าที่โหลดจาก localStorage (1–99 ชิ้นต่อรายการ)',
+        },
+      },
+    ],
+    architectureLayers: [
+      {
+        layer: { en: '1. Page & Styles', th: '1. หน้าเว็บและสไตล์' },
+        items: ['index.html (Thai UI)', 'style / parts / cinema CSS', 'Reduced-motion & WebGL fallback'],
+      },
+      {
+        layer: { en: '2. 3D Scene', th: '2. ฉาก 3 มิติ' },
+        items: ['headphones.js (procedural model)', 'parts.js (render, input, labels)', 'three.js WebGL renderer'],
+      },
+      {
+        layer: { en: '3. Logic', th: '3. ตรรกะ' },
+        items: ['timeline.js (scroll → pose)', 'shop.js (catalog, cart)', 'localStorage cart restore'],
+      },
+      {
+        layer: { en: '4. Test & Deploy', th: '4. ทดสอบและ Deploy' },
+        items: ['node --test (5 screen sizes)', 'esbuild bundle → model.js', 'GitHub Actions → GitHub Pages'],
+      },
+    ],
+    folderTree: `demo-front-end/
+├── index.html           # Page shell, story sections & shop
+├── headphones.js        # Procedural three.js headphone model
+├── parts.js             # Renderer, scroll/drag input, part labels
+├── timeline.js          # Pure scroll → pose function
+├── timeline.test.mjs    # Node tests on 5 screen sizes
+├── shop.js              # Mock catalog, filters, cart (localStorage)
+├── cinema.js            # Optional Web Audio ambience
+├── style.css · parts.css · cinema.css
+└── .github/workflows/deploy.yml  # Test → esbuild → GitHub Pages`,
+    liveDemoUrl: 'https://xzasakue12.github.io/demo-front-end/',
+    githubUrl: 'https://github.com/xzasakue12/demo-front-end',
   },
   {
     id: 'payflow-ewallet-demo',

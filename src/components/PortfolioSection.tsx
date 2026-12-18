@@ -32,6 +32,7 @@ const CATEGORIES: ProjectCategory[] = [
   'govtech',
   'fintech',
   'fitness',
+  'web',
   'research',
 ];
 

@@ -1,5 +1,6 @@
 import {
   Database,
+  Monitor,
   Radio,
   Rocket,
   Smartphone,
@@ -26,6 +27,8 @@ function renderServiceIcon(icon: ServiceItem['icon']) {
   switch (icon) {
     case 'smartphone':
       return <Smartphone size={24} />;
+    case 'monitor':
+      return <Monitor size={24} />;
     case 'radio':
       return <Radio size={24} />;
     case 'rocket':
@@ -38,8 +41,8 @@ function renderServiceIcon(icon: ServiceItem['icon']) {
 export function AboutSection({ lang }: AboutSectionProps) {
   const aiPrompt = encodeURIComponent(
     lang === 'th'
-      ? `สรุปประวัติและจุดเด่นของ ${PROFILE.name} (Flutter Mobile Application Developer) ที่มีผลงานแอป Production 3 แอป (Thailand Tourist Police, Salaya Market, Jetts TH) จากพอร์ตโฟลิโอ ${PROFILE.siteUrl}`
-      : `Tell me about ${PROFILE.name}, a Flutter Mobile Application Developer with 3 shipped production apps (Thailand Tourist Police, Salaya Market, Jetts TH), based on ${PROFILE.siteUrl}`
+      ? `สรุปประวัติและจุดเด่นของ ${PROFILE.name} (${PROFILE.role.en}: ${PROFILE.stackLine}) ที่มีผลงานแอป Production 3 แอป (Thailand Tourist Police, Salaya Market, Jetts TH) และเว็บเดโม จากพอร์ตโฟลิโอ ${PROFILE.siteUrl}`
+      : `Tell me about ${PROFILE.name}, a ${PROFILE.role.en} (${PROFILE.stackLine}) with 3 shipped production apps (Thailand Tourist Police, Salaya Market, Jetts TH) and live web demos, based on ${PROFILE.siteUrl}`
   );
 
   return (
@@ -50,11 +53,11 @@ export function AboutSection({ lang }: AboutSectionProps) {
 
       <section className="intro">
         <div>
-          <small>FLUTTER / DART · iOS + ANDROID</small>
-          <h3>{lang === 'th' ? 'จากต้นแบบสู่แอปที่คนใช้จริง' : 'From prototype to app store.'}</h3>
+          <small>{PROFILE.stackLine.toUpperCase()} · iOS · ANDROID · WEB</small>
+          <h3>{lang === 'th' ? 'จากต้นแบบสู่แอปและเว็บที่คนใช้จริง' : 'From prototype to app store and the web.'}</h3>
           <p>{lang === 'th'
-            ? 'ผมพัฒนาแอปด้วย Flutter ทั้งระบบแจ้งเหตุ SOS กระเป๋าเงินดิจิทัล และแอปฟิตเนส'
-            : 'I build Flutter apps for real-world tasks, from sending an SOS to paying at a market or checking in at the gym.'}</p>
+            ? 'ผมพัฒนาแอปด้วย Flutter ทั้งระบบแจ้งเหตุ SOS กระเป๋าเงินดิจิทัล และแอปฟิตเนส และทำหน้าเว็บแบบโต้ตอบด้วย React, TypeScript และ three.js'
+            : 'I build Flutter apps for real-world tasks, from sending an SOS to paying at a market or checking in at the gym, plus interactive web front-ends with React, TypeScript and three.js.'}</p>
           <div className="actions">
             <a href="#portfolio">{lang === 'th' ? 'ดูผลงาน' : 'Explore work'} ↗</a>
             <a href={PROFILE.resumePdfPath} download>{lang === 'th' ? 'ดาวน์โหลด CV' : 'Download CV'} ↓</a>
