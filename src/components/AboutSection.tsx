@@ -1,25 +1,26 @@
+import { useEffect, useState } from 'react';
 import {
   Database,
   Monitor,
+  Play,
   Radio,
   Rocket,
   ShieldCheck,
   Smartphone,
   Sparkles,
 } from 'lucide-react';
+import { HeroShowcase } from './HeroShowcase';
+import { ShowreelModal } from './ShowreelModal';
 import { TechIcon } from './TechIcon';
 import {
   handleMagneticMove,
-  handleShowcaseTilt,
   handleSpotlightMove,
   resetMagnetic,
-  resetShowcaseTilt,
 } from '../lib/pointer';
 import {
   ABOUT_PARAGRAPHS,
   Lang,
   PROFILE,
-  PROJECTS,
   QUICK_STATS,
   SERVICES,
   SKILL_MARQUEE_ROWS,
@@ -48,7 +49,36 @@ function renderServiceIcon(icon: ServiceItem['icon']) {
   }
 }
 
+function shouldRunMicroReveal(): boolean {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return false;
+    }
+    return window.sessionStorage.getItem('portfolio_intro_seen') !== '1';
+  } catch {
+    return false;
+  }
+}
+
 export function AboutSection({ lang }: AboutSectionProps) {
+  const [revealIntro] = useState<boolean>(shouldRunMicroReveal);
+  const [showreelOpen, setShowreelOpen] = useState(false);
+  const [showreelIndex, setShowreelIndex] = useState(0);
+
+  useEffect(() => {
+    if (!revealIntro) return;
+    try {
+      window.sessionStorage.setItem('portfolio_intro_seen', '1');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [revealIntro]);
+
+  const openShowreel = (initialIndex = 0) => {
+    setShowreelIndex(initialIndex);
+    setShowreelOpen(true);
+  };
+
   const aiPrompt = encodeURIComponent(
     lang === 'th'
       ? `สรุปประวัติและจุดเด่นของ ${PROFILE.name} (${PROFILE.role.en}: ${PROFILE.stackLine}) ที่มีผลงานแอป Production 3 แอป (Thailand Tourist Police, Salaya Market, Jetts TH) เว็บแพลตฟอร์มหอพักมหาวิทยาลัย (React 19 / TypeScript) และเว็บเดโม จากพอร์ตโฟลิโอ ${PROFILE.siteUrl}`
@@ -56,29 +86,49 @@ export function AboutSection({ lang }: AboutSectionProps) {
   );
 
   return (
-    <article className="section-fade">
+    <article className={`section-fade ${revealIntro ? 'studio-reveal' : ''}`}>
       <header className="section-header">
         <h2 className="section-title">{UI_COPY.about.title[lang]}</h2>
       </header>
 
       <section className="intro">
-        <div>
-          <small>{PROFILE.stackLine.toUpperCase()} · iOS · ANDROID · WEB</small>
-          <h3>{lang === 'th' ? 'จากต้นแบบสู่แอปและเว็บที่คนใช้จริง' : 'From prototype to app store and the web.'}</h3>
-          <p>{lang === 'th'
-            ? 'ผมพัฒนาแอปด้วย Flutter ทั้งระบบแจ้งเหตุ SOS กระเป๋าเงินดิจิทัล และแอปฟิตเนส และทำหน้าเว็บแบบโต้ตอบด้วย React, TypeScript และ three.js'
-            : 'I build Flutter apps for real-world tasks, from sending an SOS to paying at a market or checking in at the gym, plus interactive web front-ends with React, TypeScript and three.js.'}</p>
-          <div className="actions">
+        <div className="intro-copy">
+          <small className="reveal-step reveal-1">
+            {PROFILE.stackLine.toUpperCase()} · iOS · ANDROID · WEB
+          </small>
+          <h3 className="reveal-step reveal-2">
+            {lang === 'th'
+              ? 'จากต้นแบบสู่แอปและเว็บที่คนใช้จริง'
+              : 'From prototype to app store and the web.'}
+          </h3>
+          <p className="reveal-step reveal-3">
+            {lang === 'th'
+              ? 'ผมพัฒนาแอปด้วย Flutter ทั้งระบบแจ้งเหตุ SOS กระเป๋าเงินดิจิทัล และแอปฟิตเนส และทำหน้าเว็บแบบโต้ตอบด้วย React, TypeScript และ three.js'
+              : 'I build Flutter apps for real-world tasks, from sending an SOS to paying at a market or checking in at the gym, plus interactive web front-ends with React, TypeScript and three.js.'}
+          </p>
+          <div className="actions reveal-step reveal-4">
             <a
               href="#portfolio"
+              className="action-primary"
               onPointerMove={handleMagneticMove}
               onPointerLeave={resetMagnetic}
             >
               {lang === 'th' ? 'ดูผลงาน' : 'Explore work'} ↗
             </a>
+            <button
+              type="button"
+              className="action-showreel"
+              onClick={() => openShowreel(0)}
+              onPointerMove={handleMagneticMove}
+              onPointerLeave={resetMagnetic}
+            >
+              <Play size={13} />
+              <span>{lang === 'th' ? 'โหมด Showreel' : 'Interactive Lab'}</span>
+            </button>
             <a
               href={PROFILE.resumePdfPath}
               download
+              className="action-ghost"
               onPointerMove={handleMagneticMove}
               onPointerLeave={resetMagnetic}
             >
@@ -86,19 +136,10 @@ export function AboutSection({ lang }: AboutSectionProps) {
             </a>
           </div>
         </div>
-        <a
-          className="showcase"
-          href="#portfolio"
-          aria-label={UI_COPY.nav.portfolio[lang]}
-          onPointerMove={handleShowcaseTilt}
-          onPointerLeave={resetShowcaseTilt}
-        >
-          <span className="showcase-stage" aria-hidden="true">
-            {PROJECTS.slice(0, 3).map((item) => (
-              <img key={item.id} src={item.coverImage.replace('cover.jpg', 'screen-1.jpg')} alt={item.title} />
-            ))}
-          </span>
-        </a>
+
+        <div className="reveal-step reveal-3">
+          <HeroShowcase lang={lang} onOpenShowreel={openShowreel} />
+        </div>
       </section>
 
       <div className="about-paragraphs">
@@ -204,6 +245,13 @@ export function AboutSection({ lang }: AboutSectionProps) {
           </a>
         </div>
       </div>
+
+      <ShowreelModal
+        open={showreelOpen}
+        initialIndex={showreelIndex}
+        lang={lang}
+        onClose={() => setShowreelOpen(false)}
+      />
     </article>
   );
 }
