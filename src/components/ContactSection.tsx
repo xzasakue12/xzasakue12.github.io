@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { ExternalLink, MapPin, Send } from 'lucide-react';
 import { Lang, PROFILE, UI_COPY } from '../data/portfolio';
+import { handleMagneticMove, resetMagnetic } from '../lib/pointer';
 
 interface ContactSectionProps {
   lang: Lang;
@@ -113,6 +114,8 @@ export function ContactSection({ lang }: ContactSectionProps) {
               className="btn-primary"
               style={{ marginTop: 6 }}
               onClick={() => setMapLoaded(true)}
+              onPointerMove={handleMagneticMove}
+              onPointerLeave={resetMagnetic}
             >
               <MapPin size={16} />
               {UI_COPY.contact.loadMap[lang]}
@@ -188,6 +191,8 @@ export function ContactSection({ lang }: ContactSectionProps) {
               type="submit"
               disabled={submitting}
               className="btn-primary"
+              onPointerMove={handleMagneticMove}
+              onPointerLeave={resetMagnetic}
             >
               <Send size={16} />
               {submitting

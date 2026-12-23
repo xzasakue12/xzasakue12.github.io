@@ -9,6 +9,13 @@ import {
 } from 'lucide-react';
 import { TechIcon } from './TechIcon';
 import {
+  handleMagneticMove,
+  handleShowcaseTilt,
+  handleSpotlightMove,
+  resetMagnetic,
+  resetShowcaseTilt,
+} from '../lib/pointer';
+import {
   ABOUT_PARAGRAPHS,
   Lang,
   PROFILE,
@@ -62,14 +69,35 @@ export function AboutSection({ lang }: AboutSectionProps) {
             ? 'ผมพัฒนาแอปด้วย Flutter ทั้งระบบแจ้งเหตุ SOS กระเป๋าเงินดิจิทัล และแอปฟิตเนส และทำหน้าเว็บแบบโต้ตอบด้วย React, TypeScript และ three.js'
             : 'I build Flutter apps for real-world tasks, from sending an SOS to paying at a market or checking in at the gym, plus interactive web front-ends with React, TypeScript and three.js.'}</p>
           <div className="actions">
-            <a href="#portfolio">{lang === 'th' ? 'ดูผลงาน' : 'Explore work'} ↗</a>
-            <a href={PROFILE.resumePdfPath} download>{lang === 'th' ? 'ดาวน์โหลด CV' : 'Download CV'} ↓</a>
+            <a
+              href="#portfolio"
+              onPointerMove={handleMagneticMove}
+              onPointerLeave={resetMagnetic}
+            >
+              {lang === 'th' ? 'ดูผลงาน' : 'Explore work'} ↗
+            </a>
+            <a
+              href={PROFILE.resumePdfPath}
+              download
+              onPointerMove={handleMagneticMove}
+              onPointerLeave={resetMagnetic}
+            >
+              {lang === 'th' ? 'ดาวน์โหลด CV' : 'Download CV'} ↓
+            </a>
           </div>
         </div>
-        <a className="showcase" href="#portfolio" aria-label={UI_COPY.nav.portfolio[lang]}>
-          {PROJECTS.slice(0, 3).map((item) => (
-            <img key={item.id} src={item.coverImage.replace('cover.jpg', 'screen-1.jpg')} alt={item.title} />
-          ))}
+        <a
+          className="showcase"
+          href="#portfolio"
+          aria-label={UI_COPY.nav.portfolio[lang]}
+          onPointerMove={handleShowcaseTilt}
+          onPointerLeave={resetShowcaseTilt}
+        >
+          <span className="showcase-stage" aria-hidden="true">
+            {PROJECTS.slice(0, 3).map((item) => (
+              <img key={item.id} src={item.coverImage.replace('cover.jpg', 'screen-1.jpg')} alt={item.title} />
+            ))}
+          </span>
         </a>
       </section>
 
@@ -81,7 +109,11 @@ export function AboutSection({ lang }: AboutSectionProps) {
 
       <div className="stats-grid">
         {QUICK_STATS.map((stat) => (
-          <div key={stat.value} className="stat-card">
+          <div
+            key={stat.value}
+            className="stat-card spotlight-card"
+            onPointerMove={handleSpotlightMove}
+          >
             <div className="stat-value">{stat.value}</div>
             <div className="stat-label">{stat.label[lang]}</div>
           </div>
@@ -95,7 +127,11 @@ export function AboutSection({ lang }: AboutSectionProps) {
 
         <div className="services-grid">
           {SERVICES.map((service) => (
-            <div key={service.id} className="service-card">
+            <div
+              key={service.id}
+              className="service-card spotlight-card"
+              onPointerMove={handleSpotlightMove}
+            >
               <div className="service-icon-box" aria-hidden="true">
                 {renderServiceIcon(service.icon)}
               </div>

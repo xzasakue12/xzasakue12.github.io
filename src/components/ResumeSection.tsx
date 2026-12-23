@@ -15,6 +15,7 @@ import {
   SKILL_GROUPS,
   UI_COPY,
 } from '../data/portfolio';
+import { handleMagneticMove, resetMagnetic } from '../lib/pointer';
 
 interface ResumeSectionProps {
   lang: Lang;
@@ -160,6 +161,8 @@ export function ResumeSection({ lang }: ResumeSectionProps) {
           href={PROFILE.resumePdfPath}
           download="Natthasit_Chaisaeng_Resume.pdf"
           className="btn-primary"
+          onPointerMove={handleMagneticMove}
+          onPointerLeave={resetMagnetic}
         >
           <Download size={17} />
           {UI_COPY.resume.downloadCv[lang]}

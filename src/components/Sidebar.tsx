@@ -76,6 +76,10 @@ export function Sidebar({ lang, onOpenAvatar }: SidebarProps) {
             {lang === 'th' ? PROFILE.nameTh : PROFILE.name}
           </h1>
           <span className="role-pill">{PROFILE.role[lang]}</span>
+          <div className="availability-pill">
+            <span className="availability-dot" aria-hidden="true" />
+            <span>{lang === 'th' ? 'พร้อมรับงาน' : 'Open for work'}</span>
+          </div>
         </div>
 
         <button

@@ -1129,10 +1129,10 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'waveform-web-demo',
-    title: 'WAVEFORM — Interactive 3D Store',
+    title: 'WAVEFORM — Interactive 3D Studio',
     subtitle: {
-      en: 'Scroll-Driven 3D Headphone Store (Mock Shop) · Live Web Demo',
-      th: 'เว็บร้านหูฟังจำลอง พร้อมโมเดล 3 มิติที่แยกชิ้นตามการเลื่อน',
+      en: 'Scroll-Driven 3D Headphone Studio & Live Finish Configurator · Web Demo',
+      th: 'เว็บโชว์เคสหูฟัง 3 มิติ พร้อมเปลี่ยนสีสด 4 สีและร้านค้าจำลอง',
     },
     category: 'web',
     categoryLabel: { en: 'Open Source · 3D', th: 'Open Source · 3D' },
@@ -1146,75 +1146,82 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: './images/projects/waveform-demo/cover.jpg',
         caption: {
-          en: 'Hero — procedural 3D headphone model rendered with three.js',
-          th: 'หน้าแรก — โมเดลหูฟัง 3 มิติที่สร้างด้วยโค้ด แสดงผลด้วย three.js',
+          en: 'Hero — procedural 3D headphone model with pointer-driven tilt & studio light',
+          th: 'หน้าแรก — โมเดลหูฟัง 3 มิติพร้อมการเอียงและแสงสะท้อนโลหะตามเมาส์',
         },
       },
       {
         src: './images/projects/waveform-demo/screen-1.jpg',
         caption: {
-          en: 'Scroll to explode the ear cup into labelled layers',
-          th: 'เลื่อนหน้าเพื่อแยกชิ้นส่วนหูฟังออกเป็นชั้น พร้อมป้ายชื่อแต่ละชิ้น',
+          en: 'Scroll to explode the ear cup into 5 numbered layers (01–05)',
+          th: 'เลื่อนหน้าเพื่อแยกชิ้นส่วนหูฟังออกเป็น 5 ชั้นพร้อมเลขกำกับ (01–05)',
+        },
+      },
+      {
+        src: './images/projects/waveform-demo/configurator.jpg',
+        caption: {
+          en: 'Live 3D color configurator across 4 anodized metallic finishes',
+          th: 'ตัวเลือกเปลี่ยนสีหูฟัง 3 มิติสด 4 ผิวสัมผัสพร้อมเชื่อมเข้าตะกร้า',
         },
       },
       {
         src: './images/projects/waveform-demo/screen-2.jpg',
         caption: {
-          en: 'Mock shop — filter by type, sort by price, add to cart',
-          th: 'ร้านค้าจำลอง — กรองตามประเภท เรียงราคา และเพิ่มลงตะกร้า',
+          en: 'Obsidian collection — type filters, price sort, and slide-over demo bag',
+          th: 'คอลเลกชันโทนดำ — กรองตามประเภท เรียงราคา และตะกร้าสไลด์ด้านขวา',
         },
       },
     ],
     shortDescription: {
-      en: 'Mock headphone store with a scroll-driven three.js model that comes apart layer by layer, plus filters, price sorting and a saved cart. No real payment; products and prices are samples.',
-      th: 'เว็บร้านหูฟังจำลอง โมเดล 3 มิติ (three.js) แยกชิ้นและประกอบกลับตามการเลื่อนหน้า มีตัวกรอง เรียงราคา และตะกร้าที่จำไว้ในเครื่อง ไม่มีการชำระเงินจริง สินค้าและราคาเป็นข้อมูลตัวอย่าง',
+      en: 'Obsidian-luxury 3D headphone showcase with scroll-driven layer disassembly, cursor-reactive metal reflections, live 4-finish 3D color configurator, and a slide-over demo bag.',
+      th: 'เว็บโชว์เคสหูฟัง 3 มิติโทนมืดหรู (three.js) แยกชิ้นและประกอบกลับตามการเลื่อนหน้า เปลี่ยนสี 3 มิติสด 4 สี แสงและมุมเอียงตามเมาส์ พร้อมคอลเลกชันและตะกร้าสไลด์จำลอง',
     },
     overview: {
-      en: 'A public front-end showcase: a product landing page where a procedural 3D headphone model separates into its parts as you scroll, zooms into the driver and reassembles, followed by a small mock shop. It respects reduced-motion settings and falls back to a still image when WebGL 2 is not available.',
-      th: 'โปรเจคตัวอย่างงาน Front-End สาธารณะ เป็นหน้าแนะนำสินค้าที่โมเดลหูฟัง 3 มิติแยกชิ้นส่วนตามการเลื่อนหน้า ซูมเข้าไดรเวอร์ แล้วประกอบกลับ ต่อด้วยร้านค้าจำลองขนาดเล็ก รองรับผู้ที่ตั้งค่าลดการเคลื่อนไหว และแสดงภาพนิ่งแทนเมื่อเบราว์เซอร์ไม่รองรับ WebGL 2',
+      en: 'A cinematic front-end showcase: a procedural 3D headphone model emerges from darkness, separates into 5 numbered layers as you scroll, zooms into the 40 mm titanium driver with living sound waves, and reassembles into a live 4-finish 3D color configurator followed by an obsidian mock collection. Respects reduced-motion settings and falls back cleanly when WebGL 2 is unavailable.',
+      th: 'โปรเจคตัวอย่างงาน Front-End สาธารณะแนวสตูดิโอ 3 มิติ โมเดลหูฟังค่อยๆ โผล่จากความมืด แยกชิ้นส่วน 5 ชั้นพร้อมเลขกำกับ ซูมเข้าไดรเวอร์ไทเทเนียม 40 มม. คู่คลื่นเสียงที่เคลื่อนไหวต่อเนื่อง แล้วประกอบกลับสู่หน้าเลือกสี 3 มิติสด 4 สี ต่อด้วยคอลเลกชันโทนดำ รองรับโหมดลดการเคลื่อนไหวและมีภาพนิ่งสำรองเมื่อไม่มี WebGL 2',
     },
     highlights: {
       en: [
-        'Scroll timeline drives the 3D model: explode, zoom into the 40 mm driver, then reassemble; scrolling up rewinds. Play / Pause, drag or arrow keys to rotate, and tap a part name to read about it.',
-        'Accessible motion: starts with Motion off and a step slider when the system asks for reduced motion, and shows a still image when WebGL 2 is unavailable.',
-        'Mock shop in plain JavaScript: filter by type, sort by price, product dialog, cart with quantity limits saved in localStorage, and an order review that clearly says no payment is taken.',
-        'Timeline logic tested with Node’s test runner on 5 screen sizes; GitHub Actions runs the tests, bundles three.js with esbuild, and deploys to GitHub Pages.',
+        'Scroll storytelling drives the 3D model: emerge from darkness, explode 5 numbered layers, zoom into the 40 mm driver with continuous sound waves and animated counters, then reassemble into the configurator.',
+        'Live 3D finish configurator: switch smoothly across Graphite Black, Titanium Silver, Champagne Gold, and Midnight Cobalt via real-time material & GLSL brushed-metal shader interpolation synced to the bag.',
+        'Pointer-driven studio polish: subtle hover tilt, cursor-following spotlight and metallic sheen, plus magnetic CTA buttons that disable automatically under reduced motion.',
+        'Timeline math unit-tested with Node’s test runner across 5 viewports; GitHub Actions tests, bundles three.js with esbuild, and deploys to GitHub Pages.',
       ],
       th: [
-        'ไทม์ไลน์ตามการเลื่อนหน้าควบคุมโมเดล 3 มิติ: แยกชิ้น ซูมเข้าไดรเวอร์ 40 มม. แล้วประกอบกลับ เลื่อนขึ้นเพื่อย้อนกลับ มีปุ่ม Play / Pause ลากหรือกดลูกศรเพื่อหมุน และกดชื่อชิ้นส่วนเพื่ออ่านรายละเอียด',
-        'คำนึงถึงการเข้าถึง: ถ้าระบบตั้งค่าลดการเคลื่อนไหว เว็บเริ่มในโหมด Motion off พร้อมแถบเลื่อนดูทีละช่วง และแสดงภาพนิ่งเมื่อไม่มี WebGL 2',
-        'ร้านค้าจำลองด้วย JavaScript ล้วน: กรองตามประเภท เรียงราคา หน้ารายละเอียดสินค้า ตะกร้าที่จำกัดจำนวนและจำไว้ใน localStorage และหน้าตรวจสอบคำสั่งซื้อที่บอกชัดว่าไม่มีการตัดเงิน',
+        'ไทม์ไลน์ตามการเลื่อนหน้าควบคุมโมเดล 3 มิติ: โผล่จากความมืด แยกชิ้นส่วน 5 ชั้น ซูมเข้าไดรเวอร์ 40 มม. พร้อมคลื่นเสียงต่อเนื่องและตัวเลขสเปกวิ่ง แล้วประกอบกลับเข้าสู่หน้าเลือกสี',
+        'เปลี่ยนสี 3 มิติสด 4 สี (Graphite Black, Titanium Silver, Champagne Gold, Midnight Cobalt) ด้วยการเปลี่ยนสีวัสดุและ GLSL shader แบบนุ่มนวลพร้อมส่งชื่อสีเข้าตะกร้า',
+        'ลูกเล่นตอบสนองเคอร์เซอร์: หูฟังเอียงและสะท้อนแสงโลหะตามเมาส์ แสงสปอตไลต์เคลื่อนตามเคอร์เซอร์ และปุ่มแม่เหล็กที่ปิดตัวเองอัตโนมัติในโหมดลดการเคลื่อนไหว',
         'ทดสอบตรรกะไทม์ไลน์ด้วย Node test runner บน 5 ขนาดจอ และใช้ GitHub Actions รันเทส รวมไฟล์ three.js ด้วย esbuild แล้ว Deploy ขึ้น GitHub Pages',
       ],
     },
-    techStack: ['JavaScript', 'three.js', 'WebGL 2', 'esbuild', 'Node test', 'GitHub Actions'],
+    techStack: ['JavaScript', 'three.js', 'GLSL', 'WebGL 2', 'esbuild', 'GitHub Actions'],
     uiHighlights: [
       {
         title: {
-          en: 'Hero Model & Scroll Controls',
-          th: 'โมเดลหน้าแรกและปุ่มควบคุมการเลื่อน',
+          en: 'Hero Model & Cursor Lighting',
+          th: 'โมเดลหน้าแรกและแสงสะท้อนตามเมาส์',
         },
         badge: 'Screen 01',
         galleryIndex: 0,
         summary: {
-          en: 'Full-screen 3D model behind bold type, with a progress slider, Play, Motion and Sound toggles along the bottom.',
-          th: 'โมเดล 3 มิติเต็มจอหลังตัวอักษรใหญ่ พร้อมแถบความคืบหน้า ปุ่ม Play, Motion และ Sound ด้านล่าง',
+          en: 'Full-screen 3D model behind bold metallic type with subtle hover tilt, cursor spotlight, Play, Motion and Sound controls.',
+          th: 'โมเดล 3 มิติเต็มจอหลังตัวอักษรใหญ่ เอียงและสะท้อนแสงตามเมาส์ พร้อมแถบควบคุม Play, Motion และ Sound ด้านล่าง',
         },
         implementation: {
-          en: 'three.js WebGLRenderer + orthographic camera; procedural geometry in headphones.js; ambient chord with the Web Audio API (off by default).',
-          th: 'three.js WebGLRenderer + กล้องแบบ Orthographic; สร้างรูปทรงด้วยโค้ดใน headphones.js; เสียงประกอบด้วย Web Audio API (ปิดไว้เป็นค่าเริ่มต้น)',
+          en: 'three.js WebGLRenderer + custom brushed-metal GLSL shader reacting to pointer coordinates; optional Web Audio ambient chord.',
+          th: 'three.js WebGLRenderer + GLSL shader ผิวโลหะปัดลายที่เปลี่ยนมุมแสงตามเคอร์เซอร์ พร้อมเสียงคลื่นความถี่ผ่าน Web Audio API',
         },
       },
       {
         title: {
           en: 'Exploded View & Part Labels',
-          th: 'มุมมองแยกชิ้นส่วนและป้ายชื่อ',
+          th: 'มุมมองแยกชิ้นส่วนและป้ายเลข 01–05',
         },
         badge: 'Screen 02',
         galleryIndex: 1,
         summary: {
-          en: 'Ear cushion, grille, driver, ring and shell spread apart with labels; tap a label to read what each part does.',
-          th: 'เบาะรองหู ตะแกรง ไดรเวอร์ วงแหวน และฝาครอบแยกออกจากกันพร้อมป้ายชื่อ กดป้ายเพื่ออ่านหน้าที่ของแต่ละชิ้น',
+          en: 'Ear cushion, grille, driver, ring and shell spread apart with numbered technical callouts; tap any label to inspect details.',
+          th: 'เบาะรองหู ตะแกรง ไดรเวอร์ วงแหวน และฝาครอบแยกออกพร้อมเส้นชี้และเลข 01–05 กดป้ายเพื่ออ่านหน้าที่ของแต่ละชิ้น',
         },
         implementation: {
           en: 'Pure timeline(t, width, height) function maps scroll progress to pose, spread and focus; unit-tested for smooth, gap-free motion.',
@@ -1223,18 +1230,34 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         title: {
-          en: 'Mock Shop & Cart',
-          th: 'ร้านค้าจำลองและตะกร้า',
+          en: 'Live 4-Finish 3D Configurator',
+          th: 'ตัวเลือกเปลี่ยนสี 3 มิติสด 4 สี',
         },
         badge: 'Screen 03',
         galleryIndex: 2,
         summary: {
-          en: 'Filter chips, price sorting, product dialog, quantity controls, and a review step ending in a clearly labelled mock order.',
-          th: 'ปุ่มกรอง เรียงราคา หน้ารายละเอียดสินค้า ปรับจำนวน และขั้นตอนตรวจสอบที่จบด้วยคำสั่งซื้อจำลองที่ระบุชัดเจน',
+          en: 'Switch anodized metal and leather finishes in real time (Graphite, Titanium, Champagne Gold, Midnight Cobalt) and add the chosen finish straight to the bag.',
+          th: 'สลับผิวโลหะและหนังได้ทันที 4 สี (Graphite, Titanium, Champagne Gold, Midnight Cobalt) และส่งสีที่เลือกเข้าตะกร้าโดยตรง',
         },
         implementation: {
-          en: 'Native <dialog>, event delegation with data-action buttons, and validated localStorage restore (1–99 per item).',
-          th: 'ใช้ <dialog> ของเบราว์เซอร์ จัดการคลิกด้วย data-action และตรวจค่าตะกร้าที่โหลดจาก localStorage (1–99 ชิ้นต่อรายการ)',
+          en: 'Smooth color and shader uniform lerping across matcap materials & earcup face shader, synced via custom events to shop.js.',
+          th: 'Lerp สีวัสดุ Matcap และค่า uniform ของ shader แบบนุ่มนวล พร้อมส่ง CustomEvent เชื่อมต่อกับระบบตะกร้าใน shop.js',
+        },
+      },
+      {
+        title: {
+          en: 'Obsidian Collection & Slide-Over Bag',
+          th: 'คอลเลกชันโทนดำและตะกร้าสไลด์',
+        },
+        badge: 'Screen 04',
+        galleryIndex: 3,
+        summary: {
+          en: 'Cohesive dark showroom with filter pills, price sorting, product detail drawer, and a finish-aware slide-over demo cart.',
+          th: 'หน้าร้านโทนดำต่อเนื่องพร้อมตัวกรอง เรียงราคา หน้าต่างรายละเอียดสินค้า และตะกร้าสไลด์ด้านขวาที่แสดงสีที่เลือก',
+        },
+        implementation: {
+          en: 'Native <dialog> drawer, event delegation with data-action buttons, magnetic CTAs, and validated localStorage persistence.',
+          th: 'ใช้ <dialog> เป็นลิ้นชักสไลด์ จัดการคลิกด้วย data-action ปุ่มแม่เหล็ก และตรวจค่าตะกร้าที่เก็บใน localStorage',
         },
       },
     ],

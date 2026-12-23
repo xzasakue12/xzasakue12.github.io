@@ -20,6 +20,7 @@ import {
   ProjectItem,
   UI_COPY,
 } from '../data/portfolio';
+import { handleSpotlightMove } from '../lib/pointer';
 
 interface PortfolioSectionProps {
   lang: Lang;
@@ -103,7 +104,11 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
       {/* Project Grid */}
       <div className="projects-grid">
         {filteredProjects.map((project) => (
-          <div key={project.id} className="project-card">
+          <div
+            key={project.id}
+            className="project-card spotlight-card"
+            onPointerMove={handleSpotlightMove}
+          >
             <button
               type="button"
               className="project-thumb-btn"
