@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" font-family="Segoe UI, Arial, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#132238"/></linearGradient><linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <path d="M0 125H1200M0 250H1200M0 375H1200M0 500H1200M0 625H1200M150 0V750M300 0V750M450 0V750M600 0V750M750 0V750M900 0V750M1050 0V750" fill="none" stroke="#1e3350"/>
+  <g transform="translate(100 95)"><rect width="1000" height="560" rx="18" fill="#0f1a2c" stroke="#28405f"/><path d="M0 48V18A18 18 0 0 1 18 0H982A18 18 0 0 1 1000 18V48Z" fill="#16253d"/><circle cx="26" cy="24" r="6" fill="#f87171"/><circle cx="46" cy="24" r="6" fill="#fbbf24"/><circle cx="66" cy="24" r="6" fill="#34d399"/>
+  <text x="976" y="31" text-anchor="end" font-size="20" fill="#cbd5e1">Location Monitoring</text>
+  <path d="M0 48H190V560H18A18 18 0 0 1 0 542Z" fill="#122036"/>
+  <rect x="24" y="78" width="140" height="16" rx="8" fill="url(#ac)"/>
+  <rect x="24" y="120" width="110" height="16" rx="8" fill="#24395a"/>
+  <rect x="24" y="162" width="126" height="16" rx="8" fill="#24395a"/>
+  <rect x="24" y="204" width="96" height="16" rx="8" fill="#24395a"/>
+  <rect x="24" y="246" width="134" height="16" rx="8" fill="#24395a"/>
+  <rect x="24" y="288" width="104" height="16" rx="8" fill="#24395a"/>
+  <rect x="24" y="330" width="120" height="16" rx="8" fill="#24395a"/>
+  <rect x="24" y="372" width="90" height="16" rx="8" fill="#24395a"/>
+  <rect x="24" y="414" width="112" height="16" rx="8" fill="#24395a"/>
+  <rect x="214" y="72" width="530" height="470" rx="12" fill="#10233a"/>
+  <g fill="none" stroke="#1d3a5c" stroke-width="10" stroke-linecap="round"><path d="M224 190Q360 150 480 230T734 210"/><path d="M330 82Q350 260 300 400T340 532"/><path d="M224 430Q420 380 560 440T734 400"/><path d="M590 82Q560 260 620 380T600 532"/></g>
+  <circle cx="440" cy="250" r="92" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 8"/><path d="M560 360L690 340L710 460L580 490Z" fill="#818cf8" fill-opacity=".14" stroke="#818cf8" stroke-width="3" stroke-dasharray="10 8"/><path d="M290 470L340 410L400 380L430 310L450 250" fill="none" stroke="#34d399" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <circle cx="450" cy="250" r="22" fill="#34d399" fill-opacity=".25"/><circle cx="450" cy="250" r="10" fill="#34d399" stroke="#fff" stroke-width="3"/>
+  <circle cx="630" cy="420" r="22" fill="#818cf8" fill-opacity=".25"/><circle cx="630" cy="420" r="10" fill="#818cf8" stroke="#fff" stroke-width="3"/>
+  <circle cx="660" cy="150" r="22" fill="#f87171" fill-opacity=".25"/><circle cx="660" cy="150" r="10" fill="#f87171" stroke="#fff" stroke-width="3"/>
+  <circle cx="290" cy="470" r="22" fill="#38bdf8" fill-opacity=".25"/><circle cx="290" cy="470" r="10" fill="#38bdf8" stroke="#fff" stroke-width="3"/>
+  <rect x="762" y="72" width="214" height="120" rx="12" fill="#16253d"/>
+  <rect x="780" y="92" width="70" height="10" rx="5" fill="#334d73"/>
+  <rect x="880" y="90" width="76" height="14" rx="7" fill="#38bdf8"/>
+  <rect x="780" y="122" width="70" height="10" rx="5" fill="#334d73"/>
+  <rect x="880" y="120" width="54" height="14" rx="7" fill="#818cf8"/>
+  <rect x="780" y="152" width="70" height="10" rx="5" fill="#334d73"/>
+  <rect x="880" y="150" width="64" height="14" rx="7" fill="#34d399"/>
+  <rect x="762" y="208" width="214" height="58" rx="12" fill="#16253d"/>
+  <rect x="762" y="208" width="6" height="58" rx="3" fill="#f87171"/>
+  <rect x="784" y="224" width="120" height="10" rx="5" fill="#334d73"/>
+  <rect x="784" y="242" width="80" height="8" rx="4" fill="#2c4568"/>
+  <rect x="762" y="275" width="214" height="58" rx="12" fill="#16253d"/>
+  <rect x="762" y="275" width="6" height="58" rx="3" fill="#fbbf24"/>
+  <rect x="784" y="291" width="120" height="10" rx="5" fill="#334d73"/>
+  <rect x="784" y="309" width="80" height="8" rx="4" fill="#2c4568"/>
+  <rect x="762" y="342" width="214" height="58" rx="12" fill="#16253d"/>
+  <rect x="762" y="342" width="6" height="58" rx="3" fill="#34d399"/>
+  <rect x="784" y="358" width="120" height="10" rx="5" fill="#334d73"/>
+  <rect x="784" y="376" width="80" height="8" rx="4" fill="#2c4568"/>
+  <rect x="762" y="409" width="214" height="58" rx="12" fill="#16253d"/>
+  <rect x="762" y="409" width="6" height="58" rx="3" fill="#38bdf8"/>
+  <rect x="784" y="425" width="120" height="10" rx="5" fill="#334d73"/>
+  <rect x="784" y="443" width="80" height="8" rx="4" fill="#2c4568"/>
+  <rect x="762" y="476" width="214" height="58" rx="12" fill="#16253d"/>
+  <rect x="762" y="476" width="6" height="58" rx="3" fill="#818cf8"/>
+  <rect x="784" y="492" width="120" height="10" rx="5" fill="#334d73"/>
+  <rect x="784" y="510" width="80" height="8" rx="4" fill="#2c4568"/>
+  </g>
+  <text x="600" y="705" text-anchor="middle" font-size="18" fill="#64748b">Illustration only, not real screens or data</text>
+</svg>

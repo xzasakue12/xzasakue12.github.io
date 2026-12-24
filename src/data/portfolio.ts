@@ -10,7 +10,7 @@ export interface LocalizedList {
   th: string[];
 }
 
-export type ProjectCategory = 'all' | 'govtech' | 'fintech' | 'fitness' | 'web' | 'research';
+export type ProjectCategory = 'all' | 'govtech' | 'fintech' | 'fitness' | 'business' | 'web' | 'research';
 
 export interface UiHighlight {
   title: LocalizedText;
@@ -111,7 +111,7 @@ export const PROFILE = {
   web3formsAccessKey: '',
   socials: {
     github: 'https://github.com/xzasakue12',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/natthasit-chaisaeng/',
     googlePlay: 'https://play.google.com/store/apps/details?id=tourist.police.app',
     email: 'mailto:xzasakue12@gmail.com',
   },
@@ -157,14 +157,15 @@ export const UI_COPY = {
   portfolio: {
     title: { en: 'Portfolio', th: 'ผลงานและโปรเจค' },
     subtitle: {
-      en: 'Production Flutter apps shipped on Google Play & App Store, a university dormitory web platform in development, live web demos you can try in the browser, and my university GPS research project. Click any card for full technical details.',
-      th: 'แอป Flutter ที่ขึ้น Store ใช้งานจริงทั้ง Android & iOS เว็บแพลตฟอร์มหอพักมหาวิทยาลัยที่กำลังพัฒนา เว็บเดโมที่ลองเล่นบนเบราว์เซอร์ได้ทันที และโปรเจควิจัย GPS คลิกที่การ์ดเพื่อดูรายละเอียดเชิงเทคนิคและภาพหน้าจอครับ',
+      en: 'Production Flutter apps shipped on Google Play & App Store, a sales-team CRM app, a university dormitory web platform in development, live web demos you can try in the browser, and my university GPS research project. Click any card for full technical details.',
+      th: 'แอป Flutter ที่ขึ้น Store ใช้งานจริงทั้ง Android & iOS แอป CRM สำหรับทีมขาย เว็บแพลตฟอร์มหอพักมหาวิทยาลัยที่กำลังพัฒนา เว็บเดโมที่ลองเล่นบนเบราว์เซอร์ได้ทันที และโปรเจควิจัย GPS คลิกที่การ์ดเพื่อดูรายละเอียดเชิงเทคนิคและภาพหน้าจอครับ',
     },
     filters: {
       all: { en: 'All', th: 'ทั้งหมด' },
       govtech: { en: 'Tourism / SOS', th: 'ท่องเที่ยว / SOS' },
       fintech: { en: 'Fintech', th: 'การเงิน / E-Wallet' },
       fitness: { en: 'Fitness', th: 'ฟิตเนส' },
+      business: { en: 'Business / CRM', th: 'งานขาย / CRM' },
       web: { en: 'Web', th: 'เว็บ' },
       research: { en: 'Research', th: 'งานวิจัย' },
     } satisfies Record<ProjectCategory, LocalizedText>,
@@ -186,8 +187,8 @@ export const UI_COPY = {
     modalArchTitle: { en: 'System Architecture Flow', th: 'แผนผังสถาปัตยกรรมและการไหลของข้อมูล' },
     modalTreeTitle: { en: 'Project Module Structure', th: 'ตัวอย่างโครงสร้างโฟลเดอร์โปรเจค' },
     modalTreeNote: {
-      en: 'Feature-first modular layout reflecting the production stack (sanitized for confidentiality).',
-      th: 'โครงสร้างแบบ Feature-first ที่สะท้อนสถาปัตยกรรมจริงของโปรเจค (ปรับชื่อไฟล์เพื่อรักษาความลับขององค์กร)',
+      en: 'Simplified project layout. Folder names in client projects are adjusted for confidentiality.',
+      th: 'โครงสร้างโปรเจคแบบย่อ โปรเจคของลูกค้าปรับชื่อโฟลเดอร์เพื่อรักษาความลับขององค์กร',
     },
     screenshotHint: {
       en: 'Screenshots for Thailand Tourist Police, Salaya Market, and Jetts TH are from live Google Play Store listings. Click any card to browse all screens.',
@@ -239,7 +240,7 @@ export const QUICK_STATS = [
   },
   {
     value: '380+',
-    label: { en: 'Commits (Top Contributor)', th: 'Commits (Top Contributor)' },
+    label: { en: 'Commits on Tourist Police App', th: 'Commits ในแอปตำรวจท่องเที่ยว' },
   },
   {
     value: 'Mobile + Web',
@@ -260,8 +261,8 @@ export const SERVICES: ServiceItem[] = [
       th: 'พัฒนาแอปมือถือ Flutter (Android & iOS)',
     },
     description: {
-      en: 'Building clean, responsive cross-platform apps with Bloc / Cubit, Hydrated Bloc, GoRouter, GetIt, REST APIs via Dio, Firebase (FCM, Remote Config, Firestore), and ThaiD / OAuth, Google & Apple Sign-In.',
-      th: 'พัฒนาแอปครอสแพลตฟอร์มที่รองรับทุกขนาดหน้าจอด้วย Bloc / Cubit, Hydrated Bloc, GoRouter, GetIt เชื่อม REST API ผ่าน Dio, Firebase (FCM, Remote Config, Firestore) และล็อกอิน ThaiD / OAuth, Google & Apple Sign-In',
+      en: 'Building clean, responsive cross-platform apps with Bloc / Cubit, Hydrated Bloc, GoRouter, GetIt, REST APIs via Dio, Firebase (FCM, Remote Config, Firestore), and OAuth, Google & Apple Sign-In.',
+      th: 'พัฒนาแอปครอสแพลตฟอร์มที่รองรับทุกขนาดหน้าจอด้วย Bloc / Cubit, Hydrated Bloc, GoRouter, GetIt เชื่อม REST API ผ่าน Dio, Firebase (FCM, Remote Config, Firestore) และล็อกอินด้วย OAuth, Google & Apple Sign-In',
     },
   },
   {
@@ -320,8 +321,8 @@ export const SERVICES: ServiceItem[] = [
       th: 'API, Backend และข้อมูล',
     },
     description: {
-      en: 'RESTful API integration, Node.js and Go (basic), Python and SQL, and Firebase (Firestore, Realtime Database, Crashlytics, Remote Config).',
-      th: 'เชื่อมต่อ RESTful API, Node.js และ Go (พื้นฐาน), Python และ SQL รวมถึง Firebase (Firestore, Realtime Database, Crashlytics, Remote Config)',
+      en: 'RESTful API integration, Node.js, Go, Python and SQL (basic), and Firebase (Firestore, Realtime Database, Crashlytics, Remote Config).',
+      th: 'เชื่อมต่อ RESTful API, Node.js, Go, Python และ SQL (พื้นฐาน) รวมถึง Firebase (Firestore, Realtime Database, Crashlytics, Remote Config)',
     },
   },
 ];
@@ -336,7 +337,6 @@ export const SKILL_MARQUEE_ROWS: SkillChip[][] = [
     { name: 'GoRouter', color: '#38BDF8', icon: 'route' },
     { name: 'Dio REST API', color: '#34D399', icon: 'api' },
     { name: 'GetIt DI', color: '#FBBF24', icon: 'bloc' },
-    { name: 'Drift (SQLite)', color: '#60A5FA', icon: 'database' },
     { name: 'FVM', color: '#42A5F5', icon: 'flutter' },
     { name: 'Android (SDK 36)', color: '#3DDC84', icon: 'android' },
     { name: 'iOS', color: '#E5E7EB', icon: 'apple' },
@@ -351,7 +351,7 @@ export const SKILL_MARQUEE_ROWS: SkillChip[][] = [
     { name: 'WebSocket', color: '#2DD4BF', icon: 'rtc' },
     { name: 'Google Maps', color: '#34A853', icon: 'maps' },
     { name: 'QR Scan / Generate', color: '#FCD34D', icon: 'qr' },
-    { name: 'ThaiD / OAuth', color: '#93C5FD', icon: 'shield' },
+    { name: 'OAuth', color: '#93C5FD', icon: 'shield' },
     { name: 'Google & Apple Sign-In', color: '#E5E7EB', icon: 'shield' },
     { name: 'Play Store & App Store', color: '#34A853', icon: 'store' },
   ],
@@ -363,20 +363,16 @@ export const SKILL_MARQUEE_ROWS: SkillChip[][] = [
     { name: 'React Hook Form', color: '#EC5990', icon: 'react' },
     { name: 'Zod', color: '#6E9FFF', icon: 'shield' },
     { name: 'Zustand', color: '#A78BFA', icon: 'bloc' },
-    { name: 'Next.js', color: '#F3F4F6', icon: 'react' },
     { name: 'HTML5 & CSS3', color: '#F97316', icon: 'api' },
     { name: 'three.js / WebGL', color: '#E5E7EB', icon: 'api' },
     { name: 'RBAC & Route Guards', color: '#93C5FD', icon: 'shield' },
     { name: 'CSP & HSTS Headers', color: '#34D399', icon: 'shield' },
   ],
   [
-    { name: 'Node.js', color: '#539E43', icon: 'nodejs' },
+    { name: 'Node.js (Basic)', color: '#539E43', icon: 'nodejs' },
     { name: 'RESTful API', color: '#34D399', icon: 'api' },
-    { name: 'Python', color: '#FFD43B', icon: 'python' },
-    { name: 'FastAPI', color: '#009688', icon: 'fastapi' },
-    { name: 'SQL / SQLAlchemy', color: '#38BDF8', icon: 'database' },
-    { name: 'NestJS', color: '#E0234E', icon: 'nestjs' },
-    { name: 'Prisma', color: '#38BDF8', icon: 'prisma' },
+    { name: 'Python (Basic)', color: '#FFD43B', icon: 'python' },
+    { name: 'SQL (Basic)', color: '#38BDF8', icon: 'database' },
     { name: 'Go (Basic)', color: '#00ADD8', icon: 'go' },
     { name: 'Docker', color: '#2496ED', icon: 'docker' },
     { name: 'Nginx', color: '#22C55E', icon: 'api' },
@@ -406,13 +402,15 @@ export const EXPERIENCE: ExperienceItem[] = [
     bullets: {
       en: [
         'Develop and maintain 3 production Flutter apps (Android/iOS) and a React / TypeScript web platform (Backoffice & Resident) across fintech, government, education, and fitness.',
-        'Translate business requirements, prototypes, and API specs into shipped features; top contributor on Thailand Tourist Police (380+ commits) and Salaya Market e-wallet.',
+        'Translate business requirements, prototypes, and API specs into shipped features; core contributor on Thailand Tourist Police (380+ commits) and top contributor on the Salaya Market e-wallet.',
+        'Took part in the team design of five back-office systems: e-wallet, approval workflow, fitness club, location monitoring, and incident response.',
         'Build the university dormitory web platform: Backoffice modules (meter readings, batch billing, reports), RBAC across 18 staff roles, and Resident booking and repair flows.',
         'Ship end-to-end store releases (versioning, UAT/production builds, Play Store & App Store) and resolve production issues via Firebase Crashlytics (iOS lock-screen VoIP calls, camera crashes, Android SDK 36 upgrade).',
       ],
       th: [
         'พัฒนาและดูแลแอป Flutter ระดับ Production 3 แอป (Android/iOS) และเว็บแพลตฟอร์ม React / TypeScript (Backoffice และพอร์ทัลผู้พัก) ครอบคลุมด้าน Fintech, ภาครัฐ, การศึกษา และ Fitness',
-        'แปลงความต้องการทางธุรกิจ Prototype และ API Spec เป็นฟีเจอร์ที่ใช้งานจริง เป็น Top Contributor ในโปรเจค Thailand Tourist Police (380+ commits) และแอป E-Wallet Salaya Market',
+        'แปลงความต้องการทางธุรกิจ Prototype และ API Spec เป็นฟีเจอร์ที่ใช้งานจริง เป็นผู้พัฒนาหลักคนหนึ่งในโปรเจค Thailand Tourist Police (380+ commits) และแอป E-Wallet Salaya Market',
+        'ร่วมออกแบบระบบหลังบ้าน 5 ระบบกับทีม: E-Wallet, ระบบขออนุมัติ, ฟิตเนส, ระบบติดตามตำแหน่ง และระบบรับแจ้งเหตุ',
         'พัฒนาเว็บแพลตฟอร์มหอพักมหาวิทยาลัย: โมดูล Backoffice (จดมิเตอร์ ออกบิลแบบชุด รายงาน) ระบบสิทธิ์ตามบทบาท 18 ตำแหน่ง และหน้าจองห้อง แจ้งซ่อมของผู้พัก',
         'ปล่อยแอปขึ้น Store แบบครบวงจร (Version, Build UAT/Production, Play Store และ App Store) และแก้ปัญหาใน Production ด้วย Firebase Crashlytics เช่น รับสาย VoIP บนหน้าจอล็อก iOS, กล้องค้าง และอัปเกรด Android SDK 36',
       ],
@@ -474,7 +472,7 @@ export const EDUCATION: EducationItem[] = [
 export const SKILL_GROUPS: { title: LocalizedText; items: string[] }[] = [
   {
     title: { en: 'Flutter & Dart', th: 'Flutter & Dart' },
-    items: ['Bloc / Cubit', 'Hydrated Bloc', 'Provider', 'GoRouter', 'Dio (REST API)', 'GetIt', 'Drift (SQLite)', 'FVM', 'Easy Localization', 'Responsive UI'],
+    items: ['Bloc / Cubit', 'Hydrated Bloc', 'Provider', 'GoRouter', 'Dio (REST API)', 'GetIt', 'FVM', 'Easy Localization', 'Responsive UI'],
   },
   {
     title: { en: 'Native Device Features', th: 'ฟีเจอร์ Native บนมือถือ' },
@@ -490,7 +488,7 @@ export const SKILL_GROUPS: { title: LocalizedText; items: string[] }[] = [
   },
   {
     title: { en: 'Authentication & Security', th: 'ระบบยืนยันตัวตน' },
-    items: ['OAuth / ThaiD', 'Google & Apple Sign-In', 'RBAC & Permission Matrix', 'Cookie / Route Guards', 'Security Headers (CSP, HSTS)', 'Secure Storage', 'PIN Lock'],
+    items: ['OAuth', 'Google & Apple Sign-In', 'RBAC & Permission Matrix', 'Cookie / Route Guards', 'Security Headers (CSP, HSTS)', 'Secure Storage', 'PIN Lock'],
   },
   {
     title: { en: 'Quality, CI/CD & Store Releases', th: 'คุณภาพโค้ด CI/CD และปล่อยแอป' },
@@ -498,11 +496,11 @@ export const SKILL_GROUPS: { title: LocalizedText; items: string[] }[] = [
   },
   {
     title: { en: 'Web Frontend', th: 'Web Frontend' },
-    items: ['JavaScript & TypeScript', 'React 19 / React.js', 'HTML5 & CSS3', 'Tailwind CSS', 'Responsive Web Design', 'TanStack Router & Table', 'React Hook Form', 'Zod', 'Zustand', 'Next.js & Vite', 'three.js / WebGL'],
+    items: ['JavaScript & TypeScript', 'React 19 / React.js', 'HTML5 & CSS3', 'Tailwind CSS', 'Responsive Web Design', 'TanStack Router & Table', 'React Hook Form', 'Zod', 'Zustand', 'Vite', 'three.js / WebGL'],
   },
   {
     title: { en: 'Backend & Data', th: 'Backend และข้อมูล' },
-    items: ['RESTful API Integration', 'Node.js (Basic)', 'Go (Basic)', 'Python (FastAPI, Pandas, NumPy)', 'SQL / SQLAlchemy', 'NestJS & Prisma'],
+    items: ['RESTful API Integration', 'Node.js (Basic)', 'Go (Basic)', 'Python (Basic)', 'SQL (Basic)'],
   },
   {
     title: { en: 'Developer Tooling', th: 'เครื่องมือพัฒนา' },
@@ -534,7 +532,7 @@ export const PROJECTS: ProjectItem[] = [
     status: { en: 'Active Production', th: 'ใช้งานจริงบน Store' },
     statusVariant: 'live',
     period: { en: 'Jun 2026 — Present', th: 'มิ.ย. 2026 — ปัจจุบัน' },
-    role: { en: 'Top Contributor (380+ commits)', th: 'Top Contributor (380+ commits)' },
+    role: { en: 'Core Contributor (380+ commits)', th: 'ผู้พัฒนาหลักคนหนึ่ง (380+ commits)' },
     platforms: ['Android', 'iOS'],
     coverImage: './images/projects/tourist-police/cover.jpg',
     gallery: [
@@ -575,8 +573,8 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     shortDescription: {
-      en: 'Emergency SOS voice/video calling with Agora RTC & iOS PushKit/CallKit, dual tourist/officer roles, ThaiD login, and distance-sorted nearby agencies.',
-      th: 'แอปแจ้งเหตุฉุกเฉิน SOS โทรเสียง/วิดีโอด้วย Agora RTC พร้อม iOS PushKit/CallKit, รองรับทั้งฝั่งนักท่องเที่ยวและเจ้าหน้าที่ในแอปเดียว, ล็อกอิน ThaiD และค้นหาสถานที่ใกล้เคียง',
+      en: 'Emergency SOS voice/video calling with Agora RTC & iOS PushKit/CallKit, dual tourist/officer roles, and distance-sorted nearby agencies.',
+      th: 'แอปแจ้งเหตุฉุกเฉิน SOS โทรเสียง/วิดีโอด้วย Agora RTC พร้อม iOS PushKit/CallKit, รองรับทั้งฝั่งนักท่องเที่ยวและเจ้าหน้าที่ในแอปเดียว และค้นหาสถานที่ใกล้เคียง',
     },
     overview: {
       en: 'A unified real-time tourist safety and emergency response application built in Flutter, enabling tourists to request rapid help via SOS voice/video calls or chat while allowing tourist police officers to manage live incidents and availability status inside the same app.',
@@ -587,18 +585,18 @@ export const PROJECTS: ProjectItem[] = [
         'Built the end-to-end SOS voice/video call flow with Agora RTC, including custom ringback tone handling.',
         'Integrated iOS PushKit VoIP and CallKit so incoming SOS calls ring and can be answered even when the app is terminated or the phone is locked.',
         'Developed two distinct roles in one app: tourists report incidents & chat; officers manage incidents, records, and live online status.',
-        'Implemented ThaiD authentication, onboarding flow, interactive coach-mark tutorial, multi-language support, and nearby places/agencies sorted by distance.',
-        'Top contributor with 380+ commits and Firebase Crashlytics stabilization for lock-screen calling.',
+        'Implemented the onboarding flow, interactive coach-mark tutorial, multi-language support, and nearby places/agencies sorted by distance.',
+        'Core contributor with 380+ commits and Firebase Crashlytics stabilization for lock-screen calling.',
       ],
       th: [
         'พัฒนาระบบโทร SOS แบบเสียงและวิดีโอด้วย Agora RTC พร้อมจัดการเสียงรอสาย (Ringback tone) ครบวงจร',
         'เชื่อมต่อ iOS PushKit VoIP และ CallKit ให้รับสายแจ้งเหตุบน iOS ได้ทันที แม้ปิดแอปอยู่หรือล็อกหน้าจอ',
         'พัฒนา 2 บทบาทในแอปเดียว: ฝั่งนักท่องเที่ยวแจ้งเหตุและแชทได้ทันที ส่วนฝั่งเจ้าหน้าที่บริหารจัดการเคส บันทึกข้อมูล และอัปเดตสถานะออนไลน์แบบ Real-time',
-        'เพิ่มระบบยืนยันตัวตน ThaiD, หน้า Onboarding, คู่มือแนะนำการใช้งานแบบ Coach-mark, รองรับหลายภาษา และแสดงสถานที่/หน่วยงานใกล้เคียงเรียงตามระยะทาง',
-        'เป็น Top Contributor มากกว่า 380+ commits พร้อมแก้ปัญหา Crash บน Production ผ่าน Firebase Crashlytics',
+        'เพิ่มหน้า Onboarding, คู่มือแนะนำการใช้งานแบบ Coach-mark, รองรับหลายภาษา และแสดงสถานที่/หน่วยงานใกล้เคียงเรียงตามระยะทาง',
+        'ร่วมพัฒนาหลักมากกว่า 380 commits พร้อมแก้ปัญหา Crash บน Production ผ่าน Firebase Crashlytics',
       ],
     },
-    techStack: ['Flutter', 'Bloc', 'Agora RTC', 'CallKit / PushKit', 'Google Maps', 'ThaiD'],
+    techStack: ['Flutter', 'Bloc', 'Agora RTC', 'CallKit / PushKit', 'Google Maps', 'Firebase'],
     uiHighlights: [
       {
         title: {
@@ -640,12 +638,12 @@ export const PROJECTS: ProjectItem[] = [
         badge: 'Screen 03',
         galleryIndex: 3,
         summary: {
-          en: 'Rich detail view for tourist advisories alongside distance-sorted nearby agencies on Google Maps, ThaiD login, and interactive coach-mark onboarding.',
-          th: 'หน้ารายละเอียดประกาศสำหรับนักท่องเที่ยว คู่กับระบบค้นหาสถานที่/หน่วยงานใกล้เคียงเรียงตามระยะทางบน Google Maps, ล็อกอิน ThaiD และคู่มือ Coach-Mark',
+          en: 'Rich detail view for tourist advisories alongside distance-sorted nearby agencies on Google Maps and interactive coach-mark onboarding.',
+          th: 'หน้ารายละเอียดประกาศสำหรับนักท่องเที่ยว คู่กับระบบค้นหาสถานที่/หน่วยงานใกล้เคียงเรียงตามระยะทางบน Google Maps และคู่มือ Coach-Mark',
         },
         implementation: {
-          en: 'Google Maps geolocation sorting + OAuth/ThaiD authentication + Firebase Crashlytics monitoring.',
-          th: 'คำนวณระยะทางด้วย Google Maps Geolocation + ระบบยืนยันตัวตน ThaiD/OAuth + ตรวจจับบั๊กด้วย Firebase Crashlytics',
+          en: 'Google Maps geolocation sorting + OAuth sign-in + Firebase Crashlytics monitoring.',
+          th: 'คำนวณระยะทางด้วย Google Maps Geolocation + ระบบล็อกอินด้วย OAuth + ตรวจจับบั๊กด้วย Firebase Crashlytics',
         },
       },
     ],
@@ -656,7 +654,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         layer: { en: '2. State & Routing', th: '2. จัดการ State & เส้นทาง' },
-        items: ['Bloc / Cubit', 'GoRouter (Role Guards)', 'GetIt DI'],
+        items: ['Bloc / Cubit', 'GoRouter (Role Guards)'],
       },
       {
         layer: { en: '3. Real-Time & Native', th: '3. ระบบโทร Real-Time & Native' },
@@ -664,25 +662,27 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         layer: { en: '4. API & Auth Services', th: '4. เชื่อมต่อ API & Cloud' },
-        items: ['Dio REST API', 'ThaiD / OAuth', 'Firebase FCM & Crashlytics'],
+        items: ['Dio REST API', 'OAuth', 'Firebase FCM & Crashlytics'],
       },
     ],
     folderTree: `lib/
-├── core/
-│   ├── di/                # GetIt dependency injection
-│   ├── network/           # Dio client, auth interceptors
-│   ├── router/            # GoRouter role-based routes
-│   └── l10n/              # Multi-language localization
+├── bloc/
+│   ├── tourist/           # SOS, agencies, articles, nearby places
+│   ├── officer/           # Incidents, inspections, dashboards
+│   ├── chat_message/      # Incident chat state
+│   └── auth/              # Sign-in & session state
+├── models/                # Tourist, police & master data models
+├── network/               # Dio client & API access
+├── routes/                # GoRouter paths, guards & splash gate
 ├── services/
-│   ├── agora_call/        # Agora RTC + custom ringback tone
-│   ├── voip_callkit/      # iOS PushKit VoIP & CallKit bridge
-│   └── location/          # Google Maps & distance sorting
-└── features/
-    ├── auth_thaid/        # ThaiD login & onboarding coach-mark
-    ├── sos_call/          # Emergency voice/video call Bloc & UI
-    ├── incident_chat/     # Tourist report & real-time chat
-    ├── officer_console/   # Officer status, incident queue & records
-    └── nearby_places/     # Distance-sorted agencies & places`,
+│   ├── calls/             # Agora RTC voice/video calls
+│   ├── incoming_calls/    # CallKit incoming calls
+│   └── chat/              # Live chat over WebSocket
+├── screen/
+│   ├── tourist/           # Home, SOS, history & profile
+│   ├── officer/           # Officer console & records
+│   └── call_room/         # In-call UI
+└── widgets/               # Dialogs, skeletons, maps & tutorial`,
     googlePlayUrl: 'https://play.google.com/store/apps/details?id=tourist.police.app',
   },
   {
@@ -750,16 +750,16 @@ export const PROJECTS: ProjectItem[] = [
         'Top contributor from the initial version (v0.1.0) to v1.3.0: wallet top-up, QR payment, transfers, and transaction history with downloadable slips.',
         'Built bill payment for merchants and a supply-ordering workflow with real-time stock and sold-out handling connected to the production REST API.',
         'Managed end-to-end releases: versioning, UAT/production environments, and Android & iOS store builds.',
-        'Used Bloc and Hydrated Bloc for predictable state management and local state persistence.',
+        'Used Bloc for predictable state management, with GetIt for dependency injection and secure storage for PIN and session data.',
       ],
       th: [
         'เป็น Top Contributor ตั้งแต่เวอร์ชันแรก (v0.1.0) ถึง v1.3.0 พัฒนาฟีเจอร์เติมเงิน, จ่ายผ่าน QR, โอนเงิน และประวัติธุรกรรมพร้อมบันทึกรูปสลิปได้',
         'สร้างระบบจ่ายบิลสำหรับร้านค้า และระบบสั่งซื้อวัตถุดิบที่รองรับการตรวจสอบจำนวนคงเหลือและสถานะสินค้าหมดเชื่อมต่อ API จริง',
         'ดูแลการปล่อยขึ้น Store ครบวงจร ทั้งเลขเวอร์ชัน, สภาพแวดล้อม UAT/Production และ Build ทั้ง Android & iOS',
-        'ใช้ Bloc และ Hydrated Bloc จัดการ State ให้เสถียรและจดจำข้อมูลได้ลื่นไหล',
+        'ใช้ Bloc จัดการ State ให้เสถียร ใช้ GetIt จัดการ Dependency และเก็บ PIN กับ Session ใน Secure Storage',
       ],
     },
-    techStack: ['Flutter', 'Bloc', 'Hydrated Bloc', 'Firebase', 'QR', 'REST API'],
+    techStack: ['Flutter', 'Bloc', 'GetIt', 'Firebase', 'QR', 'REST API'],
     uiHighlights: [
       {
         title: {
@@ -773,8 +773,8 @@ export const PROJECTS: ProjectItem[] = [
           th: 'แสดงยอดคอยน์คงเหลือชัดเจน พร้อมปุ่มลัด โอน / เติมคอยน์ / จ่าย แบนเนอร์สิทธิประโยชน์ และประวัติรายการล่าสุดแบบอ่านง่าย',
         },
         implementation: {
-          en: 'Hydrated Bloc persists wallet state across app restarts + Dio REST API syncing + responsive card layout.',
-          th: 'ใช้ Hydrated Bloc จดจำสถานะกระเป๋าเงินและเร่งความเร็วตอนเปิดแอป + เชื่อม API ผ่าน Dio',
+          en: 'Bloc-driven wallet state + Dio REST API syncing + responsive card layout.',
+          th: 'จัดการสถานะกระเป๋าเงินด้วย Bloc + เชื่อม API ผ่าน Dio',
         },
       },
       {
@@ -817,7 +817,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         layer: { en: '2. Persistent State', th: '2. State & ข้อมูลในเครื่อง' },
-        items: ['Bloc / Cubit', 'Hydrated Bloc Cache', 'Secure Storage & PIN Lock'],
+        items: ['Bloc / Cubit', 'GetIt DI', 'Secure Storage & PIN Lock'],
       },
       {
         layer: { en: '3. Domain & Repositories', th: '3. Repository & ธุรกิจ' },
@@ -829,17 +829,23 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     folderTree: `lib/
-├── core/
-│   ├── env/               # UAT & Production flavor configs
-│   ├── network/           # Dio REST client & error mapper
-│   └── storage/           # Hydrated Bloc & secure PIN storage
-└── features/
-    ├── auth_voucher/      # Member sign-in, guest & voucher flow
-    ├── wallet_home/       # Balance, top-up & member rewards
-    ├── qr_transfer/       # QR scanner/generator & transfer Bloc
-    ├── transaction_slip/  # History list & downloadable slip builder
-    ├── merchant_bills/    # Merchant bill payment workflow
-    └── supply_ordering/   # Catalog, real-time stock & sold-out flow`,
+├── apps/                  # App shell & configuration
+├── blocs/
+│   ├── transfer/          # Coin transfer flow
+│   ├── bill/              # Merchant bill payment
+│   ├── order/             # Supply ordering
+│   └── login/             # Sign-in & session
+├── data/
+│   ├── model/             # Typed API models
+│   ├── repo/              # Repositories over Dio
+│   └── services/          # API & device services
+├── routes/                # GoRouter navigation
+├── screens/
+│   ├── top_up/            # Wallet top-up
+│   ├── scan/              # QR scanner
+│   ├── history/           # Transactions & slips
+│   └── merchant/          # Merchant tools & ordering
+└── widgets/               # PIN, OTP, dialogs & skeletons`,
     googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.salayamarket.e.wallet',
   },
   {
@@ -1002,6 +1008,127 @@ export const PROJECTS: ProjectItem[] = [
     googlePlayUrl: 'https://play.google.com/store/apps/details?id=co.th.jetts.jettsfitnessthailand',
   },
   {
+    id: 'sales-crm',
+    title: 'Sales Team CRM App',
+    subtitle: {
+      en: 'Customers, Appointments & Task Boards for Sales Teams',
+      th: 'แอปจัดการลูกค้า นัดหมาย และบอร์ดงานสำหรับทีมขาย',
+    },
+    category: 'business',
+    categoryLabel: { en: 'Business / CRM', th: 'งานขาย / CRM' },
+    status: { en: 'Company Project', th: 'งานบริษัท' },
+    statusVariant: 'research',
+    period: { en: 'Jul 2025 — Jun 2026', th: 'ก.ค. 2025 — มิ.ย. 2026' },
+    role: { en: 'Main Mobile Developer (170+ commits)', th: 'ผู้พัฒนาแอปหลัก (170+ commits)' },
+    platforms: ['Android', 'iOS'],
+    coverImage: './images/projects/sales-crm/cover.svg',
+    gallery: [
+      {
+        src: './images/projects/sales-crm/cover.svg',
+        caption: {
+          en: 'Illustration only. Real screens and data are confidential.',
+          th: 'ภาพประกอบเท่านั้น หน้าจอและข้อมูลจริงเป็นความลับของบริษัท',
+        },
+      },
+    ],
+    shortDescription: {
+      en: 'Flutter app for sales teams: shared calendars, customer records with maps and CSV import, dashboard charts, and drag-and-drop task boards. I wrote most of the mobile code (170+ of about 230 commits).',
+      th: 'แอป Flutter สำหรับทีมขาย: ปฏิทินที่ใช้ร่วมกันในทีม ข้อมูลลูกค้าพร้อมแผนที่และนำเข้าไฟล์ CSV กราฟบนแดชบอร์ด และบอร์ดงานแบบลากวาง ผมเขียนโค้ดฝั่งแอปเป็นส่วนใหญ่ (170+ จากราว 230 commits)',
+    },
+    overview: {
+      en: 'A mobile CRM that helps sales agents plan their day, follow up customers and work with their team. I was the main developer of the Flutter app; teammates built the NestJS and PostgreSQL backend that it connects to. The app is not on the public stores, and screens and data are confidential, so this page shows an illustration only.',
+      th: 'แอป CRM บนมือถือที่ช่วยให้ตัวแทนขายวางแผนงานประจำวัน ติดตามลูกค้า และทำงานร่วมกับทีม ผมเป็นผู้พัฒนาหลักของแอป Flutter ส่วนระบบหลังบ้าน NestJS และ PostgreSQL ที่แอปเชื่อมต่อเป็นงานของเพื่อนร่วมทีม แอปนี้ไม่ได้เปิดบน Store สาธารณะ หน้าจอและข้อมูลจริงเป็นความลับ หน้านี้จึงแสดงเฉพาะภาพประกอบ',
+    },
+    highlights: {
+      en: [
+        'Built the calendar module: team calendars with members, monthly and daily views, multi-day events, and appointment create, edit and delete.',
+        'Built customer management: search and list views, customer details with Google Maps, appointment history, and CSV file import.',
+        'Built the dashboard and daily plan with charts, plus the notification screens and Firebase Cloud Messaging setup.',
+        'Co-developed the drag-and-drop task boards with cards, members, comments and file attachments.',
+      ],
+      th: [
+        'พัฒนาโมดูลปฏิทิน: ปฏิทินทีมพร้อมสมาชิก มุมมองรายเดือนและรายวัน งานที่ยาวหลายวัน และการสร้าง แก้ไข ลบนัดหมาย',
+        'พัฒนาส่วนจัดการลูกค้า: ค้นหาและรายการลูกค้า รายละเอียดพร้อม Google Maps ประวัตินัดหมาย และนำเข้าไฟล์ CSV',
+        'พัฒนาแดชบอร์ดและแผนงานประจำวันพร้อมกราฟ รวมถึงหน้าการแจ้งเตือนและการตั้งค่า Firebase Cloud Messaging',
+        'ร่วมพัฒนาบอร์ดงานแบบลากวาง พร้อมการ์ด สมาชิก ความคิดเห็น และไฟล์แนบ',
+      ],
+    },
+    techStack: ['Flutter', 'Bloc', 'GetIt', 'GoRouter', 'Dio', 'Firebase', 'Google Maps', 'fl_chart', 'REST API'],
+    uiHighlights: [
+      {
+        title: { en: 'Team Calendar & Appointments', th: 'ปฏิทินทีมและนัดหมาย' },
+        badge: 'Calendar',
+        galleryIndex: 0,
+        summary: {
+          en: 'Shared calendars with members, monthly and daily views, and events that run across several days.',
+          th: 'ปฏิทินที่แชร์กับสมาชิกในทีม ดูได้ทั้งรายเดือนและรายวัน รองรับงานที่ยาวข้ามหลายวัน',
+        },
+        implementation: {
+          en: 'Custom month grid with continuous event bars, Syncfusion daily calendar, and separate Blocs for list, month and detail.',
+          th: 'สร้างตารางเดือนเองพร้อมแถบงานต่อเนื่อง ใช้ Syncfusion สำหรับรายวัน และแยก Bloc ของรายการ เดือน และรายละเอียด',
+        },
+      },
+      {
+        title: { en: 'Customers, Map & CSV Import', th: 'ลูกค้า แผนที่ และนำเข้า CSV' },
+        badge: 'Customers',
+        galleryIndex: 0,
+        summary: {
+          en: 'Search customers, see their address on a map, review past appointments, and import many customers from one file.',
+          th: 'ค้นหาลูกค้า ดูที่อยู่บนแผนที่ ดูนัดหมายที่ผ่านมา และนำเข้าลูกค้าหลายรายจากไฟล์เดียว',
+        },
+        implementation: {
+          en: 'Google Maps with geocoding, file picker upload, and form state managed with Bloc.',
+          th: 'Google Maps พร้อมแปลงที่อยู่เป็นพิกัด เลือกไฟล์เพื่ออัปโหลด และจัดการสถานะฟอร์มด้วย Bloc',
+        },
+      },
+      {
+        title: { en: 'Dashboard & Task Boards', th: 'แดชบอร์ดและบอร์ดงาน' },
+        badge: 'Dashboard',
+        galleryIndex: 0,
+        summary: {
+          en: 'Charts summarise customers and daily plans; task cards move between lists by drag and drop.',
+          th: 'กราฟสรุปลูกค้าและแผนงานประจำวัน ส่วนการ์ดงานย้ายระหว่างรายการได้ด้วยการลากวาง',
+        },
+        implementation: {
+          en: 'fl_chart for charts and Flutter Draggable / DragTarget for boards, synced through the REST API.',
+          th: 'ใช้ fl_chart ทำกราฟ และ Draggable / DragTarget ของ Flutter ทำบอร์ด โดยบันทึกผ่าน REST API',
+        },
+      },
+    ],
+    architectureLayers: [
+      {
+        layer: { en: '1. Presentation (UI)', th: '1. หน้าจอ UI (Presentation)' },
+        items: ['Calendar & Appointments', 'Customers & Map', 'Dashboard & Task Boards'],
+      },
+      {
+        layer: { en: '2. State Management', th: '2. จัดการ State' },
+        items: ['Bloc per feature', 'GetIt DI', 'GoRouter'],
+      },
+      {
+        layer: { en: '3. Data', th: '3. ข้อมูล' },
+        items: ['Repositories over Dio', 'Typed models', 'Secure token storage'],
+      },
+      {
+        layer: { en: '4. Services', th: '4. บริการที่เชื่อมต่อ' },
+        items: ['Team-built NestJS REST API', 'Firebase Cloud Messaging', 'Google Maps'],
+      },
+    ],
+    folderTree: `lib/
+├── apps/                  # App shell & configuration
+├── blocs/
+│   ├── calendar/          # Team calendars & appointments
+│   ├── customer/          # Customer list, form & address
+│   ├── dashboard/         # Overview & daily plan
+│   └── board/             # Task boards, cards & members
+├── data/
+│   ├── model/             # Typed API models
+│   ├── repo/              # Repositories over Dio
+│   └── service/           # API client & token handling
+├── routes/                # GoRouter navigation
+├── screens/               # Calendar, customers, dashboard, boards
+└── services/              # Push notifications`,
+  },
+  {
     id: 'dormitory-platform',
     title: 'University Dormitory Management Platform',
     subtitle: {
@@ -1126,6 +1253,165 @@ export const PROJECTS: ProjectItem[] = [
 │   └── users-roles/       # RBAC for 18 staff roles
 ├── resident/              # Booking, contract renewal, repairs
 └── deploy/                # Docker · Nginx security headers`,
+  },
+  {
+    id: 'backoffice-systems',
+    title: 'Company Back-Office Systems',
+    subtitle: {
+      en: 'Team Design Work · 5 Internal Web Systems',
+      th: 'งานออกแบบร่วมกับทีม · ระบบเว็บภายใน 5 ระบบ',
+    },
+    category: 'web',
+    categoryLabel: { en: 'Team Design · Back Office', th: 'งานออกแบบทีม · Backoffice' },
+    status: { en: 'Team Project', th: 'งานทีม' },
+    statusVariant: 'research',
+    period: { en: 'While at Natachat', th: 'ระหว่างทำงานที่ Natachat' },
+    role: { en: 'Design Team Member', th: 'สมาชิกทีมออกแบบ' },
+    platforms: ['Web'],
+    coverImage: './images/projects/backoffice-systems/wallet.svg',
+    gallery: [
+      {
+        src: './images/projects/backoffice-systems/wallet.svg',
+        caption: {
+          en: 'E-wallet back office (illustration only, no real screens or data)',
+          th: 'ระบบหลังบ้าน E-Wallet (ภาพประกอบเท่านั้น ไม่ใช่หน้าจอหรือข้อมูลจริง)',
+        },
+      },
+      {
+        src: './images/projects/backoffice-systems/approval.svg',
+        caption: {
+          en: 'Approval workflow (illustration only, no real screens or data)',
+          th: 'ระบบขออนุมัติ (ภาพประกอบเท่านั้น ไม่ใช่หน้าจอหรือข้อมูลจริง)',
+        },
+      },
+      {
+        src: './images/projects/backoffice-systems/fitness.svg',
+        caption: {
+          en: 'Fitness club back office (illustration only, no real screens or data)',
+          th: 'ระบบหลังบ้านฟิตเนส (ภาพประกอบเท่านั้น ไม่ใช่หน้าจอหรือข้อมูลจริง)',
+        },
+      },
+      {
+        src: './images/projects/backoffice-systems/tracking.svg',
+        caption: {
+          en: 'Location monitoring (illustration only, no real screens or data)',
+          th: 'ระบบติดตามตำแหน่ง (ภาพประกอบเท่านั้น ไม่ใช่หน้าจอหรือข้อมูลจริง)',
+        },
+      },
+      {
+        src: './images/projects/backoffice-systems/incident.svg',
+        caption: {
+          en: 'Incident response back office (illustration only, no real screens or data)',
+          th: 'ระบบหลังบ้านรับแจ้งเหตุ (ภาพประกอบเท่านั้น ไม่ใช่หน้าจอหรือข้อมูลจริง)',
+        },
+      },
+    ],
+    shortDescription: {
+      en: 'Part of the team that designed five back-office systems: e-wallet, approval workflow, fitness club, location monitoring, and incident response. Development was done by teammates.',
+      th: 'เป็นส่วนหนึ่งของทีมออกแบบระบบหลังบ้าน 5 ระบบ: E-Wallet, ระบบขออนุมัติ, ฟิตเนส, ระบบติดตามตำแหน่ง และระบบรับแจ้งเหตุ โดยเพื่อนร่วมทีมเป็นผู้พัฒนาโค้ด',
+    },
+    overview: {
+      en: 'Internal web systems that staff use to run daily work. I took part in the design as a member of the team, and teammates developed the web apps and APIs. Client names, real screens and data are confidential, so this page uses general names and illustrations only.',
+      th: 'ระบบเว็บภายในที่เจ้าหน้าที่ใช้ทำงานประจำวัน ผมร่วมออกแบบในฐานะสมาชิกทีม ส่วนเว็บและ API พัฒนาโดยเพื่อนร่วมทีม ชื่อลูกค้า หน้าจอ และข้อมูลจริงเป็นความลับ หน้านี้จึงใช้ชื่อกลางและภาพประกอบเท่านั้น',
+    },
+    highlights: {
+      en: [
+        'Took part in the team design of five back-office systems for different kinds of work.',
+        'The systems cover data tables, forms, dashboards, reports, request approval and map views.',
+      ],
+      th: [
+        'ร่วมออกแบบระบบหลังบ้าน 5 ระบบกับทีม สำหรับงานที่ต่างกัน',
+        'ระบบครอบคลุมตารางข้อมูล ฟอร์ม แดชบอร์ด รายงาน การขออนุมัติ และหน้าแผนที่',
+      ],
+    },
+    techStack: ['Team Design', 'Back Office', 'Dashboards', 'Data Tables', 'Forms', 'Map View'],
+    uiHighlights: [
+      {
+        title: { en: 'E-Wallet Back Office', th: 'ระบบหลังบ้าน E-Wallet' },
+        badge: 'E-Wallet',
+        galleryIndex: 0,
+        summary: {
+          en: 'Staff manage customers, merchants, bills, orders, top-ups, vouchers and promotions, and review transactions.',
+          th: 'เจ้าหน้าที่จัดการลูกค้า ร้านค้า บิล คำสั่งซื้อ การเติมเงิน Voucher และโปรโมชัน พร้อมตรวจรายการธุรกรรม',
+        },
+        implementation: {
+          en: 'Built by the team with Next.js, Ant Design · Go API.',
+          th: 'ทีมพัฒนาด้วย Next.js, Ant Design · Go API',
+        },
+      },
+      {
+        title: { en: 'Approval Workflow', th: 'ระบบขออนุมัติภายในองค์กร' },
+        badge: 'Approval',
+        galleryIndex: 1,
+        summary: {
+          en: 'People submit requests and follow their status; approvers work from one request list with a dashboard.',
+          th: 'พนักงานส่งคำขอและติดตามสถานะ ผู้อนุมัติทำงานจากรายการคำขอเดียว พร้อมแดชบอร์ดสรุป',
+        },
+        implementation: {
+          en: 'Built by the team with Next.js, Ant Design · Go API.',
+          th: 'ทีมพัฒนาด้วย Next.js, Ant Design · Go API',
+        },
+      },
+      {
+        title: { en: 'Fitness Club Back Office', th: 'ระบบหลังบ้านฟิตเนส' },
+        badge: 'Fitness',
+        galleryIndex: 2,
+        summary: {
+          en: 'Members, clubs, classes, corporate accounts, rewards, news, reports and staff roles in one place.',
+          th: 'รวมสมาชิก สาขา คลาส ลูกค้าองค์กร ของรางวัล ข่าวสาร รายงาน และสิทธิ์เจ้าหน้าที่ไว้ในที่เดียว',
+        },
+        implementation: {
+          en: 'Built by the team with Next.js, Ant Design · NestJS API.',
+          th: 'ทีมพัฒนาด้วย Next.js, Ant Design · NestJS API',
+        },
+      },
+      {
+        title: { en: 'Location Monitoring', th: 'ระบบติดตามตำแหน่งอุปกรณ์' },
+        badge: 'Location',
+        galleryIndex: 3,
+        summary: {
+          en: 'A map view with zones, route history, device status and alerts, plus reports for managers.',
+          th: 'หน้าแผนที่พร้อมเขตพื้นที่ เส้นทางย้อนหลัง สถานะอุปกรณ์ และการแจ้งเตือน รวมถึงรายงานสำหรับผู้บริหาร',
+        },
+        implementation: {
+          en: 'Built by the team with React, TanStack Router, Leaflet · Go API.',
+          th: 'ทีมพัฒนาด้วย React, TanStack Router, Leaflet · Go API',
+        },
+      },
+      {
+        title: { en: 'Incident Response Back Office', th: 'ระบบหลังบ้านรับแจ้งเหตุ' },
+        badge: 'Incident',
+        galleryIndex: 4,
+        summary: {
+          en: 'Staff receive reports, answer calls and chats, follow each case, publish news and review reports.',
+          th: 'เจ้าหน้าที่รับแจ้งเหตุ รับสายและตอบแชต ติดตามแต่ละเรื่อง ลงข่าวสาร และดูรายงาน',
+        },
+        implementation: {
+          en: 'Built by the team with Next.js, Ant Design, Leaflet · Go API.',
+          th: 'ทีมพัฒนาด้วย Next.js, Ant Design, Leaflet · Go API',
+        },
+      },
+    ],
+    architectureLayers: [
+      {
+        layer: { en: '1. Design (my part, with the team)', th: '1. งานออกแบบ (ส่วนที่ผมร่วมกับทีม)' },
+        items: ['E-Wallet', 'Approval Workflow', 'Fitness Club', 'Location Monitoring', 'Incident Response'],
+      },
+      {
+        layer: { en: '2. Web Apps (built by teammates)', th: '2. เว็บแอป (เพื่อนร่วมทีมพัฒนา)' },
+        items: ['Next.js + Ant Design', 'React + TanStack Router'],
+      },
+      {
+        layer: { en: '3. APIs (built by teammates)', th: '3. API (เพื่อนร่วมทีมพัฒนา)' },
+        items: ['Go', 'NestJS', 'PostgreSQL'],
+      },
+    ],
+    folderTree: `back-office-systems/       # module overview (names generalised)
+├── e-wallet/              # Customers, merchants, bills, orders
+├── approval/              # Requests, status & dashboard
+├── fitness-club/          # Members, classes, rewards, reports
+├── location-monitoring/   # Map, zones, devices & alerts
+└── incident-response/     # Reports, calls, chat & news`,
   },
   {
     id: 'waveform-web-demo',
