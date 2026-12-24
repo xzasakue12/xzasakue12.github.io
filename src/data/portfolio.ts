@@ -441,6 +441,31 @@ export const EXPERIENCE: ExperienceItem[] = [
       ],
     },
   },
+  {
+    id: 'natachat-intern',
+    role: {
+      en: 'Mobile Developer Intern',
+      th: 'นักศึกษาฝึกงาน ตำแหน่งนักพัฒนาแอปมือถือ',
+    },
+    company: 'Natachat Company Limited',
+    location: { en: 'Bangkok, Thailand', th: 'กรุงเทพมหานคร, ประเทศไทย' },
+    startYM: '2025-07',
+    endYM: '2025-12',
+    periodLabel: {
+      en: 'Jul 2025 — Nov 2025',
+      th: 'ก.ค. 2025 — พ.ย. 2025',
+    },
+    bullets: {
+      en: [
+        'Developed the Sales Team CRM app in Flutter: team calendars and appointments, customer records, dashboard, and notification screens connected to a REST API.',
+        'Continued with the team as a freelance developer, then as a full-time employee.',
+      ],
+      th: [
+        'พัฒนาแอป CRM สำหรับทีมขายด้วย Flutter: ปฏิทินทีมและนัดหมาย ข้อมูลลูกค้า แดชบอร์ด และหน้าการแจ้งเตือน เชื่อมต่อผ่าน REST API',
+        'ทำงานกับทีมต่อในฐานะฟรีแลนซ์ และได้เป็นพนักงานประจำในเวลาต่อมา',
+      ],
+    },
+  },
 ];
 
 export const EDUCATION: EducationItem[] = [
