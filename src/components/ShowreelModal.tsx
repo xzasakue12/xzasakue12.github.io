@@ -101,8 +101,8 @@ const REEL_ITEMS: ShowreelItem[] = [
     badge: { en: 'Shipped Production App', th: 'แอปใช้งานจริงบนสโตร์' },
     title: 'Thailand Tourist Police',
     subtitle: {
-      en: 'Flutter · Agora RTC · iOS PushKit/CallKit · ThaiD',
-      th: 'Flutter · Agora RTC · iOS PushKit/CallKit · ThaiD',
+      en: 'Flutter · Agora RTC · iOS PushKit/CallKit',
+      th: 'Flutter · Agora RTC · iOS PushKit/CallKit',
     },
     summary: {
       en: 'Emergency SOS voice/video calling with lock-screen VoIP wake-up, dual tourist & officer roles, live location dispatch, and 380+ production commits.',
