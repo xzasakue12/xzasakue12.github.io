@@ -43,7 +43,7 @@ const SLIDES: ShowcaseSlide[] = [
     label: 'PayFlow',
     title: 'PayFlow — E-Wallet Demo',
     tag: { en: 'Flutter Web · HydratedBloc', th: 'Flutter Web · HydratedBloc' },
-    specs: ['QR Pay', 'Bloc Inspector', 'Digital Slip'],
+    specs: ['3 Card Finishes', 'Bloc Inspector', 'Perforated Slip'],
     image: './images/projects/payflow-demo/cover.jpg',
     alt: {
       en: 'PayFlow Flutter e-wallet demo with live Bloc inspector',
@@ -58,7 +58,7 @@ const SLIDES: ShowcaseSlide[] = [
     label: 'PawPaths',
     title: 'PawPaths — GPS Geofence',
     tag: { en: 'Flutter Web · OpenStreetMap', th: 'Flutter Web · OpenStreetMap' },
-    specs: ['50–1,000m Zone', 'Live Radar', 'Alerts'],
+    specs: ['50–1,000m Zone', 'Hysteresis Map', 'Live Radar'],
     image: './images/projects/pawpaths-demo/cover.jpg',
     alt: {
       en: 'PawPaths GPS pet tracking and geofence alert demo',

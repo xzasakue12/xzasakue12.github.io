@@ -59,8 +59,8 @@ const REEL_ITEMS: ShowreelItem[] = [
       th: 'Flutter Web · HydratedBloc · แผงดูสถานะ Bloc แบบเรียลไทม์',
     },
     summary: {
-      en: 'Interactive wallet flows (Top-Up, QR Pay, Transfer, Bills, Digital Slip) paired with a real-time Bloc event/state inspector showing clean architecture in action.',
-      th: 'ลองกดเติมเงิน สแกน QR โอนเงิน จ่ายบิล และดูสลิปดิจิทัล พร้อมแผง Live Bloc Inspector ที่แสดง Event และ State จริงทุกครั้งที่แตะหน้าจอ',
+      en: 'Obsidian fintech showcase with a live 3-finish metallic card, 1-click desktop scenarios, perforated digital slips, and a stepped 01–04 Live Bloc Inspector.',
+      th: 'สตูดิโอเดโมกระเป๋าเงินโทน Obsidian พร้อมการ์ดโลหะสลับสีสด 3 สี ปุ่มลอง Flow คลิกเดียว สลิปดิจิทัลรอยปรุ และ Live Bloc Inspector ติดเลขขั้น 01–04',
     },
     specs: [
       { label: { en: 'Stack', th: 'เทคโนโลยี' }, value: 'Flutter + Bloc' },
@@ -82,8 +82,8 @@ const REEL_ITEMS: ShowreelItem[] = [
       th: 'Flutter Web · OpenStreetMap · ระบบจำลองอาณาเขตปลอดภัยสัตว์เลี้ยง',
     },
     summary: {
-      en: 'Rebuilt from a B.Sc. research app (14.5–21.6m field accuracy across 5 cat owners) with live geofence radius editing, escape simulation, and telemetry monitoring.',
-      th: 'สร้างใหม่จากงานวิจัย ป.ตรี พร้อมตั้งรัศมีอาณาเขต 50–1,000 ม., ปุ่มจำลองแมวออกนอกเขต และแผงกราฟระยะห่างแบบเรียลไทม์ในเบราว์เซอร์',
+      en: 'Rebuilt from a B.Sc. research app (14.5–21.6m accuracy) as a telemetry studio with 1-click escape simulation, an inner map hysteresis ring, and a clickable ×1/×4/×10 monitor.',
+      th: 'สร้างใหม่จากงานวิจัย ป.ตรี เป็น Telemetry Studio พร้อมปุ่มจำลองหลุดเขตคลิกเดียว วงกันสั่น Hysteresis บนแผนที่ และมอนิเตอร์สลับสปีด ×1/×4/×10 แบบเรียลไทม์',
     },
     specs: [
       { label: { en: 'Radius', th: 'รัศมีปลอดภัย' }, value: '50 – 1,000 m' },

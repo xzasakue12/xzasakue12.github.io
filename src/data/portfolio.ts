@@ -1314,21 +1314,21 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: './images/projects/payflow-demo/cover.jpg',
         caption: {
-          en: 'PayFlow — Desktop showcase: framed phone, 3D tilt wallet card and Live Bloc Inspector streaming each event',
-          th: 'PayFlow — หน้า Desktop: กรอบมือถือ การ์ดยอดเงินเอียงตามเมาส์ และ Live Bloc Inspector แสดงทุก Event สด',
+          en: 'PayFlow — Obsidian fintech studio: framed phone, live 3-finish metallic card, 1-click scenarios and stepped 01–04 Live Bloc Inspector',
+          th: 'PayFlow — สตูดิโอโทน Obsidian: กรอบมือถือ การ์ดโลหะสลับสีสด 3 สี ปุ่มลอง Flow คลิกเดียว และ Live Bloc Inspector ติดเลขขั้น 01–04',
         },
       },
       {
         src: './images/projects/payflow-demo/slip.jpg',
         caption: {
-          en: 'Digital Slip right after a payment: Hero transition, self-drawing check and one-shot confetti',
-          th: 'สลิปดิจิทัลหลังจ่ายเงิน: Hero transition, เครื่องหมายถูกวาดตัวเอง และ Confetti ครั้งเดียว',
+          en: 'Perforated digital slip right after a payment: studio watermark, Hero transition, self-drawing check and one-shot confetti',
+          th: 'สลิปดิจิทัลรอยปรุพร้อมลายน้ำหลังจ่ายเงิน: Hero transition, เครื่องหมายถูกวาดตัวเอง และ Confetti ครั้งเดียว',
         },
       },
     ],
     shortDescription: {
-      en: 'Interactive 100% mock-data Flutter E-Wallet built for code inspection & live testing: HydratedBloc persistence, GoRouter, GetIt DI, QR Pay/Receive, Digital Slips, and 16 Unit/Bloc/Widget tests.',
-      th: 'โปรเจค Flutter E-Wallet แบบ Mock Data 100% สำหรับให้ลองกดเล่นและตรวจโค้ดจริง: จดจำสถานะด้วย HydratedBloc, GoRouter, GetIt, QR Pay/รับเงิน, สลิปดิจิทัล และ Unit/Bloc/Widget Test ผ่านครบ 16 เคส',
+      en: 'Interactive 100% mock-data Flutter E-Wallet built for code inspection & live testing: Obsidian studio shell with 1-click scenarios, live 3-finish metallic card, HydratedBloc persistence, QR Pay/Receive, perforated Digital Slips, and 17 Unit/Bloc/Widget tests.',
+      th: 'โปรเจค Flutter E-Wallet แบบ Mock Data 100% โทน Obsidian Studio: ปุ่มลอง Flow คลิกเดียว การ์ดโลหะสลับสีสด 3 สี จดจำสถานะด้วย HydratedBloc, GoRouter, QR Pay/รับเงิน, สลิปดิจิทัลรอยปรุ และ Automated Test ผ่านครบ 17 เคส',
     },
     overview: {
       en: 'Built as a clean public Flutter reference repository so engineers and hiring teams can inspect real production patterns — Feature-First architecture, HydratedBloc persistence across page reloads, GetIt dependency injection, GoRouter navigation, qr_flutter code generation, and automated bloc_test + mocktail coverage via GitHub Actions.',
@@ -1338,15 +1338,15 @@ export const PROJECTS: ProjectItem[] = [
       en: [
         '100% interactive with zero API keys required: test Top-Up, Peer Transfer (with insufficient-balance guard), Mock QR Pay, My QR Generator, Merchant Bills, and Searchable History.',
         'State persists automatically across browser reloads via HydratedBloc, with one-tap Reset Demo Data.',
-        'Verified with 16 automated tests (Unit, Mock Repository, HydratedBloc JSON round-trip & bloc_test/mocktail, Bloc Inspector, plus Widget test) and zero issues on flutter analyze.',
-        'Web-grade polish: instant HTML splash, WebAssembly build, bundled Manrope + Noto Sans Thai, staggered entrance and count-up, Hero to slip, and a Live Bloc Inspector fed by a BlocObserver. All motion respects reduced-motion settings.',
+        'Verified with 17 automated tests (Unit, Mock Repository, HydratedBloc JSON round-trip & bloc_test/mocktail, Bloc Inspector, plus Widget tests for finish switching & desktop scenarios) and zero issues on flutter analyze.',
+        'Private-banking studio polish: Obsidian + Champagne design system, live 3-finish wallet card (Emerald / Obsidian / Champagne), 1-click desktop scenarios, perforated digital slips, instant HTML splash, WebAssembly build, and stepped 01–04 Live Bloc Inspector. All motion respects reduced-motion settings.',
         'CI/CD pipeline via GitHub Actions automatically runs analysis, tests, and deploys the Flutter Web build to GitHub Pages.',
       ],
       th: [
         'กดลองเล่นได้จริงครบทุก flow โดยไม่ต้องล็อกอิน: เติมเงิน, โอนเงิน (เช็กยอดไม่พอจริง), สแกนจ่าย QR จำลอง, สร้าง My QR จริง, จ่ายบิลร้านค้า และค้นหาประวัติรายการพร้อมเปิดสลิป',
         'จดจำข้อมูลยอดเงินและสลิปข้ามการรีเฟรชด้วย HydratedBloc พร้อมปุ่มรีเซ็ตข้อมูลเดโมได้ตลอด',
-        'มี Automated Tests ผ่านครบ 16 เคส (Unit, Mock Repository, HydratedBloc + bloc_test/mocktail, Bloc Inspector และ Widget Test) และ flutter analyze ผ่าน 0 ปัญหา',
-        'ขัดเกลาให้ลื่นแบบเว็บ: Splash HTML ขึ้นทันที, Build เป็น WebAssembly, ฟอนต์ Manrope + Noto Sans Thai, แอนิเมชันเข้าทีละส่วนและยอดเงินนับขึ้น, Hero ไปหน้าสลิป และ Live Bloc Inspector ผ่าน BlocObserver โดยปิดแอนิเมชันเองเมื่อผู้ใช้ตั้ง Reduce Motion',
+        'มี Automated Tests ผ่านครบ 17 เคส (Unit, Mock Repository, HydratedBloc + bloc_test/mocktail, Bloc Inspector และ Widget Test ตรวจการสลับสีการ์ดกับปุ่ม Scenario) และ flutter analyze ผ่าน 0 ปัญหา',
+        'มาตรฐานงาน Private-Banking Studio: โทนสี Obsidian + Champagne, การ์ดโลหะสลับสีสด 3 สี (Emerald / Obsidian / Champagne), ปุ่มลอง Flow คลิกเดียว, สลิปรอยปรุพร้อมลายน้ำ, WebAssembly และ Live Bloc Inspector ติดเลขขั้น 01–04 (ปิดแอนิเมชันเองเมื่อเปิด Reduce Motion)',
         'ตั้งค่า GitHub Actions CI/CD ตรวจโค้ด รันเทส และ Deploy เว็บ Flutter Web ขึ้น GitHub Pages อัตโนมัติ',
       ],
     },
@@ -1400,7 +1400,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         layer: { en: '4. Testing & CI/CD', th: '4. การทดสอบและ CI/CD' },
-        items: ['16 Unit / Bloc / Widget Tests', 'bloc_test + mocktail', 'GitHub Actions → GitHub Pages'],
+        items: ['17 Unit / Bloc / Widget Tests', 'bloc_test + mocktail', 'GitHub Actions → GitHub Pages'],
       },
     ],
     folderTree: `lib/
@@ -1461,8 +1461,8 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     shortDescription: {
-      en: 'B.Sc. research app (Android, Google Maps, Firebase) tested with 5 cat owners at 14.5–21.6 m accuracy, now rebuilt in Flutter as a live web demo: simulated GPS walks, 50–1,000 m safe zones and exit alerts, with 60 automated tests.',
-      th: 'งานวิจัย ป.ตรี (Android, Google Maps, Firebase) ทดสอบกับเจ้าของแมว 5 ราย แม่นยำ 14.5–21.6 ม. นำมาทำใหม่ด้วย Flutter เป็นเว็บเดโมให้ลองเล่น: จำลองการเดินด้วย GPS, ตั้งพื้นที่ปลอดภัย 50–1,000 ม. และแจ้งเตือนเมื่อออกนอกเขต พร้อม Automated Tests 60 เคส',
+      en: 'B.Sc. research app (Android, Google Maps, Firebase) tested with 5 cat owners at 14.5–21.6 m accuracy, rebuilt in Flutter as a field-research telemetry studio: 1-click escape simulation, inner hysteresis ring on the map, clickable ×1/×4/×10 monitor, and 61 automated tests.',
+      th: 'งานวิจัย ป.ตรี (Android, Google Maps, Firebase) ทดสอบกับเจ้าของแมว 5 ราย แม่นยำ 14.5–21.6 ม. นำมาทำใหม่ด้วย Flutter ในรูปแบบ Field-Research Telemetry Studio: ปุ่มจำลองหลุดเขตคลิกเดียว วงกันสั่น Hysteresis บนแผนที่ สลับสปีด ×1/×4/×10 และ Automated Tests 61 เคส',
     },
     overview: {
       en: 'Undergraduate Computer Science & AI research project that helps cat owners follow their pet in real time and get an alert the moment it leaves a safe zone. The original Android app used Google Maps and Firebase. To make the work easy to try and review, the core was rebuilt in Flutter: a simulated GPS source replaces the phone, so the full tracking and geofence flow runs in any browser.',
@@ -1473,15 +1473,15 @@ export const PROJECTS: ProjectItem[] = [
         'Original research: Android app with real-time Google Maps tracking, Firebase Authentication and Cloud Firestore, field-tested with 5 cat owners at 14.5–21.6 m accuracy.',
         'Live Flutter rebuild: start tracking, simulate an escape, and watch one exit alert fire, with no sign-in or API key.',
         'Geofence logic uses Haversine distance plus a hysteresis band, so GPS jitter at the edge does not spam alerts.',
-        'Desktop showcase with a Live Geofence Monitor: distance gauge, sparkline of the last 90 fixes and the event log from TrackingBloc.',
-        'Zone, pets and walk history persist across reloads with HydratedBloc; 60 unit, bloc and widget tests run in GitHub Actions before each Pages deploy.',
+        'Desktop telemetry studio with 1-click Field-Test Scenarios, a status-synced radar halo, inner map hysteresis ring, clickable ×1 / ×4 / ×10 speed control, glowing-tip sparkline of the last 90 fixes, and live TrackingBloc event log.',
+        'Zone, pets and walk history persist across reloads with HydratedBloc; 61 unit, bloc and widget tests run in GitHub Actions before each Pages deploy.',
       ],
       th: [
         'งานวิจัยต้นฉบับ: แอป Android ติดตามตำแหน่งแบบ Real-time บน Google Maps ใช้ Firebase Authentication และ Cloud Firestore ทดสอบภาคสนามกับเจ้าของแมว 5 ราย แม่นยำ 14.5–21.6 ม.',
         'เวอร์ชัน Flutter ลองเล่นได้ทันที: กดเริ่มติดตาม จำลองแมวหนีออกนอกเขต แล้วดูแจ้งเตือนขึ้นครั้งเดียว ไม่ต้องล็อกอินหรือใช้ API key',
         'คำนวณระยะด้วย Haversine และมีช่วงกันสั่น (Hysteresis) เพื่อไม่ให้ GPS ที่แกว่งตรงขอบเขตทำให้แจ้งเตือนซ้ำ',
-        'บนจอคอมมี Live Geofence Monitor แสดงมาตรวัดระยะ กราฟ 90 พิกัดล่าสุด และ Event ที่ TrackingBloc ตัดสินใจ',
-        'จำพื้นที่ปลอดภัย สัตว์เลี้ยง และประวัติการเดินข้ามการรีเฟรชด้วย HydratedBloc มี Unit/Bloc/Widget Test 60 เคส รันใน GitHub Actions ก่อน Deploy ขึ้น Pages',
+        'บนจอคอมมี Telemetry Studio พร้อมปุ่มทดลองภาคสนามคลิกเดียว วงเรดาร์เปลี่ยนสีตามสถานะ วงกันสั่น Hysteresis บนแผนที่ ปุ่มสลับสปีด ×1 / ×4 / ×10 กราฟ 90 พิกัดล่าสุด และบันทึก Event สดของ TrackingBloc',
+        'จำพื้นที่ปลอดภัย สัตว์เลี้ยง และประวัติการเดินข้ามการรีเฟรชด้วย HydratedBloc มี Unit/Bloc/Widget Test 61 เคส รันใน GitHub Actions ก่อน Deploy ขึ้น Pages',
       ],
     },
     techStack: ['Flutter', 'flutter_map + OSM', 'Hydrated Bloc', 'GoRouter', 'GetIt', 'bloc_test', 'Android · Google Maps · Firebase (original)'],
@@ -1534,7 +1534,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         layer: { en: '4. Testing & CI/CD', th: '4. การทดสอบและ CI/CD' },
-        items: ['60 Unit / Bloc / Widget Tests', 'bloc_test + mocktail', 'GitHub Actions → GitHub Pages (Wasm)'],
+        items: ['61 Unit / Bloc / Widget Tests', 'bloc_test + mocktail', 'GitHub Actions → GitHub Pages (Wasm)'],
       },
     ],
     folderTree: `lib/
